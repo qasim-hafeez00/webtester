@@ -678,3 +678,47 @@ note = "Night 4 (D65): key GEMINI_API_KEY_OLD out of daily quota after 1.4 min (
 ["20261103-061627_bookstack_b4_n4_bs5rep4"]
 status = "invalid"
 note = "Night 4 (D65): worker 3 crashed at 7.4 min, 'TypeError: function takes exactly 5 arguments (1 given)' (I98: a binary body decoded in Sweeper._fetch); rerun by the queue."
+
+["20261126-171932_bookstack_b4_n4_bs5rep4"]
+status = "valid"
+note = "BookStack Night 4 (D65c), B4 rep 4 re-run (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key 5; no LLM failures. About 24 containers of other projects were running beside it (I99), stopped by the user during the run."
+
+["20261126-180140_bookstack_b4_n4_bs5rep5"]
+status = "invalid"
+note = "Night 4 (D65c): worker 4 crashed at 9.8 min, 'TypeError: function takes exactly 5 arguments (1 given)' (I98, second time); re-run on v5.0 (D65d)."
+
+["20261126-184323_bookstack_b4_n4_bs5rep5"]
+status = "valid"
+note = "BookStack Night 4 (D65d), B4 rep 5 second re-run (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key 5; no LLM failures, no crash."
+
+["20261126-191934_realworld_b4_n4_h5rep5"]
+status = "valid"
+note = "Conduit Night 4 (D65c), B4 rep 5 re-run (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key _OLD (fresh quota); no LLM failures."
+
+["20261103-014602_realworld_b4_n4_h5rep1"]
+status = "valid"
+note = "Conduit Night 4 (D65), B4 rep 1 (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key _OLD; no LLM failures."
+
+["20261103-021801_realworld_b4_n4_h5rep2"]
+status = "valid"
+note = "Conduit Night 4 (D65), B4 rep 2 (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key _OLD; no LLM failures."
+
+["20261103-025237_realworld_b4_n4_h5rep3"]
+status = "valid"
+note = "Conduit Night 4 (D65), B4 rep 3 (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key _OLD; no LLM failures."
+
+["20261103-033401_realworld_b4_n4_h5rep4"]
+status = "valid"
+note = "Conduit Night 4 (D65), B4 rep 4 (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key _OLD; no LLM failures."
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"]
+status = "valid"
+note = "BookStack Night 4 (D65), B4 rep 1 (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key 5; no LLM failures."
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"]
+status = "valid"
+note = "BookStack Night 4 (D65), B4 rep 2 (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key 5; no LLM failures."
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"]
+status = "valid"
+note = "BookStack Night 4 (D65), B4 rep 3 (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key 5; no LLM failures."

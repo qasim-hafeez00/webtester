@@ -208,6 +208,14 @@ Last updated: 2026-10-26 (after the BookStack held-out runs, `bsrep`).
 - F05 is invisible in Conduit's UI (the frontend counts favourites locally); found only by comparing the app's JSON answer with the page (R19r, 7 findings, precision 1.0, 0 clean). Fact for the threats section: the catalog's oracle text ('count stays the same') does not match the frontend's behaviour.
 - Live pilots D63 (5 min, 2 workers): Conduit 6/8 live; BookStack 4/13 (BS04, BS08, BS10, BS11); precision Conduit 18/19, BookStack 22/32 before the G2 view-history fix (7 of the 10 fp).
 
+### Night 4: v5.0 live runs vs v4 (D65-D65d, 3 and 26 Nov; development numbers)
+- B4, N = 4, 190k tokens, 30 min, all faults on; v5.0 (a31885b) for all 10 runs; v4 = Night 3. Table: `logs/experiments/night4_results.md`.
+- Faults per run, median: Conduit 5/8 (v4 5/8), BookStack 6/13 (v4 2/13). Union: Conduit 7/8 (v4 6/8), BookStack 8/13 (v4 5/13).
+- BookStack faults per run v5.0 vs v4: exact Mann-Whitney p = 0.0079, A12 = 1.00. Conduit: p = 0.48, A12 = 0.68 (ns).
+- Precision over all labelled findings (incl. unverified): Conduit 0.96 (v4 0.82), BookStack 0.80 (v4 0.38).
+- Lost to v5.0: F07 (Conduit) and BS03 (BookStack) were found by v4 runs, not by v5.0 runs.
+- Validity: 3 invalid runs re-run (1 key quota, 2 worker crashes I98 = 2 of about 11 BookStack v5.0 runs). Threat: 23-day gap between the first 7 and the last 3 runs (same code, keys, budget); one run partly beside other containers (I99).
+
 ## 7. Run accounting (all runs, as of 24 Oct)
 - **As of 28 Oct, 01:17:** Night 3 (harness v4): 24 attempts, 20 valid (Conduit 10, BookStack 10), 4 invalid (key 7 quota then Docker stop, no-start after Docker stop, key 9 quota, key 10 quota; I48). Keys 7, 9, _OLD (Conduit), 10, 5 (BookStack), recorded in each `config.json` (D41).
 - **As of 26 Oct, 06:30:** BookStack `bsrep`: 17 runs with a summary, 15 valid, 2 invalid (1 crash at login I40, 1 quota on key 9); pilot `20261026-002235` (smoke). Keys 9 then 10 (D41).

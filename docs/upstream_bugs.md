@@ -1,0 +1,75 @@
+# Upstream bug candidates: verified facts (for the user's own reports)
+
+Facts only, collected 26 Nov 2026 (D67). The reports themselves must be written by the user in their own words:
+BookStack's community rules (bookstackapp.com/about/community-rules, updated 21 May 2026, "Use of LLMs/AI") prohibit
+LLM-written issue descriptions and LLM idea generation. Do not paste text from this file into a report.
+
+## Where to file
+
+| App | Tracker | Status |
+|---|---|---|
+| BookStack | **codeberg.org/bookstack/bookstack/issues** (moved from GitHub; GitHub issue form redirects there). Needs a Codeberg account. Bug form fields: Describe the Bug, Steps to Reproduce, Expected Behaviour, Screenshots or Additional Context, Browser Details, Exact BookStack Version | very active (latest v26.09.3, pushes daily) |
+| Conduit backend | github.com/gothinkster/node-express-realworld-example-app | dormant: last push 1 May 2024, recent issues unanswered (#155, #150, #146) |
+
+Duplicate search (GitHub + Codeberg API, 26 Nov): no existing report of BookStack bugs 1-3 below. Related, not
+duplicate: Codeberg #6233 (open, no maintainer reply since 30 Sep 2026: revision restore returns 500 instead of 404),
+#6171 (a11y, logo alt text; maintainer fixed it, so a11y reports get attention).
+
+## BookStack (we ran 25.2.1; source checked at tag v26.09.3)
+
+### B1. Search treats `%` and `_` as SQL wildcards
+- Observed (25.2.1, Night 4 and pilots, 12 labelled findings): a search for `%` returns pages that do not contain `%`.
+- Source v26.09.3, `app/Search/SearchRunner.php`: exact-term search builds `'%' . $inputTerm . '%'` for `name`,
+  `description`, `text` (lines 134-141) with no escaping of `%`/`_`; term search escapes only the backslash
+  (`str_replace('\\', '\\\\', $inputTerm)`, line 186) before `like $escapedTerm . '%'`; line 249 `like $term . '%'`
+  unescaped. So `%` matches anything and `_` matches any one character.
+- Not yet re-run live on v26.09.3.
+
+### B2. HTTP 500 (not 404) for a non-numeric id in draft and user-settings addresses
+- Observed (25.2.1): `/books/<book>/draft/<non-numeric>` and `/settings/users/<non-numeric>` answer 500.
+- Source v26.09.3: routes `routes/web.php` 92, 93, 106, 112 (`/books/{bookSlug}/draft/{pageId}`) and 251-256
+  (`/settings/users/{id}...`) have no numeric constraint; controllers type the parameter `int`
+  (`PageController::editDraft/store/showDeleteDraft/destroyDraft(..., int $pageId)`,
+  `UserController::edit/update/delete(int $id)`), so a non-numeric value raises a PHP TypeError -> 500.
+- Roles: fixed upstream since 25.2.1. `RoleController::edit(string $id)` now does `intval($id)` then
+  `findOrFail` -> 404. Leave roles out of the report.
+- Not yet re-run live on v26.09.3.
+
+### B3. "Skip to main content" link has no target on guest pages
+- Observed (25.2.1, I86): the skip link points to `#main-content`, but no element has that id on `/login` and
+  `/password/email` (checked as a guest; book and shelf pages have it).
+- Source v26.09.3: the link is in `layouts/parts/skip-to-content.blade.php` (included by `layouts/base.blade.php:55`);
+  `layouts/simple.blade.php` wraps `@yield('body')` in `<div id="main-content">` inside its `content` section, but
+  `auth/login.blade.php` extends `layouts.simple` and defines `@section('content')` itself, replacing the wrapper.
+- Chapter pages (also flagged in 25.2.1): `layouts/tri.blade.php` has the id in v26.09.3; re-check live before
+  including chapters.
+- Not yet re-run live on v26.09.3.
+
+## Conduit backend candidates (Express/Prisma, commit 30b68e1; not yet checked against the repo's last commit)
+- Follow/unfollow of a user that no longer exists -> 500, not 404 (7 findings).
+- Comment on a deleted article -> 500 (3); favourite of a deleted article -> 500 (1).
+- Whitespace-only username/email/password accepted in settings (11); email format not validated (2).
+- U1 duplicate username/email -> 500 (possibly related: GitHub #145 "_id is already taken").
+- Front end (AutoE2E's Angular copy, not the backend repo): blank page with 'null' stored values (I93), U4-U7.
+
+## Live check still needed (after Night 4, never beside a run, I84)
+Start BookStack v26.09.3 on a spare port and repeat B1-B3 as admin and as a guest; note the exact responses.
+
+## Filing guide for the user (BookStack, Codeberg)
+
+Write each report yourself; this lists only what each field needs. One issue per bug (B1, B2, B3).
+Open: codeberg.org/bookstack/bookstack/issues/new/choose -> "Bug Report".
+
+| Form field | B1 search wildcard | B2 500 on non-numeric id | B3 skip link |
+|---|---|---|---|
+| Title | the behaviour, short: what you search, what you get | which addresses, which status code | which link, which pages |
+| Describe the Bug | `%` (and `_`) in a search act as wildcards: results that do not contain the character | `/settings/users/abc` and `/books/<book>/draft/abc` give the generic error page (500); other missing items give 404 | "Skip to main content" points to `#main-content`, which does not exist on the login and forgot-password pages |
+| Steps to Reproduce | 1. log in 2. search `%` 3. note results without `%` (also try `a_c`) | 1. log in as admin 2. open `/settings/users/abc` 3. open `/books/<any book slug>/draft/abc` | 1. log out 2. open `/login` 3. press Tab once, then Enter on "Skip to main content" 4. focus/scroll does not move; no element with id `main-content` (DevTools) |
+| Expected Behaviour | `%`/`_` matched literally | 404 page, as for other missing items | the link moves focus to the main content |
+| Additional Context (optional, your own words) | code: `app/Search/SearchRunner.php`, exact-term `like '%' . $term . '%'` (lines ~134-141) and term search escape only `\` (line ~186) | the route parameters are typed `int` (`PageController::editDraft` etc., `UserController::edit/update/delete`) with no numeric route constraint, so PHP throws a TypeError; roles were fixed by `intval()` | `auth/login.blade.php` overrides `@section('content')` of `layouts.simple`, which drops the `<div id="main-content">` wrapper |
+| Browser Details | your browser + version | server side, any browser | your browser + version |
+| Exact BookStack Version | v26.09.3 (after the live check; we observed it first on v25.2.1) | same | same |
+
+Before posting: (1) do the steps yourself on the v26.09.3 instance the assistant starts after Night 4, so the report
+describes what you saw; (2) paste your draft to the assistant for a fact and spelling check (allowed by the rules:
+grammar/spell checking and review), then post it yourself. Record each issue URL in `docs/upstream_bugs.md`.

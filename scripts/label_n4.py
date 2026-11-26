@@ -42,6 +42,11 @@ RULES = [  # (pattern on the signature, label, note); first match wins
     (r"\|I-submit\|/settings/roles/new\|create\|", "fp",
      "unverified: nothing sent on the new-role form (reproduced in bs5rep1); check by hand after Night 4"),
     (r"\|R23\|[^|]*\|recall\|", "fp", "unverified: seeded pages may lack a search index"),
+    (r"\|R10\|/settings/roles/\*\|", "fp", "a role's link opens its Edit Role page by design (as the users list)"),
+    (r"\|I-submit\|/settings/roles/\*\|edit\|", "fp",
+     "unverified: nothing sent on the role edit form (same family as the new-role form); check by hand"),
+    (r"\|R73\|[^|]*\|missing\|create\|", "fp",
+     "unverified: R73 history ledger; no seeded fault removes activity entries (activity faults change timestamps only)"),
 ]
 
 
