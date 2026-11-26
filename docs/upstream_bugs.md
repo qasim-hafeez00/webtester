@@ -73,3 +73,24 @@ Open: codeberg.org/bookstack/bookstack/issues/new/choose -> "Bug Report".
 Before posting: (1) do the steps yourself on the v26.09.3 instance the assistant starts after Night 4, so the report
 describes what you saw; (2) paste your draft to the assistant for a fact and spelling check (allowed by the rules:
 grammar/spell checking and review), then post it yourself. Record each issue URL in `docs/upstream_bugs.md`.
+
+## Live check on v26.09.3 (26 Nov 2026, linuxserver image, fresh install, admin@admin.com)
+
+Content: book "Gardening Notes", chapter "Spring Planting", page "Tomatoes" ("Water the tomatoes every morning.").
+- B1: search `%` -> Gardening Notes, Spring Planting, Tomatoes; `_` -> the same three; `tomat_es` -> Tomatoes. None contains `%` or `_`.
+- B2: `/settings/users/abc` 500, `/settings/users/abc/delete` 500, `/books/gardening-notes/draft/abc` 500,
+  `/books/gardening-notes/draft/abc/delete` 500; with `999999`: 404 "Page Not Found"; `/settings/roles/abc` 404 (fixed).
+- B3 (guest): `/login`, `/password/email`, `/register`: skip link present, no element `#main-content`. Chapter and page
+  views have it (fixed).
+
+## Filed (26 Nov 2026)
+
+| # | Where | Bug | Filed by |
+|---|---|---|---|
+| C1 | github.com/gothinkster/node-express-realworld-example-app/issues/196 | missing profile/article -> 500 (follow, unfollow, favourite, unfavourite, comment) | assistant, user's account, at the user's request (D67) |
+| C2 | .../issues/197 | duplicate username/email on update -> 500 | same |
+| C3 | .../issues/198 | password not trimmed on update -> user locked out; whitespace-only username/email; no email format check | same |
+| C4 | .../issues/199 | bio/image cannot be cleared | same |
+
+Each was reproduced first on clean Conduit (faults off, 30b68e1 = upstream HEAD) on 26 Nov; texts in `docs/upstream_reports/conduit/`.
+BookStack B1-B3: written and filed by the user on Codeberg (record the URLs here).
