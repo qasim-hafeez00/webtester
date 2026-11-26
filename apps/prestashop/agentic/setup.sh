@@ -3,9 +3,11 @@
 # our worker accounts, then the snapshot that reset.sh restores. Idempotent: does nothing when the snapshot exists.
 set -euo pipefail
 SNAP=/agentic/snap/snapshot.sql
-if [ -s "$SNAP" ]; then echo "[setup] snapshot exists, nothing to do"; exit 0; fi
 echo "[setup] waiting for the installed shop"
 until curl -s -H "Host: 127.0.0.1:4400" http://webapp:80 2>/dev/null | grep -q "Ecommerce software by PrestaShop"; do sleep 5; done
+# D52c: every later start restores the snapshot (as BookStack's setup does), so each start begins clean and this
+# one-shot service runs long enough for `docker compose wait` (app up) to see it; exiting at once made `wait` fail.
+if [ -s "$SNAP" ]; then echo "[setup] snapshot exists: restoring it"; bash /agentic/bin/reset.sh; echo "[setup] ready"; exit 0; fi
 echo "[setup] benchmark seed (seed.sql, YYYY-MM-DD -> yesterday, as their seed-loader.sh)"
 YESTERDAY=$(date -d 'yesterday' +%Y-%m-%d)
 sed "s/YYYY-MM-DD/$YESTERDAY/g" /agentic/environment/seed.sql | mysql -h db -u root -proot prestashop

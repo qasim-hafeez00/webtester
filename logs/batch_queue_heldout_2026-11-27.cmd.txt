@@ -1,0 +1,1 @@
+cd /c/Users/Seraphindra/Desktop/agenticproject && bash scripts/heldout.sh >> logs/batch_queue_heldout_2026-11-27.log 2>&1

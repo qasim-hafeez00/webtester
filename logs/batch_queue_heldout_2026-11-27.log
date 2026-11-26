@@ -1,0 +1,39 @@
+down
+down
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\__main__.py", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\cli.py", line 123, in main
+    ctl.up(faults, build=args.build)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\appctl.py", line 74, in up
+    out = self._compose("wait", self.app.setup_service, timeout=600).strip()
+          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\appctl.py", line 34, in _compose
+    raise AppControlError(f"docker compose {' '.join(args)} failed:\n{proc.stderr[-2000:]}")
+webtester.appctl.AppControlError: docker compose wait seed-loader failed:
+no containers for project "prestashop"
+
+# relaunch 2026-11-27 00:54: first start raced 'compose wait seed-loader' (no containers yet); stack now up
+down
+down
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\__main__.py", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\cli.py", line 123, in main
+    ctl.up(faults, build=args.build)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\appctl.py", line 74, in up
+    out = self._compose("wait", self.app.setup_service, timeout=600).strip()
+          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\appctl.py", line 34, in _compose
+    raise AppControlError(f"docker compose {' '.join(args)} failed:\n{proc.stderr[-2000:]}")
+webtester.appctl.AppControlError: docker compose wait seed-loader failed:
+no containers for project "prestashop"
+
