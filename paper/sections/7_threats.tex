@@ -1,0 +1,37 @@
+% AI-written draft (assistant, 27 Nov 2026); facts from docs/paper_ledger.md section 8 and logs/issues.md.
+% First pass: revise after the held-out results. To be rewritten by the author.
+\section{Threats to Validity}\label{sec:threats}
+
+\paragraph{Construct validity.} \emph{Injected faults.} BookStack's and PrestaShop's faults are client-side page
+mutations from the WebTestPilot benchmark, modelled on real issues but not source-level defects; a page mutation
+that leaves the server state intact cannot be caught by rules that compare the page with server answers, and may
+favour rules that read pages. We report injected faults and real defects separately (RQ5). Conduit's faults were
+seeded by us and include server-side faults. \emph{Reachability.} Recall is computed over faults reachable through the
+user interface by a pre-registered rule; seven development faults and one held-out fault are excluded, and we report
+them. \emph{Labels.} Findings were labelled by the assistant that helped build the system, by a written rule and from
+recorded evidence; this risks bias in favour of the system. We report agreement with a blind human sample and a
+second rater, and every label is in the artifact. \emph{Distinct issues.} Our key for a distinct issue (rule, page
+template, entity kind) is a heuristic; we report per-finding precision beside it.
+
+\paragraph{Internal validity.} \emph{Development on the evaluation applications.} Conduit and BookStack were used to
+develop and lock the rules, and their numbers are development numbers. The held-out application's fault list was not
+read until after the lock, its setup was fixed beforehand, and its targets were pre-registered; one amendment (per-role
+login pages) was made before any held-out run and does not change the development applications' behaviour.
+\emph{Exploration differences.} Later harness versions changed exploration as well as oracles; we compare versions on
+oracles only through offline resweeps of the same recorded runs, and conditions only within one version.
+\emph{Run conditions.} All runs used one laptop (4 cores, 16 GB); several runs shared it with unrelated containers, and
+the four parallel workers compete for the same CPU. Development runs of one batch were split by a 23-day pause, with
+the same code, keys and budget. \emph{Gate.} Replays on reset data cannot rebuild state created by other workers, so
+findings caused by races between workers end unverified or rejected; the gate under-reports exactly the defects
+parallelism exposes. \emph{Interference between workers.} In the held-out application a seller worker can, through
+controls with generic labels, delete or disable another worker's account or put the shop into maintenance; we block
+only controls that would break the shop for the rest of a run and inspect every held-out trace for such events.
+
+\paragraph{External validity.} One small, inexpensive model (\texttt{gemini-3.5-flash-lite}), four workers and five runs
+per condition limit generality \todo{open-model replication if run}. Three applications, two of them development
+applications, cannot represent web applications in general; the fault-family table and the per-primitive analysis are
+our attempt to make the scope explicit. The applications are public, so the model may know how they should behave;
+our rules do not use the model's judgement, which limits but does not remove this effect.
+
+\paragraph{Conclusion validity.} With $n = 5$ the exact Mann--Whitney test has little power, and its smallest $p$ is
+0.008; we pre-registered a primary family of three measures and report effect sizes and intervals throughout.

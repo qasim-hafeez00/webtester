@@ -1,0 +1,54 @@
+% ISSTA 2027 submission draft. Format from the ISSTA 2026 call (the 2027 call was not yet published on 27 Nov 2026):
+% ACM acmsmall, double-anonymous review, 18 pages including appendices, references not counted.
+% STATUS: AI-written first draft (assistant, 27 Nov 2026) at the author's request, to be rewritten in full by the
+% author. The GenAI disclosure in the submission must say how generative AI was used (see paper/README.md).
+\documentclass[acmsmall,screen,review,anonymous]{acmart}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\sys}{\textsc{WebTester}}   % placeholder system name, to be chosen
+\newcommand{\gone}{G1}
+\newcommand{\gtwo}{G2}
+\newcommand{\gthree}{G3}
+
+\setcopyright{none}
+\acmJournal{PACMSE}
+\acmYear{2027}
+
+\begin{document}
+
+\title{Spec-Free Consistency Oracles for Parallel LLM Web Testing, Checked by Replay}
+% Alternative titles (author decides):
+%  - What the App Says About Itself: Specification-Free Oracles for LLM Web Testers
+%  - Reproduce, Then Report: Parallel LLM Web Testing with Consistency Oracles
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{Anonymous}}
+
+\begin{abstract}
+\todo{Write last (about 200 words): problem, approach, 3--4 headline numbers from the held-out PrestaShop runs and
+the development apps, and the real bugs reported. Depends on the D51 held-out result and the framing decision (A or B).}
+\end{abstract}
+
+\maketitle
+
+\input{sections/1_introduction}
+\input{sections/2_motivating}
+\input{sections/3_approach}
+\input{sections/4_design}
+\input{sections/5_results}
+\input{sections/6_discussion}
+\input{sections/7_threats}
+\input{sections/8_related}
+\input{sections/9_conclusion}
+\input{sections/data_availability}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

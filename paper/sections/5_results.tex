@@ -1,0 +1,18 @@
+% Stub. Results are written after the held-out runs (D51) and the external baseline; numbers come from
+% `python -m webtester evaluate` and logs/experiments/*_results.md only. Never fill by hand.
+\section{Results}\label{sec:results}
+\subsection{RQ1: Effectiveness on the Held-Out Application}
+\todo{PrestaShop: faults found per condition (B0, B3v2, B4, Crawljax), medians, union, H1/H2 verdicts, Holm-adjusted
+p and A12; per-fault table with exposure; development numbers beside them (Night 4: Conduit 5/8, BookStack 6/13).}
+\subsection{RQ2: Reliability}
+\todo{Precision raw / confirmed / minus judge, per finding and per distinct issue; clean-deployment false alarms per
+run (H4); gate cost and recall loss (H5); per-rule and per-tier precision.}
+\subsection{RQ3: Consistency Rules versus LLM-Proposed Checks}
+\todo{Development history: v3 checks (Conduit 4/6 semantic, BookStack 0/13), v4, v5 resweeps on the same recorded
+runs (BookStack faults per run 3 -> 6 of 13, precision 51% -> 95%); recall funnel on the held-out app.}
+\subsection{RQ4: Parallel Exploration}
+\todo{Shared frontier vs independent workers at equal tokens (duplicates -34% to -48%, p = 0.008, replicated over three
+harness versions, Conduit); held-out exploration metrics per condition.}
+\subsection{RQ5: Real Defects}
+\todo{Table of previously unknown defects: Conduit #196-#199, BookStack #6271-#6273, PrestaShop if any; status and
+acknowledgements (anonymised).}

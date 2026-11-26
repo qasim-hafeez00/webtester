@@ -1,0 +1,35 @@
+% Draft stub (assistant, 27 Nov 2026). The introduction depends on the framing decision after the held-out runs;
+% the structure and the stable paragraphs are below. To be rewritten by the author.
+\section{Introduction}\label{sec:intro}
+
+LLM agents can now operate a browser well enough to explore a web application on their own, which makes autonomous
+end-to-end testing plausible: give an agent a URL and let it find bugs. Two questions decide whether this works in
+practice. Where does the oracle come from when there is no specification, and how many of the bugs the agent reports
+are real? The strongest recent system, WebTestPilot~\cite{webtestpilot-fse26}, reaches high precision and recall
+because a natural-language specification is given for every test; without it, LLM testers flag passing behaviour as
+failing~\cite{autonomous-web-agents-testers-issta25}, and implicit oracles see only crashes. Parallelism adds a third
+question: several agents exploring at once mostly repeat each other unless they coordinate~\cite{mast-neurips25}.
+
+\todo{Paragraph: our first attempt and its failure (LLM-proposed checks: 4 of 6 semantic faults on the development
+app, 0 of 13 on BookStack), and the insight: checks test the effect of the agent's own action, faults are often wrong
+content on arrival; the page and the run already contain an oracle.}
+
+\todo{Paragraph: the approach in one paragraph: parallel LLM explorers with a shared frontier; a run memory of what
+they did and saw, including server answers; deterministic consistency rules organised by fault family and evidence
+kind; a reproduce-before-report gate.}
+
+\todo{Paragraph: evaluation summary and headline numbers: development apps (Conduit 8/8 reachable, BookStack 8/13 at
+the lock; Night 4 live medians 5/8 and 6/13), held-out PrestaShop (RQ1-RQ2 numbers against the pre-registered
+targets), real bugs reported (7 so far: Conduit 4, BookStack 3), and acknowledgements.}
+
+Contributions \todo{finalise after the results}:
+\begin{itemize}[leftmargin=*]
+  \item a set of specification-free consistency rules for web applications, built from a table of 163 fault families
+  and organised by the evidence available without a specification, evaluated by rule and by tier;
+  \item a design in which parallel LLM explorers state intents and code judges outcomes from a shared run memory and
+  an evidence layer of server answers, with a reproduce-before-report gate;
+  \item an evaluation with a lock procedure and a pre-registered held-out application, including where LLM-proposed
+  oracles fail and why;
+  \item \todo{N} previously unknown defects reported to the maintainers of the subject applications, and a complete
+  artifact.
+\end{itemize}

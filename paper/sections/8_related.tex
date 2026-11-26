@@ -1,0 +1,60 @@
+% AI-written draft (assistant, 27 Nov 2026); facts from literature/summaries/*.md and docs/project_guide.md section 3.
+% Claims about each paper are limited to what its fact sheet records. To be rewritten by the author.
+\section{Related Work}\label{sec:related}
+
+\paragraph{LLM agents for web testing.} WebTestPilot~\cite{webtestpilot-fse26}, our base paper, turns a
+natural-language test requirement into steps of condition, action and expectation, infers pre- and postcondition
+assertions over ``symbolized'' GUI elements, and checks them during execution. On its benchmark of four applications
+and 100 requirements, each with one injected bug, it reaches a precision and recall of 0.96. It needs a complete
+specification for every test, performs no exploration, runs tests sequentially to avoid shared-state interference, and
+retries a failed assertion once in the same session. We use its benchmark, remove the specification, explore in
+parallel, and replay in fresh sessions. Chevrot et al.~\cite{autonomous-web-agents-testers-issta25} asked whether
+autonomous web agents are good testers: given natural-language test cases for three applications, their agent PinATA
+flagged passing tests as failing often enough to reach a specificity of only 0.47--0.57, which motivates our evidence
+gate. AutoE2E~\cite{autoe2e} infers application features without a specification and generates end-to-end tests for
+them, but generates no oracles; its E2EBench provides the instrumented Conduit we develop on. CATTest~\cite{cattest-emnlp26}
+evaluates agents that test AI-generated web applications against annotated bugs with checklists derived from a project
+document. GUITester~\cite{guitester-arxiv26} and WebTestBench~\cite{webtestbench-arxiv26} study GUI agents for
+exploratory defect discovery and end-to-end web testing. All of these test one application with one agent, and all
+except AutoE2E obtain their oracle from a natural-language test, a checklist or the model's judgement. In mobile GUI
+testing, LLM agents explore with functionality-aware decisions~\cite{gptdroid-icse24}, intents~\cite{droidagent-icst24},
+coverage guidance~\cite{llmdroid-fse25}, runtime guards~\cite{guardian-issta24}, scenarios~\cite{scengen-tosem26} and
+memory~\cite{memodroid-ase25}; their oracles are crashes or model judgements.
+
+\paragraph{Parallel and multi-agent exploration.} Several cooperating agents have tested one web application before:
+MARG~\cite{marg-ase24} and WebCQ~\cite{webcq-ase26} use cooperative multi-agent reinforcement learning, and WebCQ
+reports more states than independent agents; both use console errors as their oracle, and we do not claim to be the
+first parallel web tester. Distributed state-model inference has been used for scriptless GUI
+testing~\cite{distributed-testar-jss23}. Among LLM agents, Feng et al.~\cite{multiuser-feature-testing-icse26} use
+agents on several devices to test multi-user features, and GraphDroid~\cite{graphdroid-arxiv26} explores
+asynchronously from an exploration graph. The MAST taxonomy~\cite{mast-neurips25} finds that gains of multi-agent LLM
+systems over single agents are often small, with step repetition the most frequent single failure mode, which is why we
+compare $N$ coordinated workers with $N$ independent workers at the same total budget rather than with one worker.
+
+\paragraph{Oracles without specifications.} The oracle problem~\cite{oracle-survey-tse15} is central to automated
+testing. Implicit oracles (crashes, server errors, uncaught exceptions) need no specification but see only crashes.
+Crawljax~\cite{crawljax-tweb12} explores Ajax applications as a state-flow graph and checks generic and hand-written
+DOM invariants~\cite{mesbah-invariants-tse12}; GUI-level invariants have also been mined from executions as
+oracles~\cite{gui-invariants-ist24}. Genie~\cite{genie-oopsla21} detects non-crashing logic bugs in Android apps by
+checking that independent views of the same data agree; setting-wise metamorphic fuzzing~\cite{setdroid-issta21} and
+property-based fuzzing of data manipulation~\cite{pbfdroid-fse23} find further non-crashing defects;
+KuiTest~\cite{kuitest-icse25} draws oracles from general knowledge. Input-focused tools generate unusual text inputs to
+expose input handling faults~\cite{inputblaster-icse24}, and access-control flaws can be found by replay with another
+session~\cite{bacscan-ccs25}. Our rules adapt several of these ideas to web applications and organise them by fault
+family and by the evidence available without a specification; what is new is that the evidence comes from the agents'
+own run memory (their stated intents, what they typed, what each view showed and what the server answered), so the
+rules apply to whatever the explorers reach.
+
+\paragraph{False positives and reproduction.} LLM-based testers and analysers report many false positives.
+RippleGUItester~\cite{rippleguitester-arxiv26} attributes most of its false positives to non-determinism and replay
+problems and proposes repeated execution; LLM agents have also been compared as filters of false vulnerability
+reports~\cite{sifting-noise-issta26}. Reproduction of reported GUI bugs from their descriptions is an active
+topic~\cite{rebug-arxiv26}, and AnyPoC~\cite{anypoc-arxiv26} generates proof-of-concept tests to confirm LLM-reported
+bugs. Our gate reproduces every candidate $k$ times from the worker's own recorded actions in fresh sessions on
+reset data, and our results show its limit: reproduction filters timing artefacts, not wrong expectations about
+deterministic behaviour (\S\ref{sec:motivating}).
+
+\paragraph{State abstraction.} Judge~\cite{judge-tosem26} combines tree-hash merging with a learned classifier to
+decide when two web pages are the same state; near-duplicate detection~\cite{near-duplicate-icse20} and neural
+embeddings~\cite{neural-embeddings-web-icst26} address the same question. We use a deliberately simple abstraction
+(route shape and merged DOM skeleton), the same in every condition.

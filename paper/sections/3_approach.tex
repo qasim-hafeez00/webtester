@@ -1,0 +1,166 @@
+% AI-written draft (assistant, 27 Nov 2026); facts from docs/project_guide.md sections 5-7, docs/paper_ledger.md
+% section 2, decisions D13-D68a. To be rewritten by the author.
+\section{Approach}\label{sec:approach}
+
+Figure~\ref{fig:overview}\todo{overview figure: N workers, shared frontier and state graph, run memory and evidence
+layer, Sweeper with consistency rules, findings store, evidence gate} shows the system. $N$ LLM-driven workers explore
+one web application in parallel, each in its own browser context and account (\S\ref{sec:exploration}). A shared
+frontier and an abstract state graph coordinate where they go. Everything the workers do and see is recorded in a
+shared run memory, together with an evidence layer of network answers and short-lived messages
+(\S\ref{sec:memory}). A per-worker \emph{Sweeper} evaluates deterministic consistency rules over this memory after
+every step (\S\ref{sec:rules}). When exploration ends, every candidate finding goes through an evidence gate that
+replays it on reset data in fresh browser contexts (\S\ref{sec:gate}). Only gate-confirmed findings are reported.
+
+Three design principles run through the system.
+\begin{itemize}[leftmargin=*]
+  \item \textbf{The model acts; code judges.} The LLM decides what to do and states what it intends to do. Whether
+  the application behaved correctly is decided by predicates evaluated by code over facts read from the pages and
+  the network. The model's opinion is never the oracle, because LLMs are poor at judging their own reasoning without
+  outside feedback~\cite{huang-selfcorrect-iclr24}, and because a judgement by code can be replayed.
+  \item \textbf{Rules target fault families, not applications.} Each rule is written for a family of web faults
+  drawn from published taxonomies (\S\ref{sec:families}), so the rule set is not tuned to the applications it was
+  developed on.
+  \item \textbf{Reproduce, then report.} A finding is reported only if it reproduces in fresh sessions on reset data.
+\end{itemize}
+
+\subsection{Parallel LLM Exploration}\label{sec:exploration}
+
+\paragraph{Workers and budget.} A run starts $N$ workers as coroutines in one process. Each worker has its own
+Playwright Chromium context, hence its own cookies, storage and logged-in account; an account may belong to a role
+with its own entry page and login form (for example a shop's customer and its back-office seller). All workers share
+one token budget and one wall-clock cap, so a run with four workers costs the same as a run with one worker given
+the same budget. This equal-budget rule is what makes comparisons between conditions fair: parallelism must pay for
+itself.
+
+\paragraph{Observation and state.} After every action the worker observes the page: up to 80 interactive elements
+(ranked so that elements not yet tried come first), the visible text, and a text-free DOM skeleton in which identical
+sibling subtrees are merged, following the merge idea of Judge~\cite{judge-tosem26}. A state is identified by a hash
+of the page's \emph{route shape} (path segments that look like values replaced by a wildcard, query values dropped)
+and its skeleton. A list of three or thirty items therefore yields the same state, and logged-in and logged-out pages
+differ through their navigation bars, without any knowledge of the application. An action is identified by its state,
+its element and, for text input, the \emph{class} of the value typed (empty, whitespace, email, number, special
+characters, long, plain text), so typing two different words into one field counts as a duplicate.
+
+\paragraph{The explorer.} Each step sends the model a stateless prompt: the current page and the last ten steps, not
+a growing conversation, which keeps a step at about 1.5--2.8k tokens. The model answers with one JSON object holding
+up to six actions and an \emph{intent}: the verb, the object and the kind of thing it means to create, edit, delete,
+toggle, filter or submit. The intent is a statement of what the agent is doing, which it knows; it is not a prediction
+of how the application will respond, which it can only guess.
+
+\paragraph{Shared frontier.} Without coordination, parallel explorers rediscover the same navigation bar and the same
+forms. A shared frontier shows every worker one map of the run: elements present on at least half of the states are
+marked as navigation and do not count as work; each worker owns a \emph{focus area} (a route, or sibling routes
+merged, or a linked route no one has visited), reassigned when it runs dry or after 15 steps; text fields show which
+input classes have already been tried there. When a worker is assigned a new focus area, the harness takes it there
+by URL using the abstract state graph, without spending a model call on walking. The frontier is advisory: the model
+still chooses its actions.
+
+\subsection{Run Memory and Evidence}\label{sec:memory}
+
+The rules need more than the current page. A shared run memory records:
+\begin{itemize}[leftmargin=*]
+  \item an \textbf{action ledger}: for every write, the stated intent, the values actually typed, whether the
+  application accepted the write (status of the write request, validation messages), and the status of its check
+  (pending, verified, conflict, unknown);
+  \item \textbf{entities}: names, saved field values, toggles (favourited, followed) and displayed ages of items, per
+  page on which they were seen;
+  \item \textbf{list snapshots} per worker and page, so a revisit can be compared with what was there before;
+  \item an \textbf{abstract state graph}: route shapes, states and transitions with the worker that took them and
+  whether data changed.
+\end{itemize}
+An \textbf{evidence layer} adds what the page alone does not show: a timeline of same-origin network responses with
+their JSON bodies, the data each write sent, and transient messages (toasts, flash banners) captured while they are
+on screen. Several faults are visible only here. In our development application Conduit, for example, a seeded
+fault makes the server answer a favourite with the old count; the front end ignores that answer and increments the
+number itself, so no page ever shows a wrong number, but the answer and the page disagree.
+
+\subsection{Consistency Oracles}\label{sec:rules}
+
+\subsubsection{Evidence without a specification}
+A specification tells a tester what the application should do. Without one, a tester can still use what the
+application says about itself. We group the rules by the evidence they use:
+\begin{description}[leftmargin=*]
+  \item[In-page.] One page contradicts itself: a count lower than the items listed, a line total that is not quantity
+  times price, an item without a link among linked siblings, visible junk such as \texttt{NaN},
+  \texttt{undefined} or unfilled template markers.
+  \item[Cross-view.] Two views of the same data disagree: an item shows different ages on two pages, a link's text
+  disagrees with the heading of the page it opens, what this worker favourited is missing from its favourites list,
+  a ``your feed'' list holds authors the account does not follow, the server's answer to a click disagrees with the
+  number the page then shows.
+  \item[Intent--effect.] The agent's stated action and the application's response disagree: the write was accepted
+  but the created item is not shown, a deleted item is still there when the page is reopened in a fresh tab, a valid
+  form sent nothing and nothing changed, a filter returns items without the filtered term.
+  \item[Probe.] A controlled re-execution reveals a fault: an accepted form re-submitted with empty,
+  whitespace-only or over-long values produces a server error or accepts what it should reject; an Edit link offered
+  to the user is refused, or a hidden Edit address opens another user's form; a toggle clicked and undone does not
+  restore the count; the same URL opened in a fresh tab shows different content.
+  \item[Norm and declared.] The page breaks a constraint it declares itself: an in-page anchor without a target, two
+  tabs selected at once, a progress bar or rating outside its own limits.
+\end{description}
+The probe rules borrow established ideas: independent views of the same data must agree, as in
+Genie~\cite{genie-oopsla21}; unusual inputs reveal input-handling faults, as in
+InputBlaster~\cite{inputblaster-icse24}; access-control faults show under replay with another session, as in
+BACScan~\cite{bacscan-ccs25}; generic DOM invariants, as in Crawljax's invariant-based
+testing~\cite{mesbah-invariants-tse12}. Probes run in fresh browser tabs of the worker's own session, at most one per
+step and within a per-run cap, so they do not disturb the exploration they observe.
+
+\subsubsection{Tiers and guards}
+Rules differ in how certain a violation is. \textbf{T1} rules report contradictions that cannot be a matter of
+design: a count below its list, a server error on a re-submitted form. \textbf{T2} rules report likely defects that a
+design choice could explain: a list that changed on a revisit with no recorded action to explain it, a link whose
+destination heading differs from its text. \textbf{T3} is a single rule in which the model cites two texts it saw
+that cannot both be true; it is kept only if both quotes are on pages the worker actually saw. Every new rule starts
+at T2 and is promoted only after measurement.
+
+Each rule carries \emph{precision guards} learned from false alarms on fault-free applications during development,
+for example: a number counts as a count only as a standalone token (``Follow worker04'' is not a count of four); a
+revisit across a login or logout is not compared; activity feeds and view histories are volatile by design; a page
+still loading, screen-reader-only text and hidden elements are not read. A rule that has not run is never counted as
+having passed: every rule records, for every page it looks at, whether it detected a violation, ran without one, was
+not armed (its preconditions did not hold, with the reason), was suppressed by a guard, ran out of probe budget, or
+could not observe its evidence. This check-outcome log is what lets us say, for a missed fault, whether any rule
+ever looked at its page.
+
+\subsubsection{Fault families}\label{sec:families}
+To avoid writing rules for the two applications we developed on, we built the rule set from a table of web fault
+families merged from published taxonomies: the empirically validated web fault taxonomy of Marchetto, Ricca and
+Tonella~\cite{marchetto-taxonomy-jwe09}, generic Ajax invariants~\cite{mesbah-invariants-tse12}, an e-commerce bug
+taxonomy~\cite{kaner-cart-qw02}, Genie's independent-view property~\cite{genie-oopsla21}, setting-related and data
+manipulation faults from Android testing~\cite{setdroid-issta21,pbfdroid-fse23}, and the fault classes of the
+WebTestPilot benchmark~\cite{webtestpilot-fse26}. The table lists 163 families, grouped by the \emph{workflow
+primitives} applications share (create--read--update--delete, collections, ledgers, life cycles, capacity,
+scheduling, hierarchies, queries, aggregates, identity, sharing, files, rich clients, relations, contexts, media,
+navigation). For each family it records the evidence a tester without a specification can use against it. 152 of the
+163 families have a rule; the remaining 11 need a specification or are out of scope by definition (for example
+visual layout and performance). The released harness contains 140 rule identifiers. \todo{Table: rule families
+by evidence kind with 1--2 example rules each and the fault family codes they cover; full list in the artifact.}
+
+\subsection{Evidence Gate}\label{sec:gate}
+
+A candidate finding is reported only if it reproduces. When exploration ends, the gate replays each candidate from the
+worker's recorded steps, in a fresh browser context restored to the worker's session, after resetting the
+application's data to its seeded snapshot. It first tries the shortest window that reproduces the finding (the last
+step, then the last four steps, then the worker's full history) and then replays that window $k = 3$ times. A finding
+is \emph{confirmed} if all three replays reproduce it, \emph{flaky} if one or two do, \emph{rejected} if none does,
+and \emph{unverified} if no replay could run or the gate's time cap was reached. For a consistency finding, a fresh
+Sweeper is fed the replayed steps, and the finding reproduces when the same rule fires on the same subject. T1
+findings are replayed first; confirmed findings are shrunk further by delta debugging. An LLM judge gives a second
+opinion (bug or wrong expectation) on reproduced T2 and T3 findings; it never changes the gate's label, and precision
+is reported with and without it.
+
+Reproduction answers a narrower question than correctness: it shows that a finding is not an artefact of timing or
+of one session, not that the expectation behind it was right. This is why the rules, not the gate, carry the burden
+of precision, and why the gate runs on deterministic rules rather than on model predictions: a wrong prediction about
+deterministic behaviour reproduces as reliably as a real fault.
+
+\subsection{Implementation}\label{sec:impl}
+
+The system is a Python package of about \todo{count lines and modules at tag v5.0.1} lines built on Playwright, with
+an OpenAI-compatible LLM client; our runs use \texttt{gemini-3.5-flash-lite} (temperature 0.2, at most 800 output
+tokens per call, JSON mode). Each run writes a trace with one JSON line per event, the replay record per worker,
+the findings with their gate labels, the state graph, the run memory and the check-outcome log; every metric is
+recomputed offline from these files. A \emph{resweep} command replays a recorded run with a different rule set and no
+LLM calls, on the faulty and on a fault-free deployment, which let us develop and measure rules without spending model
+quota (\S\ref{sec:design}). Execution modes (read-only, reversible, controlled) are enforced in the browser's request
+router, not in the prompt; probes that strip client-side constraints or re-submit forms run only in controlled mode,
+on deployments we own.
