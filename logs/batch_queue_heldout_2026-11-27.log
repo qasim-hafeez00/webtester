@@ -37,3 +37,12 @@ Traceback (most recent call last):
 webtester.appctl.AppControlError: docker compose wait seed-loader failed:
 no containers for project "prestashop"
 
+# relaunch 2026-11-27 00:57 after D52c
+down
+down
+up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+2026-11-27 00:57 window 1: 15 run(s) left
+00:57 probe: OK
+healthy at http://127.0.0.1:4400; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+=== batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 1 --label psrep
+=== b0 n=4 psrep1 ===

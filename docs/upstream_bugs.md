@@ -96,5 +96,5 @@ Each was reproduced first on clean Conduit (faults off, 30b68e1 = upstream HEAD)
 BookStack B1-B3: filed by the user on Codeberg.
 - B1: codeberg.org/bookstack/bookstack/issues/6271 (26 Nov 2026, 17:08 CET), account qasimhafeez. Posted with the assistant's reference draft nearly verbatim (the user asked for drafts to rewrite); the user was advised to reword it (BookStack LLM rule) and to fill Browser Details (Microsoft Edge 158, Windows 11).
 - B2: codeberg.org/bookstack/bookstack/issues/6272 (26 Nov 2026, 17:12 CET), same account; posted with the assistant's reference draft nearly verbatim; Browser Details filled (Microsoft Edge 158, Windows 11).
-- B3: codeberg.org/bookstack/bookstack/issues/6273 (resubmitted by the user, 27 Nov 2026, 20:58 CET on 26 Nov per Codeberg), Browser Details filled.
+- B3: codeberg.org/bookstack/bookstack/issues/6273 (resubmitted by the user, Codeberg time 26 Nov 2026, 20:58 CET), Browser Details filled.
 - #6271 Browser Details still empty on 27 Nov.
