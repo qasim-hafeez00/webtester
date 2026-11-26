@@ -173,3 +173,20 @@ Only runs marked **valid** count towards reported results.
 | `20261028-000919_bookstack_b4_n4_bs4rep4` | valid | ok | B4 | 4 | 18 | 7.61 | 67 | 29 | 19 | 28% | 11 (10 conf.) | 0/18 | 202278 | BookStack Night 3, B4 rep 4 (harness v4 540887e, N = 4, 190k tokens, 30 min cap). Key 5; no 429s; all workers stopped on the token budget. |
 | `20261028-003851_bookstack_b3v3_n4_bs4rep5` | valid | ok | b3v3 | 4 | 18 | 8.58 | 78 | 37 | 21 | 25% | 0 | 0/18 | 200011 | BookStack Night 3, B3V3 rep 5 (harness v4 540887e, N = 4, 190k tokens, 30 min cap). Key 5; no 429s; all workers stopped on the token budget. |
 | `20261028-004736_bookstack_b4_n4_bs4rep5` | valid | ok | B4 | 4 | 18 | 8.38 | 72 | 43 | 25 | 23% | 16 (8 conf.) | 0/18 | 202363 | BookStack Night 3, B4 rep 5 (harness v4 540887e, N = 4, 190k tokens, 30 min cap). Key 5; no 429s; all workers stopped on the token budget. |
+| `20261030-050318_realworld_b4_n2_h5pilot` | unreviewed | ok | B4 | 2 | 10 | 5.14 | 47 | 14 | 8 | 20% | 12 (15 conf.) | 1/10 (F02) | 104759 |  |
+| `20261030-053252_realworld_b5_n2_h5pilot` | unreviewed | ok | b5 | 2 | 10 | 5.23 | 47 | 13 | 7 | 25% | 10 (13 conf.) | 1/10 (F02) | 97861 |  |
+| `20261030-055838_bookstack_b4_n2_bs5pilot` | unreviewed | ok | B4 | 2 | 18 | 5.23 | 36 | 18 | 13 | 21% | 6 (11 conf.) | 0/18 | 99853 |  |
+| `20261030-061725_bookstack_b5_n2_bs5pilot` | unreviewed | ok | b5 | 2 | 18 | 5.24 | 44 | 25 | 15 | 9% | 18 (8 conf.) | 0/18 | 135905 |  |
+| `20261102-195913_realworld_b4_n2_h5pilotb` | unreviewed | ok | B4 | 2 | 10 | 5.13 | 45 | 18 | 10 | 16% | 9 (5 conf.) | 1/10 (F02) | 93019 |  |
+| `20261102-202748_realworld_b5_n2_h5pilotb` | unreviewed | ⚠ stall 93s | b5 | 2 | 10 | 5.2 | 35 | 19 | 6 | 16% | 10 (7 conf.) | 0/10 | 83071 |  |
+| `20261102-205620_bookstack_b4_n2_bs5pilotb` | unreviewed | ok | B4 | 2 | 18 | 5.15 | 37 | 19 | 14 | 16% | 16 (3 conf.) | 0/18 | 111456 |  |
+| `20261102-212454_bookstack_b5_n2_bs5pilotb` | unreviewed | ⚠ gate failed | b5 | 2 | 18 | 5.12 | 41 | 25 | 19 | 15% | 16 | 0/18 | 121974 |  |
+| `20261103-014602_realworld_b4_n4_h5rep1` | unreviewed | ok | B4 | 4 | 10 | 9.74 | 88 | 28 | 10 | 38% | 16 (11 conf.) | 1/10 (F01) | 196484 |  |
+| `20261103-021801_realworld_b4_n4_h5rep2` | unreviewed | ok | B4 | 4 | 10 | 10.56 | 95 | 28 | 10 | 39% | 11 (9 conf.) | 1/10 (F01) | 198644 |  |
+| `20261103-025237_realworld_b4_n4_h5rep3` | unreviewed | ok | B4 | 4 | 10 | 13.38 | 86 | 33 | 10 | 28% | 17 (13 conf.) | 0/10 | 198998 |  |
+| `20261103-033401_realworld_b4_n4_h5rep4` | unreviewed | ok | B4 | 4 | 10 | 9.7 | 87 | 31 | 10 | 30% | 12 (10 conf.) | 2/10 (F01, F02) | 198281 |  |
+| `20261103-040815_realworld_b4_n4_h5rep5` | invalid | ⚠ 20 LLM failures | B4 | 4 | 10 | 1.42 | 10 | 7 | 6 | 5% | 3 (3 conf.) | 0/10 | 18431 | Night 4 (D65): key GEMINI_API_KEY_OLD out of daily quota after 1.4 min (20 x 429); rerun after the reset (D65a). |
+| `20261103-043354_bookstack_b4_n4_bs5rep1` | unreviewed | ok | B4 | 4 | 18 | 7.22 | 63 | 34 | 24 | 23% | 20 (11 conf.) | 0/18 | 203498 |  |
+| `20261103-050751_bookstack_b4_n4_bs5rep2` | unreviewed | ok | B4 | 4 | 18 | 7.44 | 66 | 38 | 26 | 14% | 23 (13 conf.) | 0/18 | 200050 |  |
+| `20261103-054309_bookstack_b4_n4_bs5rep3` | unreviewed | ok | B4 | 4 | 18 | 7.24 | 64 | 23 | 13 | 33% | 21 (8 conf.) | 0/18 | 201073 |  |
+| `20261103-061627_bookstack_b4_n4_bs5rep4` | unreviewed | ⚠ early stop | B4 | 4 | 18 | 7.42 | 64 | 35 | 23 | 20% | 28 (10 conf.) | 0/18 | 200414 |  |

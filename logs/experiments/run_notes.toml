@@ -670,3 +670,11 @@ note = "BookStack Night 3, B3V3 rep 5 (harness v4 540887e, N = 4, 190k tokens, 3
 ["20261028-004736_bookstack_b4_n4_bs4rep5"]
 status = "valid"
 note = "BookStack Night 3, B4 rep 5 (harness v4 540887e, N = 4, 190k tokens, 30 min cap). Key 5; no 429s; all workers stopped on the token budget."
+
+["20261103-040815_realworld_b4_n4_h5rep5"]
+status = "invalid"
+note = "Night 4 (D65): key GEMINI_API_KEY_OLD out of daily quota after 1.4 min (20 x 429); rerun after the reset (D65a)."
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"]
+status = "invalid"
+note = "Night 4 (D65): worker 3 crashed at 7.4 min, 'TypeError: function takes exactly 5 arguments (1 given)' (I98: a binary body decoded in Sweeper._fetch); rerun by the queue."

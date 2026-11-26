@@ -1,0 +1,1 @@
+cd /c/Users/Seraphindra/Desktop/agenticproject && { SKIP_CONDUIT=1 bash scripts/night4.sh; bash scripts/night4.sh; } >> logs/batch_queue_n4_2026-11-03.log 2>&1

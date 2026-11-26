@@ -2662,3 +2662,579 @@ by = "claude"
 ["20261102-195913_realworld_b4_n2_h5pilotb"."console_error|ERROR TypeError: Cannot read properties of undefined (reading <s>)\n    at n.addTag (http://<n>.<n>.<n>.<n>:<n>/chunk-BVFSTUM7.js:<n>:<n>)\n    at n.submitForm (h"]
 label = "F02"  # F02 throws in addTag | D63 pilot
 by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-filter|/|filter|backend"]
+label = "F10"  # tag filter lists articles without the tag (F10) | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-filter|/|filter|tooling"]
+label = "F10"  # tag filter lists articles without the tag (F10) | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-filter|/|filter|caching"]
+label = "F10"  # tag filter lists articles without the tag (F10) | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-filter|/|filter|css"]
+label = "F10"  # tag filter lists articles without the tag (F10) | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-filter|/|filter|test"]
+label = "F10"  # tag filter lists articles without the tag (F10) | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-filter|/|filter|performance"]
+label = "F10"  # tag filter lists articles without the tag (F10) | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-submit|/article/*|create|great article! <script>alert(<s>)</script>"]
+label = "new: Conduit answers HTTP 500 to a comment on an article whose slug holds parentheses (U4 family)"  # short comment, so not F01; observed 500, cause not verified by hand | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|I-delete|/article/*|great article on property-based testing! test comment code z4 worker04november <"]
+label = "F06"  # deleted comment still shown when the article is reopened (F06) | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|R19r|/|favourite|answer"]
+label = "F05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|R48c|/|null-storage"]
+label = "new: Conduit shows a blank page when its stored values are 'null'"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|R17|/article/*|blank|article title"]
+label = "U3"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|R11|/|page|<n>"]
+label = "F09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."console_error|ERROR {}"]
+label = "U5"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."http_5xx|POST /api/articles/*/comments|500"]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|R16|/article/*|long|write a comment..."]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-014602_realworld_b4_n4_h5rep1"."consistency|R17|/article/*|blank|write a comment..."]
+label = "U3"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|R19r|/|favourite|answer"]
+label = "F05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|R16|/article/*|long|write a comment..."]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|R17|/article/*|blank|write a comment..."]
+label = "U3"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|R07c|/|tab: your feed|/profile/dave"]
+label = "F08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."console_error|ERROR {}"]
+label = "U5"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|I-filter|/|filter|testing"]
+label = "F10"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|I-delete|/article/*|<b>awesome article!</b> \\<s>"]
+label = "F06"  # deleted comment still shown when the article is reopened | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."http_5xx|POST /api/articles/*/comments|500"]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|I-submit|/article/*|create|long comment"]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|R48c|/settings|null-storage"]
+label = "new: Conduit shows a blank page when its stored values are 'null'"  # same defect as on /, here on /settings | Night 4
+by = "claude"
+
+["20261103-021801_realworld_b4_n4_h5rep2"."consistency|I-submit|/article/*|create|this is a test comment."]
+label = "fp"  # gate: 0 of 3 replays reproduced it (transient) | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|R48c|/|null-storage"]
+label = "new: Conduit shows a blank page when its stored values are 'null'"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|R19r|/|favourite|answer"]
+label = "F05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|R16|/article/*|long|write a comment..."]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|R17|/article/*|blank|write a comment..."]
+label = "U3"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|R17|/article/*|blank|article title"]
+label = "U3"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|I-delete|/article/*|<script>alert(<s>)</script> test comment worker01november <n>, <n>"]
+label = "F06"  # deleted comment still shown when the article is reopened | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|I-filter|/|filter|testing"]
+label = "F10"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|I-delete|/article/*|this is a very long comment string meant to test how the comment box handles ext"]
+label = "F06"  # deleted comment still shown when the article is reopened | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."console_error|ERROR {}"]
+label = "U5"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."oracle_violation|shows|/settings|now|your settings"]
+label = "fp"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|R11|/|page|<n>"]
+label = "F09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|I-delete|/article/*|<h> worker01november <n>, <n>"]
+label = "F06"  # deleted comment still shown when the article is reopened | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|I-delete|/article/*|worker01november <n>, <n>"]
+label = "F06"  # deleted comment still shown when the article is reopened | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."console_error|ERROR <!DOCTYPE html>\n<html lang=<s>>\n<head>\n<meta charset=<s>>\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/profiles/</pre>\n</body>\n</html>\n"]
+label = "new: whitespace-only settings values accepted (username, email, password)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|I-delete|/article/*|<b>bold comment</b> worker01november <n>, <n>"]
+label = "F06"  # deleted comment still shown when the article is reopened | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."consistency|I-filter|/|filter|backend"]
+label = "F10"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-025237_realworld_b4_n4_h5rep3"."oracle_violation|shows|/settings|now|update settings"]
+label = "fp"  # saving settings goes to the profile page by design; the check expected the form | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|R48c|/|null-storage"]
+label = "new: Conduit shows a blank page when its stored values are 'null'"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|R16|/article/*|long|write a comment..."]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|R17|/article/*|blank|write a comment..."]
+label = "U3"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."http_5xx|POST /api/articles/*/comments|500"]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|I-submit|/article/*|create|lorem ipsum dolor sit amet, consectetur adipiscing elit. sed do eiusmod t"]
+label = "F01"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|R17|/article/*|blank|article title"]
+label = "U3"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|R11|/|page|<n>"]
+label = "F09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|I-filter|/|filter|testing"]
+label = "F10"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|I-delete|/article/*|<h> worker01november <n>, <n>"]
+label = "F06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."console_error|ERROR TypeError: Cannot read properties of undefined (reading <s>)\n    at n.addTag (http://<n>.<n>.<n>.<n>:<n>/chunk-BVFSTUM7.js:<n>:<n>)\n    at n.submitForm (h"]
+label = "F02"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|I-submit|/editor|create|very long article title test case for robustness and checking boundary be"]
+label = "F02"  # F02: a tag with a space throws in addTag, so submit sends nothing | Night 4
+by = "claude"
+
+["20261103-033401_realworld_b4_n4_h5rep4"."consistency|R07c|/|tab: your feed|/profile/worker02"]
+label = "F08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R23m|/|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # known upstream | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R43|/password/email|#main-content"]
+label = "new: BookStack's 'Skip to main content' link has no target on some layouts (guest pages, chapter pages)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R23m|/search?term|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R03|/search?term|<n> result found|some page"]
+label = "BS08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R04|/search?term|<n> result found|result found"]
+label = "BS08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R08|/books/*|touched|/books/test-book-x99|other"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R03|/user/admin|recently created chapters view all|custom chapter title"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R03|/user/admin|recently created books view all|custom book title"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R03|/user/admin|recently created shelves view all|shelf <n>"]
+label = "BS07"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R04|/user/admin|recently created chapters view all|chapter"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R04|/user/admin|recently created books view all|book"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R08|/user/admin|views|/books/book1|created"]
+label = "BS09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R63|/books/*/draft/*|5xx|/books/*/draft/*|abc"]
+label = "new: BookStack answers HTTP 500 for a draft address with a non-numeric id"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|G2|/books/book|book|+new page"]
+label = "fp"  # a 'New Page' link click (a GET) makes a draft named 'New Page'; the agent's own click, not recorded as a create | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R63|/settings/users/*|5xx|/settings/users/*|abc"]
+label = "new: BookStack answers HTTP 500 for a settings address with a non-numeric id (users, roles)"  # 500 instead of 404 for /settings/users/abc | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R63|/settings/roles/*|5xx|/settings/roles/*|abc"]
+label = "new: BookStack answers HTTP 500 for a settings address with a non-numeric id (users, roles)"  # 500 instead of 404 for /settings/roles/abc | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R10|/settings/users/*|test user abc testuserabc@bookstack.test"]
+label = "fp"  # the users list links each user to its edit page by design | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R10|/settings/roles|cancel"]
+label = "fp"  # 'Cancel' returns to the roles list by design | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|R42|/settings/users|upload|/settings/users"]
+label = "fp"  # unverified: an avatar is shown as an image, not by file name; check by hand after Night 4 | Night 4
+by = "claude"
+
+["20261103-043354_bookstack_b4_n4_bs5rep1"."consistency|I-submit|/settings/roles/new|create|test role beta"]
+label = "fp"  # unverified: reproduced 3/3 that nothing is sent; may be a required field the page enforces; check by hand after Night 4 | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R23m|/|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R43|/password/email|#main-content"]
+label = "new: BookStack's 'Skip to main content' link has no target on some layouts (guest pages, chapter pages)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R23m|/shelves|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # known upstream | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R08|/shelves/*|touched|/shelves/test-shelf-alpha-x7|created"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R08|/shelves/*|touched|/shelves/test-shelf-alpha-x7|updated"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R43|/login|#main-content"]
+label = "new: BookStack's 'Skip to main content' link has no target on some layouts (guest pages, chapter pages)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R63|/settings/roles/*|5xx|/settings/roles/*|abc"]
+label = "new: BookStack answers HTTP 500 for a settings address with a non-numeric id (users, roles)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R63|/settings/users/*|5xx|/settings/users/*|abc"]
+label = "new: BookStack answers HTTP 500 for a settings address with a non-numeric id (users, roles)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R42|/settings/users|upload|/settings/users"]
+label = "fp"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R63|/books/*/draft/*|5xx|/books/*/draft/*|abc"]
+label = "new: BookStack answers HTTP 500 for a draft address with a non-numeric id"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R03|/user/admin|recently created chapters view all|custom chapter title"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R03|/user/admin|recently created books view all|custom book title"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R03|/user/admin|recently created shelves view all|shelf <n>"]
+label = "BS07"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R04|/user/admin|recently created chapters view all|chapter"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R04|/user/admin|recently created books view all|book"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R08|/user/admin|views|/books/book1|created"]
+label = "BS09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R08|/books/*/page/*|touched|/books/test-book-beta-z9/page/test-page-zeta-z9|created"]
+label = "BS11"  # page Details read '2 days ago' | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R08|/books/*/page/*|touched|/books/test-book-beta-z9/page/test-page-zeta-z9|updated"]
+label = "BS11"  # page Details read '2 days ago' | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R08|/|views|/shelves/test-shelf-alpha-x7|created"]
+label = "BS10"  # book/shelf page reads '2 days ago', the dashboard the true age | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|G2|/|recent activity|-chapter <n>"]
+label = "fp"  # an activity feed changes with every worker's action | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R10|/settings/users/*|test user delta testdelta@bookstack.test"]
+label = "fp"  # the users list links each user to its edit page by design | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|I-submit|/settings/roles/new|create|role <b>alpha</b>!"]
+label = "fp"  # unverified: nothing sent on the new-role form (reproduced in bs5rep1); check by hand after Night 4 | Night 4
+by = "claude"
+
+["20261103-050751_bookstack_b4_n4_bs5rep2"."consistency|R23|/user/admin|recall|/books/*/page/*"]
+label = "fp"  # unverified: seeded pages may lack a search index | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R23m|/|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R43|/password/email|#main-content"]
+label = "new: BookStack's 'Skip to main content' link has no target on some layouts (guest pages, chapter pages)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R23m|/search?term|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R03|/user/admin|recently created chapters view all|custom chapter title"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R03|/user/admin|recently created books view all|custom book title"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R03|/user/admin|recently created shelves view all|shelf <n>"]
+label = "BS07"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R04|/user/admin|recently created chapters view all|chapter"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R04|/user/admin|recently created books view all|book"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R08|/user/admin|views|/books/book1|created"]
+label = "BS09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R03|/search?term|<n> result found|some page"]
+label = "BS08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R04|/search?term|<n> result found|result found"]
+label = "BS08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R08|/books/*|touched|/books/book-test-x7-bspecialb|other"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R08|/books/*|touched|/books/book-test-x7-bspecialb|updated"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R08|/books/*|touched|/books/book-test-x7-bspecialb|created"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R63|/books/*/draft/*|5xx|/books/*/draft/*|abc"]
+label = "new: BookStack answers HTTP 500 for a draft address with a non-numeric id"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."oracle_violation|shows|/search?exact[]&extras&filters[created_after]&filters[created_before]&filters[created_by]&filters[updated_after]&filters[updated_before]&search&tags[]&types[]|now|date_filter_query"]
+label = "fp"  # the model's check expected typed filter values as page text; they sit in input fields | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."oracle_violation|shows|/search?exact[]&extras&filters[created_after]&filters[created_before]&filters[created_by]&filters[updated_after]&filters[updated_before]&search&tags[]&types[]|now|<n>-<n>-<n>"]
+label = "fp"  # the model's check expected typed filter values as page text; they sit in input fields | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|I-filter|/books/*|search|test"]
+label = "fp"  # not reproduced (0 of 3) | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R18|/books/*|before-created|/books/book-test-x7-bspecialb"]
+label = "BS10"  # a book page's relative times read '2 days ago' against the book's true age | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R08|/books/*|views|/books/book-test-x7-bspecialb|created"]
+label = "BS10"  # a book page's relative times read '2 days ago' against the book's true age | Night 4
+by = "claude"
+
+["20261103-054309_bookstack_b4_n4_bs5rep3"."consistency|R18|/|before-created|/books/book-test-x7-bspecialb"]
+label = "BS10"  # a book page's relative times read '2 days ago' against the book's true age | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R23m|/|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R43|/password/email|#main-content"]
+label = "new: BookStack's 'Skip to main content' link has no target on some layouts (guest pages, chapter pages)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R23m|/search?term|wildcard|%"]
+label = "new: BookStack's search for '%' returns results that do not contain it (read as a wildcard)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R03|/user/admin|recently created chapters view all|custom chapter title"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R03|/user/admin|recently created books view all|custom book title"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R03|/user/admin|recently created shelves view all|shelf <n>"]
+label = "BS07"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R04|/user/admin|recently created chapters view all|chapter"]
+label = "BS06"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R04|/user/admin|recently created books view all|book"]
+label = "BS05"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/user/admin|views|/books/book1|created"]
+label = "BS09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R03|/search?term|<n> total results found|some page"]
+label = "BS08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R04|/search?term|<n> total results found|total results found"]
+label = "BS08"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/|views|/shelves/test-shelf-x9|created"]
+label = "BS10"  # book/shelf page reads '2 days ago', the dashboard the true age | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|G2|/|recent activity|-chapter <n>"]
+label = "fp"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/shelves/*|touched|/shelves/test-shelf-x9|created"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/shelves/*|touched|/shelves/test-shelf-x9|updated"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/books|views|/books/book1|created"]
+label = "BS09"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R63|/settings/users/*|5xx|/settings/users/*|abc"]
+label = "new: BookStack answers HTTP 500 for a settings address with a non-numeric id (users, roles)"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R10|/settings/users/*|test user alpha testuseralpha@bookstack.test"]
+label = "fp"  # the users list links each user to its edit page by design | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R42|/settings/users|upload|/settings/users"]
+label = "fp"  # same signature labelled before | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R23|/search?exact[]&extras&filters[created_after]&filters[created_before]&filters[created_by]&filters[not_viewed_by_me]&filters[updated_after]&filters[updated_before]&filters[updated_by]&filters[viewed_by_me]&search&tags[]&types[]|recall|/shelves/*"]
+label = "fp"  # unverified: seeded pages may lack a search index | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R10|/settings/users/*|test user alpha edited testuseralpha@bookstack.test"]
+label = "fp"  # the users list links each user to its edit page by design | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/shelves/*|touched|/shelves/testshelf-z9|created"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/shelves/*|touched|/shelves/testshelf-z9|updated"]
+label = "BS10"  # book/shelf age reads '2 days ago' | Night 4
+by = "claude"
+
+["20261103-061627_bookstack_b4_n4_bs5rep4"."consistency|R08|/|views|/shelves/testshelf-z9|created"]
+label = "BS10"  # book/shelf page reads '2 days ago', the dashboard the true age | Night 4
+by = "claude"
