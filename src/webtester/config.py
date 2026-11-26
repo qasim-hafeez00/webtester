@@ -26,20 +26,25 @@ PROVIDERS: dict[str, dict[str, str | None]] = {
 
 
 @dataclass(frozen=True)
-class Account:
-    username: str
-    email: str
-    password: str
-    role: str = ""  # v5 R3: the account's role name from `[[app.accounts]]` (empty: the template's one role)
-
-
-@dataclass(frozen=True)
 class LoginRecipe:
     """How a non-LLM agent logs in: field label -> value template, then a submit button."""
 
     path: str
     fields: dict[str, str]
     submit: str
+
+
+@dataclass(frozen=True)
+class Account:
+    username: str
+    email: str
+    password: str
+    role: str = ""  # v5 R3: the account's role name from `[[app.accounts]]` (empty: the template's one role)
+    # D68a (v5.0.1): per-role entry page and login form, for apps whose roles log in on different pages
+    # (PrestaShop: the shop's customer login vs the back office). Defaults keep every earlier app as it was;
+    # neither takes part in equality or hashing.
+    start: str = field(default="/", compare=False)
+    login: LoginRecipe | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -88,7 +93,8 @@ class AppConfig:
             a = self.accounts[(worker - 1) % len(self.accounts)]
             fmt = {"i": worker}
             return Account(username=a["username"].format(**fmt), email=a["email"].format(**fmt),
-                           password=a["password"].format(**fmt), role=a.get("role", ""))
+                           password=a["password"].format(**fmt), role=a.get("role", ""),
+                           start=a.get("start", "/"), login=LoginRecipe(**a["login"]) if a.get("login") else None)
         t = self.account_template
         fmt = {"i": worker}
         return Account(

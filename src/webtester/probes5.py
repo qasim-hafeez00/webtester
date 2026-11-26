@@ -60,7 +60,7 @@ from __future__ import annotations
 
 import asyncio
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 from .memory import entity_key, norm
@@ -596,7 +596,7 @@ class Probes:
         s2 = BrowserSession(session.browser, session.cfg, 970 + sw.worker)
         await s2.start()
         try:
-            ok = await s2.login(Account(sw.account.username, sw.account.email, sw.account.password + "-wrong"))
+            ok = await s2.login(replace(sw.account, password=sw.account.password + "-wrong"))  # D68a: keeps the role's form
             txt = (await s2.page.content())[:20000].lower()
         finally:
             await s2.close()
@@ -1359,7 +1359,7 @@ class Probes:
             s2 = BrowserSession(session.browser, session.cfg, 960 + sw.worker)
             await s2.start()
             try:
-                res[label] = await s2.login(Account(sw.account.username, sw.account.email, pw))
+                res[label] = await s2.login(replace(sw.account, password=pw))  # D68a: keeps the role's form
             finally:
                 await s2.close()
         if not res["new"]:

@@ -2447,7 +2447,14 @@ class Sweeper:
 
         try:
             r = await session.context.request.get(url, max_redirects=5, timeout=10000)
-            return r.status, (await r.text())[:200000] if body else None
+            if not body:
+                return r.status, None
+            try:
+                text = await r.text()
+            except Exception:  # noqa: BLE001 - I98 (v5.0.1): a binary body (image, PDF, ZIP) fails to decode, and
+                # Playwright's error rewrite turns the UnicodeDecodeError into a TypeError that ended the worker
+                text = (await r.body()).decode("utf-8", errors="replace")
+            return r.status, text[:200000]
         except PWError:
             return None, None
 

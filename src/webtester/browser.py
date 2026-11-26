@@ -865,7 +865,7 @@ class BrowserSession:
 
     # ---------- auth helper for non-LLM agents ----------
     async def login(self, account: Account) -> bool:
-        recipe = self.cfg.app.login
+        recipe = account.login or self.cfg.app.login  # D68a: an account may bring its role's login form
         if not recipe:
             return False
         vals = {"email": account.email, "password": account.password, "username": account.username}

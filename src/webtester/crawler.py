@@ -93,7 +93,7 @@ async def run_crawler(run: RunContext, session: BrowserSession, cfg: RunConfig, 
                 queue.append((sid, kind, key, desc))
         return sid
 
-    await session.goto("/")
+    await session.goto(cfg.app.account(worker).start)  # D68a: the role's entry page (default "/")
     register(await session.observe())
     passes = 1
     while True:

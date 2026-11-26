@@ -1,0 +1,81 @@
+# PrestaShop 8.2.8 (apps/prestashop), the held-out app (D51, D52): from the WebTestPilot benchmark, with its
+# injected faults (built after the v5.0.1 lock; the fault list is read only then, I50). Run with:
+#   python -m webtester --config configs/prestashop.toml app up --faults all
+#   python -m webtester --config configs/prestashop.toml run --agent b4 --workers 4 --tokens 190000 --minutes 30 ...
+
+[app]
+name = "prestashop"
+# D61 evaluation truth: fault_families.md section 4, row "Shop" (central and present primitives)
+app_type = "Shop"
+primitives = ["CRUD", "COLL", "LEDG", "LIFE", "CAP", "TREE", "QUERY", "AGG", "ID", "SHARE", "FILE", "REL", "CTX"]
+framework = "Symfony + legacy PHP/Smarty (SSR)"
+heldout = true
+base_url = "http://127.0.0.1:4400"
+compose_dir = "apps/prestashop"
+health_path = "/"
+# Snapshot restore (benchmark seed + their customer + worker accounts) and cache clear, about 7 s (D52 E3).
+reset_compose_args = ["exec", "-T", "webapp", "bash", "/agentic/bin/reset.sh"]
+setup_service = "seed-loader"
+# fault_script: set after the lock, when the benchmark's bug scripts are read and built (D51 section 6, I50).
+# D52: the benchmark has two roles, the seller (back office, admin@admin.com) and the buyer (shop customer,
+# auto.customer@example.com). Workers alternate: odd workers are sellers, even workers buyers (accounts below,
+# D68a start page and login per role). Default login (crawler checks, mode_refuses): the shop's customer login.
+blocked_text = []
+crawler_avoid_text = ["logout", "log out", "sign out"]
+
+[[app.accounts]]
+role = "seller"
+username = "seller{i:02d}"
+email = "seller{i:02d}@prestashop.test"
+password = "Worker-pw-2026"
+start = "/webtestpilot/index.php"
+login = { path = "/webtestpilot/index.php?controller=AdminLogin", fields = { "Email address" = "{email}", "Password" = "{password}" }, submit = "Log in" }
+
+[[app.accounts]]
+role = "buyer"
+username = "buyer{i:02d}"
+email = "buyer{i:02d}@prestashop.test"
+password = "Worker-pw-2026"
+start = "/"
+login = { path = "/login", fields = { "Email" = "{email}", "Password" = "{password}" }, submit = "Sign in" }
+
+[app.login]
+path = "/login"
+fields = { "Email" = "{email}", "Password" = "{password}" }
+submit = "Sign in"
+
+# [llm], [budget] and [run]: copied verbatim from configs/realworld.toml, so both apps run the
+# same model with the same settings (fairness rule, plan section 6). Change both files together.
+[llm]
+provider = "gemini"
+model = "gemini-3.5-flash-lite"
+temperature = 0.2
+max_output_tokens = 800
+json_mode = true
+min_interval_s = 6.5
+key_fallback = true
+api_key_env = "GEMINI_API_KEY_9"   # D52: PrestaShop pins key 9 (unused by Night 4); rotate on 429 as D41
+price_in = 0.0
+price_out = 0.0
+
+[budget]
+max_steps = 300
+max_minutes = 15
+max_tokens = 1500000
+
+[run]
+seed = 1
+headless = true
+out_dir = "runs"
+# v5 evidence layer (D58, D59): network timeline with JSON bodies, sent data of writes, transient
+# messages (R57, R51). On from 28 Oct for every v5 run; runs and resweeps before D59 had it off.
+capture_evidence = true
+# D61: every v5 mechanism on for the pilots: environment replay (R71: time zones, locale, phone width; add
+# "firefox", "webkit" after `playwright install firefox webkit`) and the measured-only coverage (R12, JS).
+env_axes = ["tz-west", "tz-east", "locale", "phone"]
+coverage_metrics = true
+# D62a: rules left out of the v5.0 report (they still run; findings go to findings_withheld.json).
+# Proposed set (D62a), switched on for the v5.0 candidate and its live pilots on 30 Oct:
+# I96 (2 Nov): R71 added; it runs in live runs only, so the v63 resweep never measured it, and in the live
+# pilots 16 of its 22 findings were judged wrong expectations (phone-width menus, local-time dates).
+exclude_rules = ["R02h", "R02m", "R09", "R09d", "R12c", "R21b", "R30", "R50m", "R65", "R68t", "R71"]

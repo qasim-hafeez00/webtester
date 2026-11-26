@@ -1,0 +1,90 @@
+# PrestaShop 8.2.8 from the WebTestPilot benchmark (code-philia/WebTestPilot-benchmark @ b3055bf7, prestashop/environment),
+# adapted to run as a long-lived app for exploration (D52). Differences from their compose are listed in README.md:
+# no per-task browser container, host port 4400 with PS_DOMAIN set to it, worker accounts, snapshot reset.
+name: prestashop
+
+services:
+  webapp:
+    build:
+      context: ./environment
+      dockerfile: app.Dockerfile
+    platform: linux/amd64
+    environment:
+      - PS_DEV_MODE=0
+      - PS_INSTALL_AUTO=1
+      # E1 (D52): the shop redirects every request to PS_DOMAIN, so it must be the address the browsers use
+      - PS_DOMAIN=127.0.0.1:4400
+      - ADMIN_MAIL=admin@admin.com
+      - ADMIN_PASSWD=admin12345
+      - PS_FOLDER_ADMIN=webtestpilot
+      - DB_SERVER=db
+      - DB_USER=root
+      - DB_PASSWD=root
+      - DB_NAME=prestashop
+      - TZ=Etc/UTC
+    ports:
+      - "127.0.0.1:4400:80"
+    volumes:
+      - app_webroot:/var/www/html
+      - ./environment:/agentic/environment:ro
+      - ./agentic:/agentic/bin:ro
+      - snap:/agentic/snap
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "-H", "Host: 127.0.0.1:4400", "http://localhost:80"]
+      interval: 3s
+      timeout: 10s
+      retries: 120
+      start_period: 120s
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    platform: linux/amd64
+    image: mysql:5.7
+    # E3 (D52): the last three flags are ours: one shared tablespace and relaxed flushing make the snapshot
+    # restore (276 tables dropped and recreated) fast on Docker Desktop; the app's queries and data are unchanged.
+    command: >
+      --innodb-purge-threads=1
+      --innodb-log-file-size=32M
+      --innodb-log-buffer-size=8M
+      --log-error-verbosity=1
+      --innodb-file-per-table=0
+      --innodb-flush-log-at-trx-commit=2
+      --innodb-doublewrite=0
+    environment:
+      MYSQL_DATABASE: prestashop
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 2s
+      timeout: 5s
+      retries: 25
+    restart: unless-stopped
+
+  # One-shot: benchmark seed (seed.sql, as their seed-loader.sh), their customer, our worker accounts, then the snapshot.
+  seed-loader:
+    build:
+      context: ./environment
+      dockerfile: app.Dockerfile
+    platform: linux/amd64
+    entrypoint: ["bash", "/agentic/bin/setup.sh"]
+    volumes:
+      - app_webroot:/var/www/html
+      - ./environment:/agentic/environment:ro
+      - ./agentic:/agentic/bin:ro
+      - snap:/agentic/snap
+    depends_on:
+      webapp:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  db:
+  app_webroot:
+  snap:

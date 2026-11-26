@@ -92,7 +92,7 @@ def load_replay_log(path: Path) -> dict[int, list[StepRecord]]:
 
 async def run_worker(run: RunContext, session: BrowserSession, policy, worker: int, max_steps: int) -> str:
     mem = Memory()
-    await session.goto("/")
+    await session.goto(session.cfg.app.account(worker).start)  # D68a: the role's entry page (default "/")
     errors = 0
     sweeper = run.sweepers.get(worker)
     graph = run.graph

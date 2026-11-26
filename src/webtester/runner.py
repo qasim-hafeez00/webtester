@@ -7,6 +7,7 @@ import json
 import platform
 import subprocess
 import time
+import traceback
 from collections import Counter
 from dataclasses import replace
 from datetime import datetime
@@ -158,7 +159,8 @@ async def run(cfg: RunConfig, agent: str, workers: int = 1, reset: bool = True, 
                 results = await asyncio.gather(*tasks, return_exceptions=True)
                 for w, r in enumerate(results, 1):
                     if isinstance(r, BaseException):
-                        trace.event("worker_crash", worker=w, error=f"{type(r).__name__}: {r}"[:2000])
+                        tb = "".join(traceback.format_exception(type(r), r, r.__traceback__))  # I98: where it crashed
+                        trace.event("worker_crash", worker=w, error=f"{type(r).__name__}: {r}"[:2000], traceback=tb[-4000:])
                         reasons.append(f"w{w}:crash")
                     else:
                         reasons.append(f"w{w}:{r}")
