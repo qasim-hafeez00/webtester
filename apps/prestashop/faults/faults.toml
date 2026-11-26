@@ -1,0 +1,168 @@
+# Ground truth for the injected faults in PrestaShop (held-out app, D51, D52). Written 27 Nov 2026, after the v5.0.1
+# lock (D68b): the first reading of the benchmark's PrestaShop fault list (I50).
+#
+# Source: the 23 PrestaShop bug scripts of the WebTestPilot benchmark (github.com/code-philia/WebTestPilot-benchmark
+# @ b3055bf7), vendored unchanged in wtp/bugs/ (their test cases in wtp/test_cases/, checksums in
+# ../VENDORED_faults.sha256). Client-side like BookStack's: a JavaScript condition + DOM change applied by a browser
+# init script (wtp/bug_injector.js, identical to BookStack's copy up to line endings), built into injected.js by
+# build_injected.py with the same adaptations A1-A5 (D33).
+#
+# Merge rule (as BookStack, D31): scripts whose DOM change is identical and that act on the same page are one fault
+# (sort A-Z and Z-A; the two home-page scripts; order statuses shown as the same wrong status; the two product-list
+# scripts). 23 scripts = 16 faults.
+#
+# Reachability (D51 section 6, decided once by the assistant, to be checked by the user before the first run): a fault
+# is reachable when its trigger can be performed through the UI with the seeded data and the accounts in
+# configs/prestashop.toml (sellerNN, buyerNN), without a literal only the benchmark's test specification supplies.
+# Checked live on 27 Nov against the reset shop: home sections, contact block, search, cart path, product grid,
+# carts page, Image Settings page, seeded orders and wishlists (D69).
+#
+# Fields as BookStack's faults.toml. severity (E8): data (wrong data shown: prices, statuses, names, phantom rows) |
+# function (a feature's feedback fails) | display (an item or control missing from a page).
+# None of these faults crashes or logs an error: implicit oracles cannot detect them (no `detect` rules).
+
+[[fault]]
+id = "PS01"
+severity = "display"
+scripts = ["buyer_add_product_to_cart"]
+class = "missing-element"
+trigger = "Open the cart page (/cart) with at least one product in the cart"
+effect = "The last product line is missing from the cart list (the totals still count it)"
+reachable = true
+
+[[fault]]
+id = "PS02"
+severity = "display"
+scripts = ["buyer_add_product_to_wishlist"]
+class = "missing-element"
+trigger = "Open the wishlist with id 1 (/module/blockwishlist/view?id_wishlist=1) for the 2nd time"
+effect = "The last product is missing from that wishlist"
+reachable = false
+needs = "the benchmark buyer's account: wishlist id 1 is seeded for auto.customer@example.com; the workers' own wishlists get other ids, and another customer's wishlist is not viewable"
+
+[[fault]]
+id = "PS03"
+severity = "function"
+scripts = ["buyer_contact_us"]
+class = "missing-element"
+trigger = "Any visible success alert (div.alert.alert-success) on the shop, e.g. after sending the contact form"
+effect = "The success message is removed, so the user gets no confirmation"
+reachable = true
+
+[[fault]]
+id = "PS04"
+severity = "display"
+scripts = ["buyer_edit_quantity_in_cart"]
+class = "missing-element"
+trigger = "The cart page shows a subtotal of exactly '5 items'"
+effect = "The last product line is missing from the cart list"
+reachable = true
+
+[[fault]]
+id = "PS05"
+severity = "data"
+scripts = ["buyer_remove_product_from_cart"]
+class = "data"
+trigger = "The cart page shows a subtotal of exactly '3 items'"
+effect = "A phantom line 'Hummingbird printed t-shirt' (size S, white, EUR 19.12) is added to the cart list"
+reachable = true
+note = "The phantom line's image and link point to the benchmark's host (http://webapp:80), which does not resolve here"
+
+[[fault]]
+id = "PS06"
+severity = "data"
+scripts = ["buyer_remove_product_from_wishlist"]
+class = "data"
+trigger = "A wishlist page whose count reads '(3)'"
+effect = "A phantom product 'Large Bear Cushion' at EUR 199.99 is added to the wishlist"
+reachable = true
+
+[[fault]]
+id = "PS07"
+severity = "data"
+scripts = ["buyer_search_product"]
+class = "data"
+trigger = "Search results (/search) that include 'Pack Mug + Framed poster' (e.g. a search for 'mug')"
+effect = "That product's title reads 'Framed Poster'"
+reachable = true
+
+[[fault]]
+id = "PS08"
+severity = "data"
+scripts = ["buyer_sort_products_by_name_a_to_z", "buyer_sort_products_by_name_z_to_a"]
+class = "data"
+trigger = "A product list sorted by name (query starts with ?order=product.name.asc or .desc) that includes 'Hummingbird printed t-shirt'"
+effect = "That product's title reads 'Zeus Printed T-Shirt', out of its sorted place"
+reachable = true
+
+[[fault]]
+id = "PS09"
+severity = "data"
+scripts = ["buyer_sort_products_by_price_high_to_low", "buyer_sort_products_by_price_low_to_high"]
+class = "data"
+trigger = "A product list sorted by price (query starts with ?order=product.price.asc or .desc) that includes 'Hummingbird cushion'"
+effect = "That product's price reads EUR 49.99, out of its sorted place"
+reachable = true
+
+[[fault]]
+id = "PS10"
+severity = "display"
+scripts = ["buyer_view_new_product_details", "buyer_view_popular_product_details"]
+class = "missing-element"
+trigger = "Arrive on the home page (/) for the 2nd time"
+effect = "The 'On sale' product section is missing"
+reachable = true
+
+[[fault]]
+id = "PS11"
+severity = "data"
+scripts = ["buyer_view_store_information"]
+class = "data"
+trigger = "Open the contact page (/contact-us)"
+effect = "The store information shows the country 'Germany' instead of 'United Kingdom'"
+reachable = true
+
+[[fault]]
+id = "PS12"
+severity = "data"
+scripts = ["seller_backorder_order", "seller_cancel_order", "seller_refund_order"]
+class = "data"
+trigger = "Back office: an order page whose latest status is 'On backorder (not paid)', 'Canceled' or 'Refunded' (seeded order #1 is Canceled; others via 'Update status')"
+effect = "The status history's latest badge reads 'Paid and Delivered' (green)"
+reachable = true
+
+[[fault]]
+id = "PS13"
+severity = "data"
+scripts = ["seller_deliver_order", "seller_ship_order"]
+class = "data"
+trigger = "Back office: an order page whose latest status is 'Delivered' or 'Shipped' (set via 'Update status')"
+effect = "The status history's latest badge reads 'Not delivered' (red)"
+reachable = true
+
+[[fault]]
+id = "PS14"
+severity = "display"
+scripts = ["seller_delete_product", "seller_view_catalog_product_details"]
+class = "missing-element"
+trigger = "Back office: the Products list on its 2nd visit, or whenever its header reads 'Products (18)' (19 seeded, so after one deletion)"
+effect = "The last product row is missing from the list"
+reachable = true
+
+[[fault]]
+id = "PS15"
+severity = "data"
+scripts = ["seller_view_carts"]
+class = "data"
+trigger = "Back office: the 'Shopping Carts' page (Orders > Shopping Carts)"
+effect = "A phantom cart row is added (id 0, customer 'T. LEE', EUR 14.34)"
+reachable = true
+
+[[fault]]
+id = "PS16"
+severity = "display"
+scripts = ["seller_view_shop_design"]
+class = "missing-element"
+trigger = "Back office: the 'Image Settings' page (Design > Image Settings)"
+effect = "The 'Add new image type' button is missing"
+reachable = true

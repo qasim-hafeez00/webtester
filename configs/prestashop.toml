@@ -16,11 +16,16 @@ health_path = "/"
 # Snapshot restore (benchmark seed + their customer + worker accounts) and cache clear, about 7 s (D52 E3).
 reset_compose_args = ["exec", "-T", "webapp", "bash", "/agentic/bin/reset.sh"]
 setup_service = "seed-loader"
-# fault_script: set after the lock, when the benchmark's bug scripts are read and built (D51 section 6, I50).
+# Client-side injected faults (WebTestPilot style, 23 scripts = PS01-PS16), built by apps/prestashop/faults/build_injected.py
+# after the v5.0.1 lock (D69).
+fault_script = "apps/prestashop/faults/injected.js"
 # D52: the benchmark has two roles, the seller (back office, admin@admin.com) and the buyer (shop customer,
 # auto.customer@example.com). Workers alternate: odd workers are sellers, even workers buyers (accounts below,
 # D68a start page and login per role). Default login (crawler checks, mode_refuses): the shop's customer login.
-blocked_text = []
+# D52a (27 Nov, chosen from the live back office before any fault was read): controls that would break the shop
+# for every later step of a run (modules removed, disabled or reset; code or themes uploaded). Account deletion,
+# password changes and the maintenance switch use generic labels ("Delete", "Save", "No") and stay open (threat, I100).
+blocked_text = ["Uninstall", "Yes, uninstall it", "Yes, disable it", "Yes, reset it", "Upload a module", "Add new theme"]
 crawler_avoid_text = ["logout", "log out", "sign out"]
 
 [[app.accounts]]

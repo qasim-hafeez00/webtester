@@ -2,3 +2,4 @@
 apps/**/*.sh text eol=lf
 apps/**/*.sql text eol=lf
 apps/bookstack/faults/injected.js text eol=lf
+apps/prestashop/faults/injected.js text eol=lf
