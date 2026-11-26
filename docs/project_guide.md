@@ -15,6 +15,7 @@ This is a living document. It explains the whole project, from the idea to the c
 
 | Date | Change | Sections |
 |---|---|---|
+| 27 Nov 2026 | Night 4 completed on v5.0 (5 valid runs per app; BookStack 6 of 13 faults per run vs 2 for v4, p = 0.008); v5.0.1 locked (I98 crash fix, per-role logins); PrestaShop set up as the held-out app, its faults read only after the lock (16 faults, 15 reachable); D51 pre-registration signed; held-out runs started; 7 real bugs reported upstream (Conduit 4, BookStack 3); scope cut for ISSTA (D66); Crawljax baseline written; first AI draft of the paper's stable sections (author to rewrite). New §7.11, §11.9 filled; §13, §14 updated | header, 7.11, 11.9, 13, 14 |
 | 3 Nov 2026 | v5.0 locked (D63-D64): live pilots, the causes of the faults they reached but did not report, four rule changes and one new rule each (R19r, R22h), one noisy rule left out (R71), the lock re-measured. Conduit now finds all 8 of its reachable faults in the recorded runs; BookStack stays at 8 of 13; precision 98-99%. New §7.10 | header, 7.10 |
 | 29 Oct 2026 | Preparing the v5.0 lock (D62): a script that checks the lock criteria; a test case on a faulty and a clean app for every rule (27 added; only the login and second-account checks wait for the replay); 7 more bugs found and fixed; a replay of the recorded runs with every v5 rule started as a pilot; a checklist of what is left. New §7.9 | header, 7.9, generated parts |
 | 29 Oct 2026 | v5 audited against its plan, the fault-family table and the paper's metric list (D61): every extension a family row names has its own rule (41 new rule ids, 140 in all); the missing plan items built (input retry, seeding to a second page, role and context in the state, coverage file, discovery checks, API contracts including GraphQL, browser storage, LLM-annotated lists as a condition, recorded-clock replays, safety records); an evaluator block for every metric; tests for every new rule except the login probes; 14 bugs found by the tests and fixed. New §7.8 | header, 7.8, generated parts |
@@ -754,6 +755,34 @@ noisy rule and four faults that the agent triggered without any rule reporting t
   has opened; BS13 removes a button and leaves nothing else to compare with. Seven more faults (Conduit F03, F04,
   BookStack BS14-BS18) cannot be triggered through the interface, or only with names from the benchmark's own test
   script, so they are outside every recall figure.
+
+### 7.11 Night 4, v5.0.1 and the held-out app (3-27 Nov)
+- **Night 4** ran the locked v5.0 live: 5 runs of the full system on each development app, 4 workers, 190k tokens
+  each (D65-D65d). It stopped 3 runs short on 3 Nov and was finished on 26 Nov with the same code. Two BookStack
+  runs were lost to one crash (I98: a link to an image or PDF ended a worker) and re-run. Results in §11.9.
+- **v5.0.1** (tag `v5.0.1`, commit `166d680`) adds only two things: the crash fix, and a start page and login form
+  per account role (D68, D68a), which PrestaShop needs because its sellers log in to a back office the shop does not
+  link to. Conduit and BookStack load unchanged. Its lock measurement (resweep v68) equals v5.0's on both apps
+  (D68b): Conduit 8 of 8 faults, 99% of findings real, 0.2 false alarms per clean run; BookStack 8 of 13, 98%, 0.4.
+- **PrestaShop, the held-out app** (D51, D52, D69). The pre-registration was signed by the author on 26 Nov before
+  any PrestaShop setup: harness, excluded rules, conditions (crawler B0, LLM exploration with crash-style oracles
+  only B3v2, full system B4), 5 runs each plus 5 runs of B4 on the fault-free shop, the Night 4 budget, and five
+  targets (B4 beats both others; at least 30% of reachable faults per run; at least 80% of confirmed findings real;
+  at most one false alarm per clean run; the gate loses at most 10 points). The shop (PrestaShop 8.2.8 from the
+  base paper's benchmark) was set up and its logins checked before its fault list was read. The benchmark's 23 bug
+  scripts make 16 faults; 15 are reachable (one needs the benchmark's own customer account), and 10 were triggered
+  live to check the injection. The author accepted the fault table, and the runs started on 27 Nov at 00:57.
+- **Real bugs reported** (D67): Conduit's backend, 4 issues (missing items answer 500, a duplicate name answers 500,
+  a password with spaces locks the user out, a bio cannot be cleared), filed after a check on the clean app;
+  BookStack, 3 issues on Codeberg (search treats `%` and `_` as wildcards; 500 for a non-numeric id; the skip link
+  has no target on guest pages), checked on its latest release and written by the author (BookStack's rules forbid
+  AI-written issues).
+- **Scope for ISSTA 2027** (D66): the paper-scale matrix of §14's old plan no longer fits after a 23-day pause, so
+  the fourth app, the scaling runs and 10 repetitions are cut; the external baseline is Crawljax (D70, written, to be
+  built after the held-out runs); an open-weight model only if time allows.
+- **Paper draft** (`paper/`): at the author's request, the assistant wrote a first draft of the sections that do not
+  depend on the held-out result (motivating example, approach, evaluation design, related work, threats); the author
+  rewrites the whole paper.
 
 ## 8. Code reference
 
@@ -2515,8 +2544,25 @@ The 5 valid Night 3 `b4` runs per app were replayed with the locked v4 rules and
 - Recall funnel: of BookStack's 34 missed fault-run pairs, 29 failed at reach or trigger (never reached, or reached without the fault firing) before any rule could run; on Conduit 8 of 10. The next gains are in exploration, not in more rules.
 - On the live Night 3 runs (§11.7) the evaluator reproduces the earlier numbers and adds: precision per distinct issue is lower than per finding (Conduit b4 68%, BookStack b4 23%); b4 beats b3v3 on faults found after Holm correction on both apps (Conduit p = 0.024, BookStack p = 0.016); the LLM judge agrees with the labels 42 times in 45 on Conduit and 4 in 10 on BookStack; a confidence score fitted on one app and tested on the other is miscalibrated (I53).
 
-### 11.9 Reserved
-Night 4 (PrestaShop) and later results are added here.
+### 11.9 Night 4: v5.0 live on the development apps (3 and 26 Nov, labels `h5rep`, `bs5rep`)
+Full system B4, 4 workers, 190k tokens, 30 minutes, all faults on, 5 valid runs per app, all on v5.0 (a31885b);
+every finding labelled by the assistant under the D45 rule. Compared with Night 3 (v4, same budget):
+
+| App | Version | Faults per run | Median | Found in any run | Findings that are real |
+|---|---|---|---|---|---|
+| Conduit | v4 | 5, 5, 5, 6, 4 | 5 of 8 | 6 of 8 | 80 of 98 (82%) |
+| Conduit | **v5.0** | 5, 5, 5, 6, 7 | 5 of 8 | **7 of 8** | **70 of 73 (96%)** |
+| BookStack | v4 | 3, 2, 2, 4, 2 | 2 of 13 | 5 of 13 | 20 of 52 (38%) |
+| BookStack | **v5.0** | 6, 6, 6, 8, 7 | **6 of 13** | **8 of 13** | **91 of 114 (80%)** |
+
+- BookStack: every v5.0 run found more faults than every v4 run (exact Mann-Whitney p = 0.008, A12 = 1.00).
+  Conduit: no significant difference per run (p = 0.48).
+- Lost by v5.0: F07 (Conduit) and BS03 (BookStack) were found by v4 runs and not by v5.0 runs.
+- These are development numbers: both apps were used to build v5. The held-out test is PrestaShop (§7.11).
+- Table: `logs/experiments/night4_results.md`.
+
+### 11.10 Reserved
+PrestaShop held-out results (D51) are added here.
 
 ## 12. Lessons, problems and threats to validity
 
@@ -2555,32 +2601,33 @@ From [paper ledger §8](paper_ledger.md):
 
 ## 13. Current standing
 
+*Updated 27 Nov 2026.*
+
 | Question | Evidence now | Assessment |
 |---|---|---|
-| RQ1 (G1) | Duplicates −34% to −48% at equal tokens, replicated on v1–v3; sharing drives it | Solid but small: efficiency only, one app so far; no extra bugs found |
-| RQ2 (G2) | v3: 69% → 74% on Conduit, 18% → 19% on BookStack, recall loss 21%. v4: 82% → 88% on Conduit, 38% → 48% on BookStack, recall loss 2.5–5% | The gate now keeps nearly all real findings; precision still short of 0.90, and most v4 false alarms come from two rules (I-create, R09) |
-| RQ3 (G3) | v3: Conduit 4/6 semantic faults, BookStack 0/18. v4: Conduit 3 semantic per run (4/6 across runs), BookStack 2 per run (5/18 across runs), against 0 for implicit oracles (p = 0.008) | v4 turns the BookStack zero into a positive, but on apps it was developed on; PrestaShop decides |
-| v4 | Locked; Night 3 labelled (§11.7) | Strong on both development apps; the test is PrestaShop |
-| v5 | D55 fixes built; resweeps complete (§11.8): BookStack 51% → 95% precision, faults per run 3 → 6 of 13; Conduit 85% → 99%, 5 → 6 of 8; fault-family table (163 families) and v5 plan (D58); evidence layer built, off by default | Promising on replays of recorded runs; not yet locked or run live. The plan puts measurement (recall funnel, check outcomes) before new rules |
-| Engineering | Harness, 2 apps, 166 tests, full logging, resweep and regate tools, evidence layer (on), check-outcome log, offline evaluator, generated family tracker, every v5 phase built (D60: 99 rules; not yet run on the apps) | Complete for the course; paper-scale runs need a VM and paid API |
+| RQ1 (G1) | Duplicates -34% to -48% at equal tokens, replicated on v1-v3; sharing drives it | Solid but small: efficiency only, Conduit only |
+| RQ2 (G2) | v4: gated precision 88% (Conduit), 48% (BookStack); recall loss 2.5-5%. v5 lock: 98-99% of findings real, 0.2-0.4 false alarms per clean run | Precision problem solved on the development apps; the held-out app decides whether it transfers |
+| RQ3 (G3) | v3 LLM checks: BookStack 0 of 13. v5.0 live (Night 4): Conduit 7 of 8 across runs, BookStack 6 of 13 per run (v4: 2) | Strong on the apps it was built on; PrestaShop is the test |
+| Held-out | PrestaShop set up, faults read after the lock, D51 signed, runs started 27 Nov | Result expected about 28 Nov |
+| Real bugs | 7 reported (Conduit 4, BookStack 3); none acknowledged yet | Target: at least 5 new, 2 acknowledged |
+| Engineering | v5.0.1 locked and pushed; Crawljax baseline written; paper draft of stable sections | Crawljax still to build and run |
 
-Overall, the system and the measurement pipeline are in place. There is one robust positive result (G1 duplicates) and one important negative held-out result (v3 G3 on BookStack). v4, and now v5, is the attempt to turn the negative into a general method. Whether the locked v5 holds on an app it was not designed on (PrestaShop) decides the paper's framing.
+The system and the measurement pipeline are complete and locked. The development results are strong and replicated
+live; the paper's framing now depends only on the pre-registered PrestaShop result.
 
 ## 14. Plan to the end
 
+*Updated 27 Nov 2026, after a 23-day pause (D66 scope cut).*
+
 | When | Work |
 |---|---|
-| 27–28 Oct | Night 3 done and labelled (§11.7); v5 fixes (D55) and resweeps (§11.8); fault families (D56, D57); v5 plan and evidence layer (D58) |
-| 28–30 Oct | **v5 phase 0:** Conduit resweep finished and labelled (done 28 Oct); recall funnel, check-outcome log, evaluator and family tracker (done 28 Oct, D59); evidence capture on (done); left: the D59 resweep (`scripts/resweep_d59.sh`), Conduit exposure log, the author's blind 20% re-label. **28 Oct (D60): every v5 phase and every family rule built**; next are live pilots (`b4`, `b5`) and the corpus apps' first start |
-| 30 Oct–2 Nov | **v5 phase 1:** check-outcome log; evidence layer on and measured; waits that poll to a deadline; session storage in gate replays; harness-health check; the D55 left-overs and exploration pilots (E1-E3); the cheap rules that run on the development apps. Set up PrestaShop and write D51 (its pre-registered targets) before any run. **v5.0 lock**, then Night 4 (Conduit, BookStack, PrestaShop) |
-| 1–4 Nov | Course paper (submitted 4 Nov), with v5.0 numbers |
-| 5–9 Nov | **Framing decision**: Option A (if v5 holds on PrestaShop): deterministic consistency oracles from the agents' run memory plus an evidence gate, with G1 as a supporting result. Option B (if not): an empirical study of what spec-free LLM web testers find and why they miss what they miss |
-| 5–25 Nov | **v5 phases 2-4** ([`docs/v5_plan.md`](v5_plan.md)): reach (form input from the page's own constraints, data seeding, one account per role, sitemap and network seeding, execution modes); evaluation set (10-12 clean apps, real historical bugs, second-variant faults, a rebranded control, a 60-page extraction benchmark); remaining mechanisms (environment replay, fault injection, payload checks, geometry and media). Also a fourth app, an external spec-free baseline (WebCQ or Crawljax), an open-weight model, VM setup |
-| mid-Nov | File the real bugs upstream; recruit a second human rater |
-| 30 Nov | **v5.1 lock**, every threshold frozen in D51 |
-| 1–13 Dec | Paper-grade matrix: 4 apps × 5 conditions × 10 reps, plus baseline, second model and scaling, about 295 runs on a rented VM with a paid API; held-out apps PrestaShop, InvoiceNinja, Indico and a CATTest subset with its category limits pre-registered |
-| 14 Dec–4 Jan | Statistics, figures, writing |
-| **5 Jan 2027** | **Go/no-go** on K1, K2, K3, K7 |
+| 27-28 Nov | PrestaShop held-out runs (B0, B3v2, B4 x 5 on the faulty shop; B4 x 5 on the clean shop); labelling; `webtester evaluate` against the five pre-registered targets |
+| about 29 Nov | **Framing decision:** Option A (consistency oracles as the contribution) if the targets hold; Option B (empirical study) or ICST 2027 NIER (13 Jan) if not |
+| 30 Nov-7 Dec | Build and run the Crawljax baseline (5 runs per app); the author's blind label sample (50 findings) and a second rater; open-weight model runs only if time allows |
+| from now | The author rewrites the paper from the AI draft in `paper/`, starting with the approach and evaluation design |
+| 8-20 Dec | Results tables and figures; results, discussion and introduction drafts |
+| 21 Dec-4 Jan | Full draft, review against ISSTA's criteria; anonymised artifact |
+| **5 Jan 2027** | **Go/no-go** |
 | 8 / 11 Jan 2027 | ISSTA abstract / paper; fallback ICST NIER on 13 Jan |
 
 Details and KPIs: [docs/issta2027_plan.md](issta2027_plan.md).
