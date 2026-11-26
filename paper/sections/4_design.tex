@@ -23,19 +23,30 @@ account per worker and a database snapshot restored before every run and every g
 
 \begin{table}[t]
 \caption{Subject applications. Reachable: faults whose trigger can be performed through the user interface with
-the seeded data and the configured accounts, without a literal that only a benchmark test case supplies.}
+the seeded data and the configured accounts, without a literal that only a benchmark test case supplies. Stars:
+GitHub stars on 27 Nov 2026 (Conduit: the upstream repositories of the Angular front end and the Express back end; BookStack: its GitHub
+repository, whose issue tracker has since moved to Codeberg).}
 \label{tab:subjects}
 \small
-\begin{tabular}{@{}lllrrl@{}}
+\begin{tabular}{@{}lllrrrl@{}}
 \toprule
-Application & Kind & Role & Faults & Reachable & Fault origin \\
+Application & Kind & Role & Stars & Faults & Reachable & Fault origin \\
 \midrule
-Conduit (RealWorld) & blogging, Angular + Express & development & 10 & 8 & seeded by us, server and client side \\
-BookStack 25.2.1 & wiki, Laravel & development & 18 & 13 & WebTestPilot benchmark (27 scripts) \\
-PrestaShop 8.2.8 & e-commerce, Symfony & \textbf{held out} & 16 & 15 & WebTestPilot benchmark (23 scripts) \\
+Conduit (RealWorld) & blogging, Angular + Express & development & 5.6k / 3.8k & 10 & 8 & seeded by us, server and client side \\
+BookStack 25.2.1 & wiki, Laravel & development & 19.2k & 18 & 13 & WebTestPilot benchmark (27 scripts) \\
+PrestaShop 8.2.8 & e-commerce, Symfony & \textbf{held out} & 9.3k & 16 & 15 & WebTestPilot benchmark (23 scripts) \\
 \bottomrule
 \end{tabular}
-\todo{add LOC, GitHub stars, seeded data sizes}
+
+\smallskip
+\begin{tabular}{@{}lp{0.8\linewidth}@{}}
+\multicolumn{2}{@{}l}{\emph{Seeded data} (restored before every run and every replay)} \\
+Conduit & 4 authors, 12 articles, 24 comments, 8 tags, 6 favourites; 16 worker accounts \\
+BookStack & 1 shelf, 3 books, 4 chapters, 6 pages, 5 comments, 7 tags (benchmark seed); 16 worker accounts \\
+PrestaShop & demo catalogue (19 products in 9 categories, 2 brands, 2 suppliers, 4 carriers, 5 content pages);
+5 orders, 6 carts, 1 wishlist (benchmark seed); 16 employee and 16 customer worker accounts \\
+\end{tabular}
+\todo{source lines per application (one counter for all three), after the held-out queue}
 \end{table}
 
 \paragraph{Conduit} is the RealWorld reference application (an Express and Prisma back end, and the Angular front

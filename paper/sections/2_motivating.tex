@@ -17,8 +17,8 @@ contradicts itself.
 \paragraph{What an LLM tester did.} We first tried the obvious design for a specification-free oracle: let the
 LLM explorer propose executable checks about the outcome of its own actions (``after saving, the page shows the new
 title'', ``after deleting, the comment is gone after a reload''). On our development app, Conduit, this found four
-of its six reachable semantic faults across five runs, where implicit oracles found none
-(\S\ref{sec:results}\todo{cross-reference the development history}). On BookStack, with the harness frozen and
+of its six reachable semantic faults across five runs (two per run), where implicit oracles found none
+(\S\ref{sec:rq3}). On BookStack, with the harness frozen and
 nothing tuned, the same design found \emph{none} of the 13 reachable injected faults in five runs, although the
 explorers triggered ten of them per run. In one run an explorer spent 50 steps on pages where a fault was visible and
 proposed six content checks, none about the affected list. Of the 32 false alarms it raised, 21 were guesses about
@@ -38,8 +38,8 @@ evidence a tester has without a specification: what one page says about itself, 
 say about each other, what the agent did and what the application then shows, and what a probe in a fresh browser
 session returns. In BS05's case, two rules fire independently: a count below its list (R04, tier T1) and a dead
 item among linked siblings (R03, T1). Each finding is then replayed three times on reset data in a fresh browser
-context before it is reported (\S\ref{sec:gate}). In our development runs these rules found BS05 in every run
-(\S\ref{sec:results}\todo{check the per-run count in night4\_results.md before citing}).
+context before it is reported (\S\ref{sec:gate}). In all five development runs of the final version, both rules
+reported BS05 (\S\ref{sec:rq3}).
 
 The rest of the paper describes how such rules are organised so that they carry over to applications they were not
 written for, how parallel LLM explorers feed them, and how they perform on a held-out application whose faults were

@@ -194,3 +194,10 @@ Only runs marked **valid** count towards reported results.
 | `20261126-180140_bookstack_b4_n4_bs5rep5` | invalid | ⚠ early stop | B4 | 4 | 18 | 9.78 | 65 | 37 | 23 | 27% | 30 (12 conf.) | 0/18 | 199426 | Night 4 (D65c): worker 4 crashed at 9.8 min, 'TypeError: function takes exactly 5 arguments (1 given)' (I98, second time); re-run on v5.0 (D65d). |
 | `20261126-184323_bookstack_b4_n4_bs5rep5` | valid | ok | B4 | 4 | 18 | 7.73 | 65 | 30 | 21 | 31% | 28 (11 conf.) | 0/18 | 201478 | BookStack Night 4 (D65d), B4 rep 5 second re-run (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key 5; no LLM failures, no crash. |
 | `20261126-191934_realworld_b4_n4_h5rep5` | valid | ok | B4 | 4 | 10 | 11.19 | 89 | 25 | 10 | 32% | 17 (7 conf.) | 1/10 (F02) | 197772 | Conduit Night 4 (D65c), B4 rep 5 re-run (harness v5.0 a31885b, N = 4, 190k tokens, 30 min cap). Key _OLD (fresh quota); no LLM failures. |
+| `20261127-005733_prestashop_b0_n4_psrep1` | unreviewed | ok | B0 | 4 | 16 | 31.66 | 573 | 100 | 3 | 61% | 4 | 0/16 | 0 |  |
+| `20261127-012951_prestashop_b3v2_n4_psrep1` | unreviewed | ok | B3v2 | 4 | 16 | 6.37 | 56 | 21 | 10 | 24% | 0 | 0/16 | 200523 |  |
+| `20261127-013636_prestashop_b4_n4_psrep1` | unreviewed | ok | B4 | 4 | 16 | 6.08 | 51 | 25 | 10 | 19% | 15 (4 conf.) | 0/16 | 204661 |  |
+| `20261127-021013_prestashop_b0_n4_psrep2` | unreviewed | ok | B0 | 4 | 16 | 30.18 | 706 | 111 | 3 | 60% | 13 | 0/16 | 0 |  |
+| `20261127-024046_prestashop_b3v2_n4_psrep2` | unreviewed | ok | B3v2 | 4 | 16 | 6.14 | 55 | 18 | 6 | 35% | 0 | 0/16 | 201932 |  |
+| `20261127-024717_prestashop_b4_n4_psrep2` | invalid | ⚠ stall 112s | B4 | 4 | 16 | 8.71 | 58 | 27 | 13 | 23% | 19 (9 conf.) | 0/16 | 206112 | Held-out (D51), B4 rep 2: unhealthy, stalled (all 4 workers paused 118-149 s together, 0 LLM failures; I101). Re-run under the protocol; queue relaunched 03:26. |
+| `20261127-032721_prestashop_b4_n4_psrep2` | unreviewed | ok | B4 | 4 | 16 | 6.97 | 57 | 25 | 10 | 27% | 13 (7 conf.) | 0/16 | 202972 |  |

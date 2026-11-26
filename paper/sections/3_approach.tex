@@ -2,8 +2,48 @@
 % section 2, decisions D13-D68a. To be rewritten by the author.
 \section{Approach}\label{sec:approach}
 
-Figure~\ref{fig:overview}\todo{overview figure: N workers, shared frontier and state graph, run memory and evidence
-layer, Sweeper with consistency rules, findings store, evidence gate} shows the system. $N$ LLM-driven workers explore
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth, node distance=4mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8mm},
+  shared/.style={box, fill=gray!12},
+  worker/.style={box, minimum width=27mm},
+  flow/.style={->, thick}]
+  % parallel workers
+  \node[worker] (w1) {Worker 1\\LLM explorer + browser};
+  \node[worker, below=2mm of w1] (wd) {\dots};
+  \node[worker, below=2mm of wd] (wn) {Worker $N$\\LLM explorer + browser};
+  % the application
+  \node[box, right=22mm of wd, minimum width=24mm, minimum height=26mm] (app)
+    {Web application\\(Docker, seeded;\\snapshot reset)};
+  % shared state above, memory below
+  \node[shared, above=6mm of w1, xshift=16mm, minimum width=58mm] (front) {Shared frontier + abstract state graph};
+  \node[shared, below=6mm of wn, xshift=16mm, minimum width=58mm] (mem)
+    {Run memory + evidence layer\\(actions, pages, network answers, messages)};
+  % oracles and gate
+  \node[box, below=6mm of mem, minimum width=58mm] (sweep)
+    {Sweeper per worker: consistency rules (T1--T3)\\after every step $\rightarrow$ candidate findings};
+  \node[box, right=6mm of sweep, minimum width=30mm] (gate)
+    {Evidence gate\\replay $k=3$ on reset data\\in fresh contexts};
+  \node[box, above=6mm of gate, minimum width=30mm] (out) {Confirmed findings\\(+ LLM judge on T2/T3)};
+  % edges
+  \draw[flow, <->] (w1.east) -- (app.west |- w1.east);
+  \draw[flow, <->] (wn.east) -- (app.west |- wn.east);
+  \draw[flow, <->] (front.south -| w1.north) -- (w1.north);
+  \draw[flow] (wn.south) -- (mem.north -| wn.south);
+  \draw[flow] (mem.south) -- (sweep.north);
+  \draw[flow] (sweep.east) -- (gate.west);
+  \draw[flow] (gate.north) -- (out.south);
+  \draw[flow, dashed] (gate.north east) to[out=60, in=-30] node[right, align=left] {reset +\\replay} (app.south east);
+\end{tikzpicture}
+\caption{Overview. $N$ LLM workers explore one application in parallel, coordinated by a shared frontier and state
+graph. Everything they do and see goes into a shared run memory, which deterministic consistency rules check after
+every step. Candidate findings are reported only if the evidence gate reproduces them.}
+\label{fig:overview}
+\end{figure}
+
+Figure~\ref{fig:overview} shows the system. $N$ LLM-driven workers explore
 one web application in parallel, each in its own browser context and account (\S\ref{sec:exploration}). A shared
 frontier and an abstract state graph coordinate where they go. Everything the workers do and see is recorded in a
 shared run memory, together with an evidence layer of network answers and short-lived messages
@@ -132,8 +172,33 @@ primitives} applications share (create--read--update--delete, collections, ledge
 scheduling, hierarchies, queries, aggregates, identity, sharing, files, rich clients, relations, contexts, media,
 navigation). For each family it records the evidence a tester without a specification can use against it. 152 of the
 163 families have a rule; the remaining 11 need a specification or are out of scope by definition (for example
-visual layout and performance). The released harness contains 140 rule identifiers. \todo{Table: rule families
-by evidence kind with 1--2 example rules each and the fault family codes they cover; full list in the artifact.}
+visual layout and performance). The released harness contains 140 rule identifiers. Table~\ref{tab:rules} groups
+the families by the evidence their rules use; the full family table, with each family's sources, rules and status,
+is in the artifact.
+
+\begin{table}[t]
+\caption{Fault families by the evidence their rules use (163 families; harness v5.0.1). A rule can serve families in
+several groups. Example rules are given with their tier.}
+\label{tab:rules}
+\small
+\begin{tabular}{@{}lrp{0.58\linewidth}@{}}
+\toprule
+Evidence & Families & Example rules \\
+\midrule
+What a page says about itself & 30 & R04 (T1) a count below the list it describes; R03 (T1) one item of a linked list
+links nowhere; R01 (T1) template junk or a stack trace shown as content \\
+Two views of the same data & 22 & R20 (T2) a list names an item differently from the item's own page; R10 (T2) a link
+opens a page titled for something else \\
+The agent's action and what follows & 63 & I-create (T1) an accepted create is shown neither where it led nor where
+it started; R22 (T2) an item added to a collection is missing from it \\
+A probe in a fresh or altered session & 27 & R63 (T2) edge addresses (\texttt{/items/abc}) give a 5xx or a soft 404;
+R17 (T2) a required field accepts empty or blank input \\
+Implicit signals & 6 & HTTP 5xx, uncaught page errors, failed requests \\
+Other (side crawl, cross-browser replay) & 4 & exploration of unvisited item pages; R71 (excluded, \S\ref{sec:design}) \\
+Not covered (needs a specification; out of scope) & 11 & e.g.\ visual layout judgement, performance \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Evidence Gate}\label{sec:gate}
 
@@ -155,7 +220,8 @@ deterministic behaviour reproduces as reliably as a real fault.
 
 \subsection{Implementation}\label{sec:impl}
 
-The system is a Python package of about \todo{count lines and modules at tag v5.0.1} lines built on Playwright, with
+The system is a Python package of 37 modules and about 15,300 lines (13,300 without blank lines and comments, tag
+v5.0.1) built on Playwright, with
 an OpenAI-compatible LLM client; our runs use \texttt{gemini-3.5-flash-lite} (temperature 0.2, at most 800 output
 tokens per call, JSON mode). Each run writes a trace with one JSON line per event, the replay record per worker,
 the findings with their gate labels, the state graph, the run memory and the check-outcome log; every metric is
