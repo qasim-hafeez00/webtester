@@ -93,4 +93,5 @@ Content: book "Gardening Notes", chapter "Spring Planting", page "Tomatoes" ("Wa
 | C4 | .../issues/199 | bio/image cannot be cleared | same |
 
 Each was reproduced first on clean Conduit (faults off, 30b68e1 = upstream HEAD) on 26 Nov; texts in `docs/upstream_reports/conduit/`.
-BookStack B1-B3: written and filed by the user on Codeberg (record the URLs here).
+BookStack B1-B3: filed by the user on Codeberg.
+- B1: codeberg.org/bookstack/bookstack/issues/6271 (26 Nov 2026, 17:08 CET), account qasimhafeez. Posted with the assistant's reference draft nearly verbatim (the user asked for drafts to rewrite); the user was advised to reword it (BookStack LLM rule) and to fill Browser Details (Microsoft Edge 158, Windows 11).
