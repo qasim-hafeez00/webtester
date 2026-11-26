@@ -1,0 +1,25 @@
+# External baseline K7 (D70). Started by scripts/run_crawljax.py, which sets OUT_DIR, INJECT_DIR, APP_PORT and FAULTS.
+name: wtbaseline
+services:
+  proxy:
+    image: mitmproxy/mitmproxy:11.0.2
+    command: ["mitmdump", "-q", "--listen-port", "8080", "-s", "/addon/inject.py", "--set", "block_global=false"]
+    environment:
+      - APP_PORT=${APP_PORT}
+      - UPSTREAM_HOST=host.docker.internal
+      - FAULTS=${FAULTS}
+      - INJECT_JS=${INJECT_JS}
+      - LOG_PATH=/out/proxy_log.jsonl
+    volumes:
+      - ./proxy:/addon:ro
+      - ${INJECT_DIR}:/inject:ro
+      - ${OUT_DIR}:/out
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  crawler:
+    build: .
+    depends_on: [proxy]
+    command: ["/out/crawljax_config.json"]
+    volumes:
+      - ${OUT_DIR}:/out
+    shm_size: 2gb
