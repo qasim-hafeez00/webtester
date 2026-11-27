@@ -345,3 +345,178 @@ wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.
 batch done, 0 failed run(s)
 === batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 3 --label psrep
 === b0 n=4 psrep3 ===
+run finished in 30.6 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261127-040159_prestashop_b0_n4_psrep3
+  run_id                   20261127-040159_prestashop_b0_n4_psrep3
+  agent                    b0
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_minutes', 'w2:max_minutes', 'w3:max_minutes', 'w4:max_minutes']
+  steps                    681
+  wall_minutes             30.17
+  unique_states            117
+  unique_routes            3
+  actions                  612
+  duplicate_action_rate    0.6095
+  failed_action_rate       0.0
+  findings                 7
+  findings_by_kind         {'request_failed': 1, 'console_error': 5, 'page_error': 1}
+  llm_calls                0
+  llm_retries              0
+  policy_errors            0
+  tokens_total             0
+  tokens_per_step          0.0
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b3v2 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 3 --label psrep
+=== b3v2 n=4 psrep3 ===
+run finished in 6.9 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261127-043250_prestashop_b3v2_n4_psrep3
+  run_id                   20261127-043250_prestashop_b3v2_n4_psrep3
+  agent                    b3v2
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    56
+  wall_minutes             6.58
+  unique_states            24
+  unique_routes            7
+  actions                  90
+  duplicate_action_rate    0.2889
+  failed_action_rate       0.0222
+  findings                 0
+  findings_by_kind         {}
+  llm_calls                56
+  llm_retries              3
+  policy_errors            0
+  tokens_total             199641
+  tokens_per_step          3565.0
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 3 --label psrep
+=== b4 n=4 psrep3 ===
+run finished in 35.1 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261127-044001_prestashop_b4_n4_psrep3
+  run_id                   20261127-044001_prestashop_b4_n4_psrep3
+  agent                    b4
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    60
+  wall_minutes             7.07
+  unique_states            26
+  unique_routes            11
+  actions                  111
+  duplicate_action_rate    0.2342
+  failed_action_rate       0.045
+  findings                 12
+  findings_by_kind         {'consistency': 12}
+  llm_calls                61
+  llm_retries              1
+  policy_errors            0
+  tokens_total             205204
+  tokens_per_step          3420.1
+  gate                     {'candidates': 12, 'confirmed': 8, 'unverified': 4, 'replays': 31, 'minutes': 20.91, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 8, 'judge_tokens': 2678, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       8
+  judge_verdicts           {'bug': 6, 'wrong_expectation': 2}
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
+=== b0 n=4 psrep4 ===
+run finished in 24.1 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261127-051518_prestashop_b0_n4_psrep4
+  run_id                   20261127-051518_prestashop_b0_n4_psrep4
+  agent                    b0
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:crash', 'w2:crash', 'w3:crash', 'w4:crash']
+  steps                    387
+  wall_minutes             23.76
+  unique_states            84
+  unique_routes            3
+  actions                  319
+  duplicate_action_rate    0.4953
+  failed_action_rate       0.0
+  findings                 5
+  findings_by_kind         {'page_error': 1, 'console_error': 2, 'http_5xx': 2}
+  llm_calls                0
+  llm_retries              0
+  policy_errors            0
+  tokens_total             0
+  tokens_per_step          0.0
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+unhealthy run (b0 n=4 psrep4), stopping the batch
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+2026-11-27 05:39 window 2: 6 run(s) left
+waiting 385 min for the quota reset
+      0 [main] bash (23872) child_copy: cygheap read copy failed, 0x800000000..0x800014A70, done 0, windows pid 23872, Win32 error 299
+   3740 [main] bash 1569 child_copy: dll data read copy failed, 0x21022D000..0x210239FB0, done 0, windows pid 23872, Win32 error 299
+   5918 [main] bash 1569 C:\Program Files\Git\usr\bin\bash.exe: *** fatal error in forked process - couldn't create signal pipe, Win32 error 5
+=== 2026-11-27 05:44 relaunched by the assistant: b0 psrep4 was unhealthy because all 4 browser pages closed at once (TargetClosedError, t=1439 s) when Windows ran low on virtual memory (System event 26 at 05:39:11, page file grown); B0 uses no LLM, so not quota (I102). Same command; runs with a healthy result are skipped. ===
+down
+down
+up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+2026-11-27 05:41 window 1: 6 run(s) left
+05:42 probe: OK
+healthy at http://127.0.0.1:4400; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+=== batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
+=== b0 n=4 psrep4 ===

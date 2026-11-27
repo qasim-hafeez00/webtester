@@ -201,3 +201,7 @@ Only runs marked **valid** count towards reported results.
 | `20261127-024046_prestashop_b3v2_n4_psrep2` | unreviewed | ok | B3v2 | 4 | 16 | 6.14 | 55 | 18 | 6 | 35% | 0 | 0/16 | 201932 |  |
 | `20261127-024717_prestashop_b4_n4_psrep2` | invalid | ⚠ stall 112s | B4 | 4 | 16 | 8.71 | 58 | 27 | 13 | 23% | 19 (9 conf.) | 0/16 | 206112 | Held-out (D51), B4 rep 2: unhealthy, stalled (all 4 workers paused 118-149 s together, 0 LLM failures; I101). Re-run under the protocol; queue relaunched 03:26. |
 | `20261127-032721_prestashop_b4_n4_psrep2` | unreviewed | ok | B4 | 4 | 16 | 6.97 | 57 | 25 | 10 | 27% | 13 (7 conf.) | 0/16 | 202972 |  |
+| `20261127-040159_prestashop_b0_n4_psrep3` | unreviewed | ok | B0 | 4 | 16 | 30.17 | 681 | 117 | 3 | 61% | 7 | 0/16 | 0 |  |
+| `20261127-043250_prestashop_b3v2_n4_psrep3` | unreviewed | ok | B3v2 | 4 | 16 | 6.58 | 56 | 24 | 7 | 29% | 0 | 0/16 | 199641 |  |
+| `20261127-044001_prestashop_b4_n4_psrep3` | unreviewed | ok | B4 | 4 | 16 | 7.07 | 60 | 26 | 11 | 23% | 12 (8 conf.) | 0/16 | 205204 |  |
+| `20261127-051518_prestashop_b0_n4_psrep4` | unreviewed | ⚠ early stop | B0 | 4 | 16 | 23.76 | 387 | 84 | 3 | 50% | 5 | 0/16 | 0 |  |

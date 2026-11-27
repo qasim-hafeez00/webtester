@@ -726,3 +726,7 @@ note = "BookStack Night 4 (D65), B4 rep 3 (harness v5.0 a31885b, N = 4, 190k tok
 ["20261127-024717_prestashop_b4_n4_psrep2"]
 status = "invalid"
 note = "Held-out (D51), B4 rep 2: unhealthy, stalled (all 4 workers paused 118-149 s together, 0 LLM failures; I101). Re-run under the protocol; queue relaunched 03:26."
+
+["20261127-051518_prestashop_b0_n4_psrep4"]
+status = "invalid"
+note = "Held-out (D51), B0 rep 4: unhealthy, all 4 workers crashed together (TargetClosedError) when Windows ran low on virtual memory at 05:39 (I102). Environment failure; re-run under the protocol; queue relaunched 05:44."
