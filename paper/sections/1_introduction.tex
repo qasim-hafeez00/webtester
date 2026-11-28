@@ -1,35 +1,48 @@
-% Draft stub (assistant, 27 Nov 2026). The introduction depends on the framing decision after the held-out runs;
-% the structure and the stable paragraphs are below. To be rewritten by the author.
+% Draft (assistant, 29 Nov 2026), Option B framing (D71). AI-written at the author's request, to be rewritten in full
+% by the author. Numbers marked \todo come from `webtester evaluate` after the held-out queue; never fill by hand.
 \section{Introduction}\label{sec:intro}
 
 LLM agents can now operate a browser well enough to explore a web application on their own, which makes autonomous
-end-to-end testing plausible: give an agent a URL and let it find bugs. Two questions decide whether this works in
-practice. Where does the oracle come from when there is no specification, and how many of the bugs the agent reports
-are real? The strongest recent system, WebTestPilot~\cite{webtestpilot-fse26}, reaches high precision and recall
-because a natural-language specification is given for every test; without it, LLM testers flag passing behaviour as
-failing~\cite{autonomous-web-agents-testers-issta25}, and implicit oracles see only crashes. Parallelism adds a third
-question: several agents exploring at once mostly repeat each other unless they coordinate~\cite{mast-neurips25}.
+end-to-end testing plausible: give an agent a URL and let it find bugs. Whether this works depends on the oracle. The
+strongest recent system, WebTestPilot~\cite{webtestpilot-fse26}, reaches high precision and recall because a
+natural-language specification is given for every test. Without one, LLM testers flag passing behaviour as
+failing~\cite{autonomous-web-agents-testers-issta25}, and implicit oracles (crashes, server errors, console errors)
+see only faults that announce themselves. Most published evaluations also measure a tester on applications its
+authors studied while building it, so it is rarely clear how much of a reported result carries over to an application
+nobody tuned for.
 
-\todo{Paragraph: our first attempt and its failure (LLM-proposed checks: 4 of 6 semantic faults on the development
-app, 0 of 13 on BookStack), and the insight: checks test the effect of the agent's own action, faults are often wrong
-content on arrival; the page and the run already contain an oracle.}
+This paper is an empirical study of that gap. We ask what specification-free web testers find, on the applications
+they were developed on and on one they were not, and \emph{where} they lose the faults they miss. We study four
+testers at equal budget: a breadth-first crawler with implicit oracles, Crawljax~\cite{crawljax-tweb12},
+parallel LLM explorers with implicit oracles, and the same explorers with a set of deterministic consistency rules and
+a reproduce-before-report gate. The last tester we built ourselves over two months on two development applications
+(Conduit and BookStack); we then locked its code and ran a pre-registered evaluation on a third application,
+PrestaShop, whose injected faults we had not read.
 
-\todo{Paragraph: the approach in one paragraph: parallel LLM explorers with a shared frontier; a run memory of what
-they did and saw, including server answers; deterministic consistency rules organised by fault family and evidence
-kind; a reproduce-before-report gate.}
+To explain misses rather than only count them, we follow every injected fault through a recall funnel: was the faulty
+page reached, did the fault fire, could a browser observe it, was any oracle armed on that page, was a finding raised,
+did it survive replay, and was it matched to the fault. The funnel turns a recall number into a diagnosis.
 
-\todo{Paragraph: evaluation summary and headline numbers: development apps (Conduit 8/8 reachable, BookStack 8/13 at
-the lock; Night 4 live medians 5/8 and 6/13), held-out PrestaShop (RQ1-RQ2 numbers against the pre-registered
-targets), real bugs reported (7 so far: Conduit 4, BookStack 3), and acknowledgements.}
+\todo{Paragraph: headline results. On the development applications the rule-based tester found a median of 5 of 8
+(Conduit) and 6 of 13 (BookStack) reachable faults per run (Night 4, locked code). On the held-out application it found
+\todo{N} of 15, against \todo{B0, B3v2, Crawljax}; all pre-registered targets except \todo{H4?} were missed. The funnel
+shows the loss is mainly \todo{reach/trigger: B4 triggered 7 of 48 fault-runs in reps 1--3}, and precision fell from
+0.96--0.98 to \todo{N} because rules tuned on two applications misread a third (fuzzy search, sale prices, demo
+content).}
+
+\todo{Paragraph: the second lesson, from the development history: oracles the LLM proposes test the effect of the
+agent's own action, so they miss content that is wrong on arrival (4 of 6 semantic faults on Conduit, 0 of 13 on
+BookStack); and replay proves that a finding reproduces, not that it is a bug.}
 
 Contributions \todo{finalise after the results}:
 \begin{itemize}[leftmargin=*]
-  \item a set of specification-free consistency rules for web applications, built from a table of 163 fault families
-  and organised by the evidence available without a specification, evaluated by rule and by tier;
-  \item a design in which parallel LLM explorers state intents and code judges outcomes from a shared run memory and
-  an evidence layer of server answers, with a reproduce-before-report gate;
-  \item an evaluation with a lock procedure and a pre-registered held-out application, including where LLM-proposed
-  oracles fail and why;
-  \item \todo{N} previously unknown defects reported to the maintainers of the subject applications, and a complete
-  artifact.
+  \item a pre-registered held-out evaluation of specification-free web testers, with locked code, a fault list read only
+  after the lock, and every target reported whether met or missed;
+  \item a recall funnel that attributes each missed fault to the stage where it was lost, applied to four testers on
+  three applications;
+  \item a cause analysis of why consistency rules and LLM-proposed checks that work on the development applications fail
+  or misfire on an unseen one, and of what replay-based gating confirms and loses;
+  \item an open tester with parallel LLM explorers, a shared frontier (\todo{34--48\%} fewer duplicate actions), consistency
+  rules from a table of 163 fault families, and a replay gate, together with the full artifact;
+  \item \todo{N} previously unknown defects reported to the maintainers of the subject applications.
 \end{itemize}

@@ -2617,18 +2617,17 @@ live; the paper's framing now depends only on the pre-registered PrestaShop resu
 
 ## 14. Plan to the end
 
-*Updated 27 Nov 2026, after a 23-day pause (D66 scope cut).*
+*Updated 29 Nov 2026: framing decided early as ISSTA 2027 Option B, an empirical study (D71).*
 
 | When | Work |
 |---|---|
-| 27-28 Nov | PrestaShop held-out runs (B0, B3v2, B4 x 5 on the faulty shop; B4 x 5 on the clean shop); labelling; `webtester evaluate` against the five pre-registered targets |
-| about 29 Nov | **Framing decision:** Option A (consistency oracles as the contribution) if the targets hold; Option B (empirical study) or ICST 2027 NIER (13 Jan) if not |
-| 30 Nov-7 Dec | Build and run the Crawljax baseline (5 runs per app); the author's blind label sample (50 findings) and a second rater; open-weight model runs only if time allows |
-| from now | The author rewrites the paper from the AI draft in `paper/`, starting with the approach and evaluation design |
+| 29-30 Nov | Finish the PrestaShop held-out runs (B0, B3v2, B4 reps 4-5; B4 x 5 on the clean shop), now launched through Task Scheduler (I105); label them (`scripts/label_ps.py`); hand checks HC1-HC6 on the clean shop; `webtester evaluate` against H1-H5, every target reported met or missed |
+| 30 Nov-7 Dec | Build and run the Crawljax baseline (5 runs per app, no LLM quota); recall-funnel and false-alarm-cause analyses for RQ2-RQ4; the author's blind label sample (50 findings) and a second rater |
+| from now | The author rewrites the paper from the AI draft in `paper/` (title, research questions and introduction already moved to Option B) |
 | 8-20 Dec | Results tables and figures; results, discussion and introduction drafts |
 | 21 Dec-4 Jan | Full draft, review against ISSTA's criteria; anonymised artifact |
-| **5 Jan 2027** | **Go/no-go** |
-| 8 / 11 Jan 2027 | ISSTA abstract / paper; fallback ICST NIER on 13 Jan |
+| **5 Jan 2027** | **Go/no-go** (ICST NIER on 13 Jan stays possible) |
+| 8 / 11 Jan 2027 | ISSTA abstract / paper |
 
 Details and KPIs: [docs/issta2027_plan.md](issta2027_plan.md).
 

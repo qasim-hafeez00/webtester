@@ -3,18 +3,21 @@
 \section{Evaluation Design}\label{sec:design}
 
 \subsection{Research Questions}
-\todo{Final wording depends on the framing decision after the held-out runs (Option A: consistency oracles as the main
-contribution; Option B: empirical study). The questions below fit Option A.}
+% Option B wording (D71, 29 Nov 2026). The system is one of the studied testers, not the claimed contribution.
 \begin{description}[leftmargin=*]
-  \item[RQ1 (Effectiveness).] On an application the system was not developed on, how many reachable injected faults
-  does it detect, compared with a crawler and with LLM explorers that use implicit oracles only, at equal budget?
-  \item[RQ2 (Reliability).] How precise are the reported findings, how many false alarms does the system raise on a
-  fault-free deployment, and what does the evidence gate cost and lose?
-  \item[RQ3 (Oracle design).] How do consistency rules compare with oracles the LLM proposes itself, and where in the
-  pipeline are missed faults lost?
-  \item[RQ4 (Parallel exploration).] Does a shared frontier reduce duplicated work among parallel LLM explorers at
+  \item[RQ1 (Transfer).] How many reachable injected faults do spec-free testers detect on the applications they were
+  developed on, and on an application none of them was developed on, at equal budget? Testers: a crawler with implicit
+  oracles, Crawljax, LLM explorers with implicit oracles, and LLM explorers with consistency rules and a replay gate.
+  \item[RQ2 (Where faults are lost).] For each missed fault, at which stage is it lost: never reached, reached but not
+  triggered, triggered but not observable, observable but no oracle armed, flagged but not confirmed, or confirmed but
+  not matched? How does the profile change from development to held-out application?
+  \item[RQ3 (Oracle transfer).] What do oracles the LLM proposes itself and deterministic consistency rules each find,
+  and why do rules tuned on two applications raise false alarms on a third (a cause table of held-out false alarms)?
+  \item[RQ4 (Reproduce before report).] What does replay-based evidence gating confirm, what does it lose, and why
+  (time limits, races, reproducibility versus correctness)?
+  \item[RQ5 (Parallel exploration).] Does a shared frontier reduce duplicated work among parallel LLM explorers at
   equal total budget?
-  \item[RQ5 (Real bugs).] Do the rules reveal previously unknown defects in the unmodified applications?
+  \item[RQ6 (Real bugs).] Which previously unknown defects in the unmodified applications did the testers reveal?
 \end{description}
 
 \subsection{Subjects}
