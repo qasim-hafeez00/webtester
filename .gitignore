@@ -21,3 +21,4 @@ dist/
 # Faults chosen at `app up --faults` for apps with client-side injected faults
 apps/*/.enabled_faults
 paper/overleaf_upload.zip
+baselines/crawljax/target/

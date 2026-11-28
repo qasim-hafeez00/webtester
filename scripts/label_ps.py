@@ -22,6 +22,10 @@ RULES = [  # (pattern on the signature, label, note); first match wins
     # --- by design (verified from the run evidence or the shop's settings)
     (r"\|R05\|[^|]*\|phantom$", "fp",
      "PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design"),
+    (r"\|I-filter\|/search\?controller&s\|search\|", "fp",
+     "PS_SEARCH_FUZZY = 1: fuzzy search lists near matches that do not contain the query, by design"),
+    (r"\|R64\|/(men|women)/[^|]*\|tabpanel\|", HAND,
+     "hand check pending (HC7): product page tab reported selected with its panel hidden after another tab is clicked"),
     (r"\|R01x\|[^|]*\|placeholder\|lorem ipsum", "fp",
      "the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak"),
     (r"\|R61\|/\|typeahead\|", "fp",

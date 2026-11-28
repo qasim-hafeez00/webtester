@@ -68,13 +68,17 @@ def main() -> int:
         accounts.append({"email": acc.email, "start": acc.start,
                          "login": {"path": login.path, "submit": login.submit,
                                    "fields": {k: v.format(**vals) for k, v in login.fields.items()}}})
-    jcfg = {"url": base + "/", "base": base, "browsers": a.browsers, "minutes": a.minutes,
+    # D70a: one start URL for all browsers; with several role start pages (PrestaShop: back office, shop), a proxy page
+    # links them all, so every role's area is reachable as with the harness's per-role start pages
+    starts = list(dict.fromkeys(acc["start"] or "/" for acc in accounts)) or ["/"]
+    start_url = base + ("/__wt/start" if len(starts) > 1 else starts[0])
+    jcfg = {"url": start_url, "base": base, "browsers": a.browsers, "minutes": a.minutes,
             "proxy_host": "proxy", "proxy_port": 8080, "out_dir": "/out/crawljax",
             "chromedriver": "/usr/bin/chromedriver", "wait_event_ms": 500, "wait_reload_ms": 500,
             "accounts": accounts, "avoid_text": list(app.crawler_avoid_text) + list(app.blocked_text)}
     (run / "crawljax_config.json").write_text(json.dumps(jcfg, indent=2), encoding="utf-8")
     inject = (ROOT / app.fault_script) if app.fault_script else None
-    env = dict(os.environ, OUT_DIR=str(run), APP_PORT=str(port),
+    env = dict(os.environ, OUT_DIR=str(run), APP_PORT=str(port), START_PAGES=",".join(starts),
                FAULTS=",".join(faults) if inject else "",
                INJECT_DIR=str(inject.parent if inject else run), INJECT_JS=f"/inject/{inject.name}" if inject else "")
     (run / "config.json").write_text(json.dumps({"tool": "crawljax 5.2.3", "app": app.name, "faults": faults,
@@ -111,12 +115,14 @@ def main() -> int:
                 for k, n in sigs.items()]
     (run / "findings.json").write_text(json.dumps(findings, indent=2), encoding="utf-8")
     # Crawljax may end before the cap when it has exhausted the states it finds; that is a valid run (exit recorded)
-    healthy = rc == 0 and bool(cj) and len(log) > 0
+    inject_errors = sum(r["kind"] == "inject_error" for r in log)
+    healthy = rc == 0 and bool(cj) and len(log) > 0 and inject_errors == 0
     summary = {"agent": "crawljax", "app": app.name, "label": a.label, "rep": a.rep, "workers": a.browsers,
                "minutes": round(wall, 2), "crawl_minutes": cj.get("minutes"), "states": cj.get("states"),
                "edges": cj.get("edges"), "exit": cj.get("exit"), "faults_enabled": faults,
                "faults_exposed": exposed, "findings": len(findings), "tokens": 0,
-               "health": {"ok": healthy, "returncode": rc, "proxy_events": len(log)}}
+               "start_url": start_url, "off_origin_blocked": sum(r["kind"] == "off_origin_blocked" for r in log),
+               "health": {"ok": healthy, "returncode": rc, "proxy_events": len(log), "inject_errors": inject_errors}}
     (run / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("states", "edges", "faults_exposed", "findings", "health")}))
     return 0 if healthy else 1

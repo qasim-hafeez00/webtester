@@ -742,3 +742,11 @@ note = "Held-out (D51), B0 rep 4, third try: failed at browser launch (Playwrigh
 ["20261129-021723_prestashop_b0_n4_psrep4"]
 status = "invalid"
 note = "Held-out (D51), B0 rep 4, fourth try: the runner, its browsers and the whole queue process tree disappeared together at 02:21:41 (t=250 s, 116 steps), with no error, no Windows event, no sleep; most likely ended with the assistant's tool session (I105). Re-run, queue relaunched through Windows Task Scheduler."
+
+["20261129-023856_prestashop_b0_n4_psrep4"]
+status = "valid"
+note = "Held-out (D51), B0 rep 4, fifth try: healthy, all 4 workers stopped at max_minutes; 482 steps, 112 states. Ran beside the Crawljax image pulls (docker pull, network-bound, from 02:48; D70a). Steps below reps 1-3 (573, 706, 681), but rep 5 without that load had 448, so the pulls do not explain it; B0's step count varies with the crawl path."
+
+["20261129-034248_prestashop_b0_n4_psrep5"]
+status = "valid"
+note = "Held-out (D51), B0 rep 5: healthy, all 4 workers stopped at max_minutes; 448 steps. The Crawljax compile ran only in its first minute (cancelled at 03:43:45 to keep B0 free of build load, D70a)."

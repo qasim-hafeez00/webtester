@@ -7,6 +7,11 @@
   and <script src="/__wt/injected.js"> (the same injected.js our harness adds as a Playwright init script).
 - /__wt/injected.js is served from INJECT_JS; /__wt/log is logged and answered 204 (never reaches the app).
 - Every 5xx answer from the app is logged.
+- Requests to any other origin are killed (connection error, as the harness's `route.abort` for out-of-scope
+  requests), so both tools see the same network: the app only (D70a).
+- /__wt/start (used when the accounts have more than one start page, e.g. PrestaShop's back office and shop) is a
+  plain page with one link per start page in START_PAGES, so Crawljax's single start URL reaches every role's area
+  as the harness's per-role start pages do (D70a).
 Log: one JSON object per line in LOG_PATH.
 
 Difference from our harness (reported): an inline <head> script runs slightly later than a Playwright init script
@@ -27,6 +32,9 @@ UPSTREAM = os.environ.get("UPSTREAM_HOST", "host.docker.internal")
 FAULTS = [f for f in os.environ.get("FAULTS", "").split(",") if f]
 INJECT_JS = os.environ.get("INJECT_JS", "")
 LOG_PATH = os.environ.get("LOG_PATH", "/out/proxy_log.jsonl")
+START_PAGES = [p for p in os.environ.get("START_PAGES", "").split(",") if p]
+START_HTML = ("<!doctype html><html><head><title>start</title></head><body>"
+              + "".join(f'<p><a href="{p}">{p}</a></p>' for p in START_PAGES) + "</body></html>")
 
 PRELUDE = (
     "<script>(function(){window.__WT_FAULTS__=" + json.dumps(FAULTS) + ";"
@@ -39,6 +47,12 @@ PRELUDE = (
     "})();</script>"
 )
 TAG = '<script src="/__wt/injected.js"></script>' if INJECT_JS and FAULTS else ""
+# Read once at start; a missing script must not let pages load silently without their faults
+try:
+    INJECT_BODY = open(INJECT_JS, "rb").read() if INJECT_JS else b""
+    INJECT_ERR = ""
+except OSError as e:
+    INJECT_BODY, INJECT_ERR = b"", f"{INJECT_JS}: {e}"
 _HEAD = re.compile(r"<head(\s[^>]*)?>", re.I)
 
 
@@ -55,7 +69,13 @@ class Inject:
             host_header = f"{r.host}:{r.port}"
             r.host = UPSTREAM
             r.headers["Host"] = host_header
-        if r.path.startswith("/__wt/log"):
+        elif not (r.host == UPSTREAM and r.port == APP_PORT):
+            _log({"kind": "off_origin_blocked", "method": r.method, "url": r.pretty_url[:300]})
+            flow.kill()
+            return
+        if r.path.startswith("/__wt/start"):
+            flow.response = http.Response.make(200, START_HTML, {"Content-Type": "text/html; charset=utf-8"})
+        elif r.path.startswith("/__wt/log"):
             try:
                 rec = json.loads(r.get_text() or "{}")
             except ValueError:
@@ -63,9 +83,11 @@ class Inject:
             _log({"kind": rec.get("k", "beacon"), "msg": rec.get("m", ""), "url": rec.get("u", "")})
             flow.response = http.Response.make(204)
         elif r.path.startswith("/__wt/injected.js"):
-            body = open(INJECT_JS, "rb").read() if INJECT_JS else b""
-            flow.response = http.Response.make(200, body, {"Content-Type": "application/javascript",
-                                                            "Cache-Control": "max-age=3600"})
+            if INJECT_ERR:
+                _log({"kind": "inject_error", "msg": INJECT_ERR, "url": r.pretty_url[:300]})
+            flow.response = http.Response.make(200 if not INJECT_ERR else 500, INJECT_BODY,
+                                               {"Content-Type": "application/javascript",
+                                                "Cache-Control": "max-age=3600"})
 
     def response(self, flow: http.HTTPFlow) -> None:
         resp = flow.response

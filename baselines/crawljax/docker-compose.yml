@@ -9,6 +9,7 @@ services:
       - UPSTREAM_HOST=host.docker.internal
       - FAULTS=${FAULTS}
       - INJECT_JS=${INJECT_JS}
+      - START_PAGES=${START_PAGES:-}
       - LOG_PATH=/out/proxy_log.jsonl
     volumes:
       - ./proxy:/addon:ro

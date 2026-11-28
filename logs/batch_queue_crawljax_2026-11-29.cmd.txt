@@ -1,0 +1,1 @@
+cd /c/Users/Seraphindra/Desktop/agenticproject && bash scripts/crawljax_queue.sh >> logs/batch_queue_crawljax_2026-11-29.log 2>&1
