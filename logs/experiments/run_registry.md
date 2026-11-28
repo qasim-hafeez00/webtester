@@ -204,4 +204,4 @@ Only runs marked **valid** count towards reported results.
 | `20261127-040159_prestashop_b0_n4_psrep3` | unreviewed | ok | B0 | 4 | 16 | 30.17 | 681 | 117 | 3 | 61% | 7 | 0/16 | 0 |  |
 | `20261127-043250_prestashop_b3v2_n4_psrep3` | unreviewed | ok | B3v2 | 4 | 16 | 6.58 | 56 | 24 | 7 | 29% | 0 | 0/16 | 199641 |  |
 | `20261127-044001_prestashop_b4_n4_psrep3` | unreviewed | ok | B4 | 4 | 16 | 7.07 | 60 | 26 | 11 | 23% | 12 (8 conf.) | 0/16 | 205204 |  |
-| `20261127-051518_prestashop_b0_n4_psrep4` | unreviewed | ⚠ early stop | B0 | 4 | 16 | 23.76 | 387 | 84 | 3 | 50% | 5 | 0/16 | 0 |  |
+| `20261127-051518_prestashop_b0_n4_psrep4` | invalid | ⚠ early stop | B0 | 4 | 16 | 23.76 | 387 | 84 | 3 | 50% | 5 | 0/16 | 0 | Held-out (D51), B0 rep 4: unhealthy, all 4 workers crashed together (TargetClosedError) when Windows ran low on virtual memory at 05:39 (I102). Environment failure; re-run under the protocol; queue relaunched 05:44. |

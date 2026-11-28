@@ -738,3 +738,7 @@ note = "Held-out (D51), B0 rep 4, second try: reached its 30 min budget (817 ste
 ["20261129-015154_prestashop_b0_n4_psrep4"]
 status = "invalid"
 note = "Held-out (D51), B0 rep 4, third try: failed at browser launch (Playwright's Chromium build 1208 missing: the ms-playwright folder had been emptied on 28 Nov 23:43, outside this project; I104). No steps. Queue stopped by the assistant, browsers reinstalled for the pinned Playwright 1.58.0 (same build), relaunched."
+
+["20261129-021723_prestashop_b0_n4_psrep4"]
+status = "invalid"
+note = "Held-out (D51), B0 rep 4, fourth try: the runner, its browsers and the whole queue process tree disappeared together at 02:21:41 (t=250 s, 116 steps), with no error, no Windows event, no sleep; most likely ended with the assistant's tool session (I105). Re-run, queue relaunched through Windows Task Scheduler."
