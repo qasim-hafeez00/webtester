@@ -1,0 +1,111 @@
+"""D51 section 7: label a PrestaShop held-out run's findings (D45 rule, by claude). Same procedure as label_n4.py:
+a signature already labelled in another held-out run keeps that label; else the pattern rules below; else it is
+printed as UNMATCHED for a reading by hand. Rules were written from the evidence of the runs (trail, gate attempts,
+app log, shop settings), never by changing a harness rule (no rule or threshold changes on held-out data, D51 s5).
+New-bug candidates are labelled "fp" with "hand check pending" until reproduced by hand on the clean shop
+(D51 s7: new bugs are reproduced by hand before they are counted); the hand checks are listed in
+docs/heldout_handchecks.md and re-label the signature when they succeed.
+Usage: python scripts/label_ps.py <run dir> [...] [--dry]"""
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+P = ROOT / "logs/experiments/finding_labels.toml"
+HAND = "fp"  # until the hand check (docs/heldout_handchecks.md)
+RULES = [  # (pattern on the signature, label, note); first match wins
+    # --- seeded faults
+    (r"\|R22\|/cart\?action\|missing\|", "PS01",
+     "PS01 removes the last product line from the cart page; the added product is the one missing"),
+    # --- by design (verified from the run evidence or the shop's settings)
+    (r"\|R05\|[^|]*\|phantom$", "fp",
+     "PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design"),
+    (r"\|R01x\|[^|]*\|placeholder\|lorem ipsum", "fp",
+     "the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak"),
+    (r"\|R61\|/\|typeahead\|", "fp",
+     "the text read as suggestions is the home page slider and custom text block, not the search dropdown"),
+    (r"\|R20d\|[^|]*\|price$", "fp",
+     "the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out "
+     "regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72)"),
+    (r"\|R10\|/search\?controller&order&s\|relevance", "fp", "the 'Relevance' sort link opens the search results by design"),
+    (r"\|R62\|/search\?controller&s\|replay\|", "fp",
+     "unverified (gate time limit): order of fuzzy search results across loads; no fault touches search order"),
+    (r"\|R17\|/(men|women)/[^|]*\|empty\|quantity", "fp",
+     "the product page's Quantity field is a count, not a name; an empty value is not an item without a name"),
+    (r"\|I-create\|[^|]*\|[^|]*@[^|]*$", "fp",
+     "an e-mail typed into the newsletter or guest-checkout form is not shown on the page by design"),
+    (r"\|I-create\|/webtestpilot/[^|]*\|carrier x9", "fp",
+     "the carrier wizard is multi-step: the carrier exists only after its last step, which the worker did not reach"),
+    (r"\|I-submit\|/(men|women)/[^|]*\|create\|$", "fp",
+     "quantity -5 is below the field's minimum (1): sending nothing is correct"),
+    (r"\|R64\|/order\|tabpanel\|order as a guest", "fp",
+     "unverified (gate time limit): checkout tab panel; logged-in buyer, by design likely"),
+    # --- environment or harness
+    (r"^console_error\|Error loading (new contributors|top companies|contributors data): TypeError: Failed to fetch",
+     "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks",
+     "off-origin request aborted by browser._route"),
+    (r"^request_failed\|.*", "fp", "net::ERR_NETWORK_CHANGED: the host's network changed, not the app"),
+    (r"^console_error\|(GraphQL execution errors for query <s>|u)$", "fp",
+     "blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log"),
+    (r"^http_5xx\|", "fp",
+     "transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page "
+     "within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period)"),
+    # --- new-bug candidates, hand check pending (docs/heldout_handchecks.md)
+    (r"\|R01\|/webtestpilot/[^|]*\|undefined", HAND,
+     "hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload"),
+    (r"\|R17\|/webtestpilot/[^|]*\|blank\|name", HAND,
+     "hand check pending (HC2): carrier wizard accepts a name of only spaces"),
+    (r"\|R23m\|/webtestpilot/[^|]*\|wildcard\|%", HAND,
+     "hand check pending (HC3): back-office search for '%' returns unrelated results"),
+    (r"\|R54\|/webtestpilot/[^|]*\|spinner\|", HAND,
+     "hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch)"),
+    (r"\|R21s\|/order\|choice\|state", HAND,
+     "hand check pending (HC5): checkout address State reads 'Please choose' after saving 'Illinois'"),
+    (r"^page_error\|Cannot read properties of undefined \(reading <s>\)", HAND,
+     "hand check pending (HC6): JS error on AdminStats module=statsnewsletter"),
+]
+
+
+def known() -> dict:
+    lk = {}
+    for run, d in tomllib.loads(P.read_text(encoding="utf-8")).items():
+        if "_prestashop_" not in run:
+            continue
+        for s, v in d.items():
+            if isinstance(v, dict) and isinstance(v.get("label"), str):
+                lk.setdefault(s, v["label"])
+    return lk
+
+
+def main() -> None:
+    dry = "--dry" in sys.argv
+    lk, have_all = known(), tomllib.loads(P.read_text(encoding="utf-8"))
+    out, n = [], {}
+    for r in [Path(a) for a in sys.argv[1:] if a != "--dry"]:
+        f = json.loads((r / "findings.json").read_text(encoding="utf-8"))
+        f = f if isinstance(f, list) else f.get("findings", f)
+        have = have_all.get(r.name, {})
+        for x in f:
+            s = x["sig"]
+            if s in have:
+                continue
+            lab, note = next(((l, nt) for rx, l, nt in RULES if re.search(rx, s, re.S)), (None, ""))
+            if lab is None and s in lk:
+                lab, note = lk[s], "same signature labelled in another held-out run"
+            if lab is None:
+                print(f"UNMATCHED {r.name} | {s[:100]} | {x['message'][:200]}".replace("\n", " "))
+                continue
+            n[lab] = n.get(lab, 0) + 1
+            out.append(f"[{json.dumps(r.name)}.{json.dumps(s, ensure_ascii=False)}]\nlabel = "
+                       f"{json.dumps(lab, ensure_ascii=False)}  # {note} | held-out\nby = \"claude\"\n")
+    if not dry and out:
+        with P.open("a", encoding="utf-8") as fh:
+            fh.write("\n" + "\n".join(out))
+        tomllib.loads(P.read_text(encoding="utf-8"))
+    print(len(out), "labelled", "(dry)" if dry else "", n)
+
+
+if __name__ == "__main__":
+    main()

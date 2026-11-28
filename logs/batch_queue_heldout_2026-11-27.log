@@ -520,3 +520,77 @@ up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05'
 healthy at http://127.0.0.1:4400; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
 === batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
 === b0 n=4 psrep4 ===
+unhealthy run (b0 n=4 psrep4), stopping the batch
+=== 2026-11-29 01:49 relaunched by the assistant (user: 'lets please continue'): the 05:42 b0 psrep4 re-run reached its 30 min budget (817 steps, trace to t=1802 s) but the process never wrote its result, the queue marked it unhealthy at 14:16 and the queue's bash died without waiting (no further lines); unclean shutdown 28 Nov 09:20 (I103). Same command; runs with a healthy result are skipped. ===
+down
+down
+up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+2026-11-29 01:51 window 1: 6 run(s) left
+01:51 probe: OK
+healthy at http://127.0.0.1:4400; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+=== batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
+=== b0 n=4 psrep4 ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\__main__.py", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\cli.py", line 144, in main
+    out = run_sync(cfg, args.agent, workers=args.workers, reset=not args.no_reset, label=args.label,
+                   gate=False if args.no_gate else None, gate_cfg=gate_cfg)
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\runner.py", line 467, in run_sync
+    out = asyncio.run(run(*args, **kwargs))
+  File "C:\Users\Seraphindra\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Seraphindra\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Seraphindra\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\src\webtester\runner.py", line 122, in run
+    browser = await pw.chromium.launch(headless=cfg.headless)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\.venv\Lib\site-packages\playwright\async_api\_generated.py", line 14547, in launch
+    await self._impl_obj.launch(
+    ...<16 lines>...
+    )
+  File "C:\Users\Seraphindra\Desktop\agenticproject\.venv\Lib\site-packages\playwright\_impl\_browser_type.py", line 97, in launch
+    await self._channel.send(
+        "launch", TimeoutSettings.launch_timeout, params
+    )
+  File "C:\Users\Seraphindra\Desktop\agenticproject\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Seraphindra\Desktop\agenticproject\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at C:\Users\Seraphindra\AppData\Local\ms-playwright\chromium_headless_shell-1208\chrome-headless-shell-win64\chrome-headless-shell.exe
+\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557
+\u2551 Looks like Playwright was just installed or updated.       \u2551
+\u2551 Please run the following command to download new browsers: \u2551
+\u2551                                                            \u2551
+\u2551     playwright install                                     \u2551
+\u2551                                                            \u2551
+\u2551 <3 Playwright Team                                         \u2551
+\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d
+unhealthy run (b0 n=4 psrep4), stopping the batch
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+2026-11-29 01:52 window 2: 6 run(s) left
+waiting 612 min for the quota reset
+      1 [main] bash (19944) child_copy: cygheap read copy failed, 0x800000000..0x800025F18, done 0, windows pid 19944, Win32 error 299
+   2042 [main] bash 508 child_copy: dll data read copy failed, 0x21022D000..0x210239FB0, done 0, windows pid 19944, Win32 error 299
+   4027 [main] bash 508 C:\Program Files\Git\usr\bin\bash.exe: *** fatal error in forked process - couldn't create signal pipe, Win32 error 5
+=== 2026-11-29 02:16 relaunched by the assistant: the 01:51 try failed at browser launch (Playwright browsers deleted outside the project, I104); Chrome Headless Shell 145.0.7632.6 (build 1208, same as all earlier runs) reinstalled and checked. Queue had gone to a 612 min wait, stopped. Same command. ===
+down
+down
+up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+2026-11-29 02:17 window 1: 6 run(s) left
+02:17 probe: OK
+healthy at http://127.0.0.1:4400; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+=== batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
+=== b0 n=4 psrep4 ===

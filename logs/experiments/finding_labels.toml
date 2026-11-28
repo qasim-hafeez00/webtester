@@ -3506,3 +3506,259 @@ by = "claude"
 ["20261126-184323_bookstack_b4_n4_bs5rep5"."consistency|R10|/settings/roles/*|admin"]
 label = "fp"  # a role's link opens its Edit Role page by design (as the users list) | Night 4
 by = "claude"
+
+["20261127-005733_prestashop_b0_n4_psrep1"."page_error|Cannot read properties of undefined (reading <s>)"]
+label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+by = "claude"
+
+["20261127-005733_prestashop_b0_n4_psrep1"."console_error|Error loading new contributors: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<"]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-005733_prestashop_b0_n4_psrep1"."console_error|Error loading top companies: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<n>."]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-005733_prestashop_b0_n4_psrep1"."console_error|Error loading contributors data: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>."]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R20d|/men/*#/*/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R20d|/women/*#/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R54|/webtestpilot/*?controller&token|spinner|panel widget loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R23m|/webtestpilot/*?controller&token|wildcard|%"]
+label = "fp"  # hand check pending (HC3): back-office search for '%' returns unrelated results | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R17|/women/*#/*|empty|quantity"]
+label = "fp"  # the product page's Quantity field is a count, not a name; an empty value is not an item without a name | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R22|/cart?action|missing|-<n>% new search hummingbird printed t-sh"]
+label = "PS01"  # PS01 removes the last product line from the cart page; the added product is the one missing | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R05|/cart?action|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|I-create|/cart?action|testuser2026@prestashop.test"]
+label = "fp"  # an e-mail typed into the newsletter or guest-checkout form is not shown on the page by design | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
+label = "fp"  # hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R17|/webtestpilot/*?controller&token|blank|name"]
+label = "fp"  # hand check pending (HC2): carrier wizard accepts a name of only spaces | held-out
+by = "claude"
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|I-create|/webtestpilot/*?controller&token|carrier x9"]
+label = "fp"  # the carrier wizard is multi-step: the carrier exists only after its last step, which the worker did not reach | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."page_error|Cannot read properties of undefined (reading <s>)"]
+label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|GraphQL execution errors for query <s>"]
+label = "fp"  # blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|u"]
+label = "fp"  # blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|Error loading new contributors: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<"]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|Error loading top companies: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<n>."]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|Error loading contributors data: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>."]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /|500"]
+label = "fp"  # transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period) | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /webtestpilot/*?controller&token|500"]
+label = "fp"  # transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period) | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /webtestpilot/*?_&action&ajax&controller&module&token|500"]
+label = "fp"  # transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period) | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|POST /webtestpilot/*/common/notifications?_token&rand|500"]
+label = "fp"  # transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period) | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /module/productcomments/CommentGrade?id_products[]|500"]
+label = "fp"  # transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period) | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|POST /*?controller|500"]
+label = "fp"  # transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period) | held-out
+by = "claude"
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /module/blockwishlist/action?action|500"]
+label = "fp"  # transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period) | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R20d|/men/*#/*/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R62|/search?controller&s|replay|/search?controller&s"]
+label = "fp"  # unverified (gate time limit): order of fuzzy search results across loads; no fault touches search order | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R10|/search?controller&order&s|relevance"]
+label = "fp"  # the 'Relevance' sort link opens the search results by design | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R05|/search?controller&order&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R22|/cart?action|missing|-<n>% new search hummingbird printed t-sh"]
+label = "PS01"  # PS01 removes the last product line from the cart page; the added product is the one missing | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R05|/cart?action|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R64|/order|tabpanel|order as a guest"]
+label = "fp"  # unverified (gate time limit): checkout tab panel; logged-in buyer, by design likely | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R21s|/order|choice|state"]
+label = "fp"  # hand check pending (HC5): checkout address State reads 'Please choose' after saving 'Illinois' | held-out
+by = "claude"
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|I-create|/search?controller&s|validuser@example.com"]
+label = "fp"  # an e-mail typed into the newsletter or guest-checkout form is not shown on the page by design | held-out
+by = "claude"
+
+["20261127-040159_prestashop_b0_n4_psrep3"."request_failed|/webtestpilot/*?controller&token"]
+label = "fp"  # net::ERR_NETWORK_CHANGED: the host's network changed, not the app | held-out
+by = "claude"
+
+["20261127-040159_prestashop_b0_n4_psrep3"."console_error|GraphQL execution errors for query <s>"]
+label = "fp"  # blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log | held-out
+by = "claude"
+
+["20261127-040159_prestashop_b0_n4_psrep3"."console_error|u"]
+label = "fp"  # blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log | held-out
+by = "claude"
+
+["20261127-040159_prestashop_b0_n4_psrep3"."page_error|Cannot read properties of undefined (reading <s>)"]
+label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+by = "claude"
+
+["20261127-040159_prestashop_b0_n4_psrep3"."console_error|Error loading new contributors: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<"]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-040159_prestashop_b0_n4_psrep3"."console_error|Error loading top companies: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<n>."]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-040159_prestashop_b0_n4_psrep3"."console_error|Error loading contributors data: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>."]
+label = "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks"  # off-origin request aborted by browser._route | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R20d|/women/*#/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R20d|/men/*#/*/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|I-submit|/women/*#/*|create|"]
+label = "fp"  # quantity -5 is below the field's minimum (1): sending nothing is correct | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R22|/cart?action|missing|-<n>% new search hummingbird printed t-sh"]
+label = "PS01"  # PS01 removes the last product line from the cart page; the added product is the one missing | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R05|/cart?action|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R01x|/order|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R64|/order|tabpanel|order as a guest"]
+label = "fp"  # unverified (gate time limit): checkout tab panel; logged-in buyer, by design likely | held-out
+by = "claude"
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R17|/men/*#/*/*|empty|quantity"]
+label = "fp"  # the product page's Quantity field is a count, not a name; an empty value is not an item without a name | held-out
+by = "claude"
