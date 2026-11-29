@@ -1,26 +1,124 @@
-% Stub, Option B order (D71, 29 Nov 2026). Results are written after the held-out runs (D51) and the external
-% baseline; numbers come from `python -m webtester evaluate` and logs/experiments/*_results.md only. Never fill by hand.
+% Option B (D71). AI draft (30 Nov 2026) for the author to rewrite. Every number comes from
+% `python -m webtester evaluate` (logs/experiments/heldout_eval_d51.md, night4_results.md, v5dev/lock_check_v68.md)
+% or scripts/heldout_tables.py (logs/experiments/heldout_tables.md); D73 records the held-out verdicts.
 \section{Results}\label{sec:results}
+
 \subsection{RQ1: Transfer from Development to Held-Out Application}\label{sec:rq1}
-\todo{Table: faults found per run (median, range, union) per tester (B0, Crawljax, B3v2, B4) on Conduit, BookStack
-(Night 4, locked code) and PrestaShop (D51, n = 5); H1/H2 verdicts with Holm-adjusted p and A12; per-fault table with
-exposure. Development vs held-out side by side is the paper's central table.}
+Table~\ref{tab:transfer} sets the locked tester (v5.0) on its two development applications beside the pre-registered
+held-out application. On Conduit and BookStack, B4 found a median of 5 of 8 and 6 of 13 reachable faults per run
+(union 7/8 and 8/13), with precision over all labelled findings of 0.96 and 0.80. On PrestaShop, under the same
+budget (four workers, 190k tokens, 30 minutes) and with no change to rules or thresholds, no tester found any of the
+15 reachable faults in any of its five runs. All four pre-registered hypotheses that could be tested failed:
+H1 (B4 finds more faults than B0 and B3v2; $A_{12} = 0.5$, $p_{holm} = 1.0$ for both), H2 (at least 30\% of reachable
+faults; observed 0\%), H3 (precision at least 0.80; observed 0 of 32 distinct issues), and H4 (at most 1.0 false alarm
+per run on the clean twin; observed 13.6, 95\% CI 10.6--17.2). H5 (gate recall loss) is undefined without a true
+detection.
+
+\begin{table}[t]
+\caption{Development versus held-out results of the locked tester (B4, $N = 4$, 190k tokens, 30 min, $n = 5$ runs
+per row). Development apps were tuned on; PrestaShop was set up and run under a pre-registration (D51).}
+\label{tab:transfer}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+App & Faults/run (median) & Union & Precision & Clean false alarms/run \\
+\midrule
+Conduit (dev) & 5/8 & 7/8 & 0.96 & 0.2$^{a}$ \\
+BookStack (dev) & 6/13 & 8/13 & 0.80 & 0.4$^{a}$ \\
+PrestaShop (held-out) & 0/15 & 0/15 & 0.00 & 13.6 (7.8 gate-confirmed) \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^{a}$ offline resweep of the lock check, gate-confirmed findings.}
+\end{table}
+
+The baselines fared no better. The crawler B0 and the exploration-only LLM tester B3v2 also found 0 of 15.
+\todo{Crawljax row (K7, five runs per app at the B0 budget) once the queue ends; same table for Conduit and BookStack.}
+Exploration differed by tester: B0 took a median of 573 steps and reached 111 abstract states but only 3 route
+shapes, while B4 took 57 steps, 25 states and 10 route shapes (states: $A_{12} = 1.0$ in favour of B0,
+$p_{holm} = 0.024$; routes: $p = 0.008$, exploratory). B3v2 and B4 did not differ significantly on any exploration
+measure.
+
 \subsection{RQ2: Where Faults Are Lost}\label{sec:rq2}
-\todo{Recall funnel per tester and app (first failed stage per fault x run): S1 reached, S2 triggered, S3 observed,
-S4 armed, S5 flagged, S6 confirmed, S7 matched. Reps 1--3: B4 triggered 7/48, matched 3 of those 7; B0 triggered
-15/48, matched 0. Figure: stacked bars, development vs held-out.}
+Table~\ref{tab:funnel} follows each reachable fault through the recall funnel. The largest loss is the earliest
+measurable one: a fault's effect became visible (S2, triggered) in only 23 of 75 fault-runs for B0, 11 for B3v2 and
+9 for B4, and 8 of the 15 reachable faults were never triggered by any tester. The faults that were triggered were
+then all lost at matching (S7): not one finding of any tester named a triggered fault. The triggered faults are
+concentrated: PS10 (a missing element on the new-product page) was visible in all 15 runs and caught by none;
+PS01 (the last cart line removed) was visible in 3 B3v2 and 3 B4 runs.
+
+\begin{table}[t]
+\caption{Recall funnel on PrestaShop: fault-runs passing each measured stage (15 reachable faults $\times$ 5 runs).}
+\label{tab:funnel}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Tester & S1 reached$^{b}$ & S2 triggered & S7 matched \\
+\midrule
+B0 & 10/20 & 23/75 & 0/75 \\
+B3v2 & 9/20 & 11/75 & 0/75 \\
+B4 & 8/20 & 9/75 & 0/75 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^{b}$ measured only for the four faults whose trigger is defined as one step's actions.}
+\end{table}
+
+The benchmark's triggers explain most of the never-triggered faults: each needs a specific state or page, such as a
+cart that reads exactly three or five items (PS05, PS04), a wishlist of three (PS06), a product list sorted by name or
+by price (PS08, PS09), a search that lists one pack product (PS07), a back-office order in a given status (PS12,
+PS13), or a rarely visited back-office page (PS14, PS16). The data-class faults (9 of 15) were triggered in 1 of 45
+B4 fault-runs; B0, which visits fixed pages repeatedly, triggered the page-bound ones (PS11, PS12, PS15) in every run
+but has no oracle for wrong content. \todo{Per-stage figure, development vs held-out,
+from the evaluator's funnel on the Night 4 runs.}
+
 \subsection{RQ3: Oracle Transfer}\label{sec:rq3}
-\todo{(a) LLM-proposed checks vs consistency rules on the same recorded runs (v3: Conduit 4/6 semantic, BookStack 0/13;
-v5 resweeps: BookStack faults per run 3 -> 6 of 13, precision 51\% -> 95\%). (b) Held-out false alarms by cause
-(fuzzy search read as phantom results, sale price vs struck-out price, demo Lorem ipsum, multi-step wizard, sandbox
-blocking an outside origin, ...), per rule and tier; clean-twin false alarms per run (H4).}
+The consistency rules that reached 0.96 and 0.80 precision on the development apps produced 65 findings on the faulty
+shop and 74 on the clean shop, none of them a seeded fault or a confirmed real defect. Table~\ref{tab:fa} lists them by
+rule. One rule dominates: R05 (a search for a made-up word must return nothing) fired 22 times on the clean shop,
+every time confirmed by the gate, because the benchmark shop enables fuzzy search, which by design returns near
+matches. The other causes are conventions the development apps did not have: demo content in Lorem ipsum (R01x), a
+sale price beside a struck-out regular price (R20d), link wording that differs from the target's title (R10), a
+multi-step carrier wizard whose item exists only after its last step (I-create), and an address form that resets the
+state when the country changes (R21s, I-create). Nine findings were our tool's own misreadings (label
+\emph{harness}): among them R22 took a product card's full text (badges and prices) as the item name and therefore
+reported a cart item as missing whether or not it was there; with the fault PS01 on, this coincided with the fault's
+symptom, and we first counted it as a detection before the same finding appeared on the clean shop.
+
+\begin{table}[t]
+\caption{B4 false alarms on PrestaShop by rule (all findings / gate-confirmed); top rules.}
+\label{tab:fa}
+\small
+\begin{tabular}{lrr}
+\toprule
+Rule (check) & Faulty shop & Clean shop \\
+\midrule
+R05 (no results for a made-up query) & 17 / 15 & 22 / 22 \\
+R10 (link text names its target) & 1 / 0 & 12 / 3 \\
+R01x (no placeholder text) & 6 / 3 & 5 / 5 \\
+R20d (structured data matches the page) & 8 / 4 & 2 / 2 \\
+R54 (loading indicators end) & 4 / 0 & 6 / 0 \\
+R17 (blank names rejected) & 4 / 0 & 5 / 1 \\
+Other 15 rules & 25 / 10 & 22 / 6 \\
+\midrule
+Total & 65 / 32 & 74 / 39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{RQ4: Reproduce Before Report}\label{sec:rq4}
-\todo{Gate: confirmed / flaky / rejected / unverified per app; cost; recall loss (H5) by cause (time limit, races,
-state); examples where a confirmed finding is reproducible but not a bug (R05 under fuzzy search, 3/3).}
+The evidence gate replayed B4's candidates three times on reset data. On the faulty shop it confirmed 32, found 2
+flaky, rejected 1 and left 30 unverified when its time limit ran out (median 21 minutes of gate time per run); on the
+clean shop it confirmed 39, rejected 6 and left 29 unverified. Reproducibility did not separate bugs from non-bugs:
+every confirmed finding was a false alarm, because the behaviours the rules misread (fuzzy search, sale prices,
+demo text) are deterministic and reproduce perfectly. The LLM judge attached to confirmed findings called 26 of 32
+(faulty shop) and 29 of 39 (clean shop) of them bugs. On the development apps the same gate kept precision at 0.98
+(lock check); there the rules were right about the app's conventions, so reproduction filtered noise rather than
+misreadings.
+
 \subsection{RQ5: Parallel Exploration}\label{sec:rq5}
 \todo{Shared frontier vs independent workers at equal tokens (duplicates -34\% to -48\%, p = 0.008, replicated over
-three harness versions, Conduit); held-out exploration metrics per tester (states, routes, steps, tokens per step:
-PrestaShop 3,581-4,013 vs BookStack about 2,300-2,974).}
+three harness versions, Conduit); held-out exploration per tester (above); tokens per step on PrestaShop
+3,307--4,238 vs BookStack about 2,300--2,974.}
+
 \subsection{RQ6: Real Defects}\label{sec:rq6}
-\todo{Table of previously unknown defects: Conduit \#196--\#199, BookStack \#6271--\#6273, PrestaShop after the hand
-checks HC1--HC6 (docs/heldout_handchecks.md); status and acknowledgements (anonymised).}
+\todo{Table of previously unknown defects: Conduit \#196--\#199, BookStack \#6271--\#6273; PrestaShop candidates
+HC1--HC8 after the author's hand checks on the clean shop (docs/heldout\_handchecks.md); status (anonymised).}

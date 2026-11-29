@@ -1,0 +1,382 @@
+# Blind check of Claude's PrestaShop held-out labels (D51 s7, ISSTA K8).
+# Label each entry yourself WITHOUT opening finding_labels.toml or docs/heldout_handchecks.md.
+# Vocabulary: PS01..PS16 (apps/prestashop/faults/faults.toml; a fault label only if the finding would not have
+# happened without that fault), "new: <what>" (a real bug of the shop), "env: <what>" (caused by the test
+# deployment), "harness: <what>" (our tool misread the page), or "fp" (the app behaves as designed).
+# 50 findings, stratified: b0-faulty 17, b4-clean 17, b4-faulty 16; seed 51.
+# Then run: python scripts/blind_sample_heldout.py --kappa
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|Error loading new contributors: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 3 step 607
+# page: http://127.0.0.1:4400/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=7F4sppXaECqe9O33i_cSnlfylM0MrykjZLKr3BhJRWA#/
+# message: "Error loading new contributors: TypeError: Failed to fetch\n    at http://127.0.0.1:4400/modules/ps_distributionapiclient/views/js/vue/assets/index.js?8.2.8:29:23562\n    at http://127.0.0.1:4400/modules/ps_distributionapiclient/views/js/vue/assets/index.js?8.2.8:14:7447\n    at Lr (http://127.0.0.1:44"
+# step 607: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13"
+# step 607: click [22] a "groups" href=/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=7F4sppXa
+label = ""
+
+["20261129-023856_prestashop_b0_n4_psrep4"."console_error|u"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 4 step 241
+# page: http://127.0.0.1:4400/men/1-1-hummingbird-printed-t-shirt.html#/1-size-s/8-color-white
+# message: "u"
+# step 241: navigate None = "http://127.0.0.1:4400/"
+# step 241: click [18] button "favorite_border"
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /module/blockwishlist/action?action|500"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 2 step 705
+# page: http://127.0.0.1:4400/
+# message: "GET /module/blockwishlist/action -> 500"
+# step 705: navigate None = "http://127.0.0.1:4400/"
+# step 705: click [55] a "Hummingbird Notebook" href=http://127.0.0.1:4400/stationery/18-36-hummingbird-notebook.html#/22-paper_
+label = ""
+
+["20261127-040159_prestashop_b0_n4_psrep3"."request_failed|/webtestpilot/*?controller&token"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 1 step 85
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=3277030d3d03ba1880941f76f6148d95
+# message: "GET /webtestpilot/index.php: net::ERR_NETWORK_CHANGED"
+# step 85: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=327"
+# step 85: click [35] a "Active Shopping Carts" href=http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminCarts&token=c
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|GraphQL execution errors for query <s>"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 2 step 508
+# page: http://127.0.0.1:4400/3-clothes
+# message: "GraphQL execution errors for query 'lists'"
+# step 508: navigate None = "http://127.0.0.1:4400/"
+# step 508: click [9] a "ACCESSORIES" href=http://127.0.0.1:4400/6-accessories
+label = ""
+
+["20261129-034248_prestashop_b0_n4_psrep5"."page_error|Cannot read properties of undefined (reading <s>)"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 1 step 124
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminStats&token=648f0c91c6ab1793064b2be41d6f360c&module=statsnewsletter
+# message: "Cannot read properties of undefined (reading 'data')"
+# step 124: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=327"
+# step 124: click [43] a "New Subscriptions" href=http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminStats&token=648f0
+label = ""
+
+["20261127-040159_prestashop_b0_n4_psrep3"."console_error|Error loading contributors data: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>."]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 3 step 545
+# page: http://127.0.0.1:4400/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=LZbi1s3xmkUiR8etXQ65YOXzSNCOHnBNlqCDx-c3K7w#/
+# message: "Error loading contributors data: TypeError: Failed to fetch\n    at http://127.0.0.1:4400/modules/ps_distributionapiclient/views/js/vue/assets/index.js?8.2.8:29:24271"
+# step 545: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13"
+# step 545: click [22] a "groups" href=/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=LZbi1s3x
+label = ""
+
+["20261129-023856_prestashop_b0_n4_psrep4"."console_error|GraphQL execution errors for query <s>"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 4 step 241
+# page: http://127.0.0.1:4400/men/1-1-hummingbird-printed-t-shirt.html#/1-size-s/8-color-white
+# message: "GraphQL execution errors for query 'lists'"
+# step 241: navigate None = "http://127.0.0.1:4400/"
+# step 241: click [18] button "favorite_border"
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|Error loading top companies: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<n>."]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 3 step 607
+# page: http://127.0.0.1:4400/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=7F4sppXaECqe9O33i_cSnlfylM0MrykjZLKr3BhJRWA#/
+# message: "Error loading top companies: TypeError: Failed to fetch\n    at http://127.0.0.1:4400/modules/ps_distributionapiclient/views/js/vue/assets/index.js?8.2.8:29:23821"
+# step 607: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13"
+# step 607: click [22] a "groups" href=/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=7F4sppXa
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /webtestpilot/*?_&action&ajax&controller&module&token|500"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 3 step 706
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13d57f45b742bb4937f55b5a5589c62
+# message: "GET /webtestpilot/index.php -> 500"
+# step 706: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13"
+# step 706: click [67] a "MOST VIEWED" href=#dash_most_viewed
+label = ""
+
+["20261127-040159_prestashop_b0_n4_psrep3"."console_error|Error loading new contributors: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 3 step 545
+# page: http://127.0.0.1:4400/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=LZbi1s3xmkUiR8etXQ65YOXzSNCOHnBNlqCDx-c3K7w#/
+# message: "Error loading new contributors: TypeError: Failed to fetch\n    at http://127.0.0.1:4400/modules/ps_distributionapiclient/views/js/vue/assets/index.js?8.2.8:29:23562\n    at http://127.0.0.1:4400/modules/ps_distributionapiclient/views/js/vue/assets/index.js?8.2.8:14:7447\n    at Lr (http://127.0.0.1:44"
+# step 545: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13"
+# step 545: click [22] a "groups" href=/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=LZbi1s3x
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /module/productcomments/CommentGrade?id_products[]|500"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 2 step 705
+# page: http://127.0.0.1:4400/
+# message: "GET /module/productcomments/CommentGrade -> 500"
+# step 705: navigate None = "http://127.0.0.1:4400/"
+# step 705: click [55] a "Hummingbird Notebook" href=http://127.0.0.1:4400/stationery/18-36-hummingbird-notebook.html#/22-paper_
+label = ""
+
+["20261129-023856_prestashop_b0_n4_psrep4"."http_5xx|GET /webtestpilot/*?controller&token|500"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 1 step 348
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=3277030d3d03ba1880941f76f6148d95
+# message: "GET /webtestpilot/index.php -> 500"
+# step 348: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=327"
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|GET /|500"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 4 step 703
+# page: http://127.0.0.1:4400/
+# message: "GET / -> 500"
+# step 703: navigate None = "http://127.0.0.1:4400/"
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."console_error|Error loading contributors data: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>."]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 3 step 607
+# page: http://127.0.0.1:4400/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=7F4sppXaECqe9O33i_cSnlfylM0MrykjZLKr3BhJRWA#/
+# message: "Error loading contributors data: TypeError: Failed to fetch\n    at http://127.0.0.1:4400/modules/ps_distributionapiclient/views/js/vue/assets/index.js?8.2.8:29:24271"
+# step 607: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13"
+# step 607: click [22] a "groups" href=/webtestpilot/index.php/modules/ps_distributionapiclient/top-contributors?_token=7F4sppXa
+label = ""
+
+["20261127-021013_prestashop_b0_n4_psrep2"."http_5xx|POST /*?controller|500"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 2 step 705
+# page: http://127.0.0.1:4400/
+# message: "POST /index.php -> 500"
+# step 705: navigate None = "http://127.0.0.1:4400/"
+# step 705: click [55] a "Hummingbird Notebook" href=http://127.0.0.1:4400/stationery/18-36-hummingbird-notebook.html#/22-paper_
+label = ""
+
+["20261129-023856_prestashop_b0_n4_psrep4"."page_error|Cannot read properties of undefined (reading <s>)"]
+# b0-faulty | shop: faulty (all 16 faults on) | gate: candidate | worker 1 step 121
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminStats&token=648f0c91c6ab1793064b2be41d6f360c&module=statsnewsletter
+# message: "Cannot read properties of undefined (reading 'data')"
+# step 121: navigate None = "http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=327"
+# step 121: click [43] a "New Subscriptions" href=http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminStats&token=648f0
+label = ""
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R10|/search?controller&order&s|relevance"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 4 step 12
+# page: http://127.0.0.1:4400/search?controller=search&s=Hummingbird&order=product.name.asc
+# message: "[R10 T2] the link 'Relevance' in 'a list' opens a page titled 'SEARCH RESULTS'"
+# step 12: click [12] a "Name, A to Z" href=http://127.0.0.1:4400/search?controller=search&s=Hummingbird&order=product.name.asc
+label = ""
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R21s|/address|choice|state"]
+# b4-clean | shop: clean (no faults on) | gate: unverified | worker 2 step 28
+# page: http://127.0.0.1:4400/address
+# message: "[R21s T2] 'New York' was chosen for 'State' and saved (step 24); the form now shows 'Please choose'"
+# step 28: click [24] button "SAVE" form#1
+label = ""
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+# b4-clean | shop: clean (no faults on) | gate: unverified | worker 1 step 13
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=3277030d3d03ba1880941f76f6148d95
+# message: "[R54 T2] a loading indicator (loading) is still shown 27 s after it first appeared, with the page settled"
+# step 13: click [11] a "store Catalog" href=/webtestpilot/index.php/sell/catalog/products?_token=8IN-d2DSf7Vg8qvcl4hz13tKdmuG_
+label = ""
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R01x|/|placeholder|lorem ipsum"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 4 step 1
+# page: http://127.0.0.1:4400/
+# message: "[R01x T2] placeholder text shown: 'Lorem ipsum'"
+# step 1: navigate None = "/webservice"
+label = ""
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R54|/webtestpilot/*?controller&token|spinner|panel widget loading"]
+# b4-clean | shop: clean (no faults on) | gate: rejected | worker 1 step 14
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=3277030d3d03ba1880941f76f6148d95
+# message: "[R54 T2] a loading indicator (panel widget loading) is still shown 23 s after it first appeared, with the page settled"
+# step 14: click [10] a "shopping_basket Orders" href=/webtestpilot/index.php/sell/orders/?_token=Wm6xTmb4CoThW_2_vVb1VjUhHN4EZ
+label = ""
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R05|/login?back|phantom"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 2 step 6
+# page: http://127.0.0.1:4400/login?back=http%3A%2F%2F127.0.0.1%3A4400%2Fsearch%3Fcontroller%3Dsearch%26s%3DHummingbird
+# message: "[R05 T1] a search for the made-up word 'zqx804851' lists \"The Best Is Yet To Come'...\", 'The Adventure Begins Framed...', 'Today Is A Good Day Framed...'"
+# step 6: click [3] a " Sign in" label="Log in to your customer account" href=http://127.0.0.1:4400/login?back=http%3A%2F%2F1
+label = ""
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R10|/address| add first address"]
+# b4-clean | shop: clean (no faults on) | gate: unverified | worker 2 step 19
+# page: http://127.0.0.1:4400/address
+# message: "[R10 T2] the link '\\ue567 ADD FIRST ADDRESS' in 'Your account' opens a page titled 'New address'"
+# step 19: click [12] a " ADD FIRST ADDRESS" href=http://127.0.0.1:4400/address
+label = ""
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R40|/|child|/password-recovery"]
+# b4-clean | shop: clean (no faults on) | gate: rejected | worker 4 step 20
+# page: http://127.0.0.1:4400/
+# message: "[R40 T2] the breadcrumb of 'Forgot your password?' names this page as its parent, but this page does not list it"
+# step 20: navigate None = "/webservice"
+label = ""
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R05|/search?controller&s|phantom"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 1 step 8
+# page: http://127.0.0.1:4400/search?controller=search&s=Hummingbird
+# message: "[R05 T1] a search for the made-up word 'zqxc32e8e' lists 'Mountain Fox Cushion', 'Brown Bear Cushion'"
+# step 8: fill [8] input[text] label="Search" form#0 = "Hummingbird"
+# step 8: press [8] input[text] label="Search" form#0 = "Enter"
+label = ""
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R10|/identity| information"]
+# b4-clean | shop: clean (no faults on) | gate: unverified | worker 4 step 45
+# page: http://127.0.0.1:4400/identity
+# message: "[R10 T2] the link '\\ue853 INFORMATION' in 'Your account' opens a page titled 'Your personal information'"
+# step 45: click [11] a " INFORMATION" href=http://127.0.0.1:4400/identity
+label = ""
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R01x|/|placeholder|lorem ipsum"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 4 step 1
+# page: http://127.0.0.1:4400/
+# message: "[R01x T2] placeholder text shown: 'Lorem ipsum'"
+# step 1: navigate None = "/"
+label = ""
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R10|/identity| information"]
+# b4-clean | shop: clean (no faults on) | gate: unverified | worker 2 step 34
+# page: http://127.0.0.1:4400/identity
+# message: "[R10 T2] the link '\\ue853 INFORMATION' in 'Your account' opens a page titled 'Your personal information'"
+# step 34: click [11] a " INFORMATION" href=http://127.0.0.1:4400/identity
+label = ""
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R64|/women/*#/*|tabpanel|description"]
+# b4-clean | shop: clean (no faults on) | gate: unverified | worker 2 step 38
+# page: http://127.0.0.1:4400/women/2-9-brown-bear-printed-sweater.html#/1-size-s
+# message: "[R64 T2] the selected tab 'Description' shows no panel (its aria-controls target is hidden)"
+# step 38: click [27] a(tab) "Product Details" href=#product-details
+label = ""
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R05|/identity|phantom"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 4 step 45
+# page: http://127.0.0.1:4400/identity
+# message: "[R05 T1] a search for the made-up word 'zqx5179b3' lists \"The Best Is Yet To Come'...\", 'The Adventure Begins Framed...', 'Today Is A Good Day Framed...'"
+# step 45: click [11] a " INFORMATION" href=http://127.0.0.1:4400/identity
+label = ""
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R05|/login?back|phantom"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 2 step 6
+# page: http://127.0.0.1:4400/login?back=http%3A%2F%2F127.0.0.1%3A4400%2Fsearch%3Fcontroller%3Dsearch%26s%3DHummingbird
+# message: "[R05 T1] a search for the made-up word 'zqx804851' lists \"The Best Is Yet To Come'...\", 'The Adventure Begins Framed...', 'Today Is A Good Day Framed...'"
+# step 6: click [3] a " Sign in" label="Log in to your customer account" href=http://127.0.0.1:4400/login?back=http%3A%2F%2F1
+label = ""
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R05|/search?controller&order&s|phantom"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 4 step 12
+# page: http://127.0.0.1:4400/search?controller=search&s=Hummingbird&order=product.name.asc
+# message: "[R05 T1] a search for the made-up word 'zqx6a6331' lists \"The Best Is Yet To Come'...\", 'The Adventure Begins Framed...', 'Today Is A Good Day Framed...'"
+# step 12: click [12] a "Name, A to Z" href=http://127.0.0.1:4400/search?controller=search&s=Hummingbird&order=product.name.asc
+label = ""
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
+# b4-clean | shop: clean (no faults on) | gate: confirmed | worker 1 step 49
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminCarrierWizard&token=84f8366cd6613493ff0555ba6766a1c1
+# message: "[R01 T1] rendering junk: undefined"
+# step 49: click [26] a "Add new carrier" href=http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminCarrierWizard&token
+label = ""
+
+["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R05|/login?back|phantom"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: confirmed | worker 3 step 35
+# page: http://127.0.0.1:4400/login?back=http%3A%2F%2F127.0.0.1%3A4400%2Fcart
+# message: "[R05 T1] a search for the made-up word 'zqx804851' lists \"The Best Is Yet To Come'...\", 'The Adventure Begins Framed...', 'Today Is A Good Day Framed...'"
+# step 35: click [3] a " Sign in" label="Log in to your customer account" href=http://127.0.0.1:4400/login?back=http%3A%2F%2F1
+label = ""
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R20d|/men/*#/*/*|price"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 1 step 11
+# page: http://127.0.0.1:4400/men/1-1-hummingbird-printed-t-shirt.html#/1-size-s/8-color-white
+# message: "[R20d T2] the page declares the price 19.12 (structured data) but shows 23.90"
+# step 11: click [15] a "Hummingbird Printed T-Shirt" href=http://127.0.0.1:4400/men/1-1-hummingbird-printed-t-shirt.html#/1-si
+label = ""
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R01x|/|placeholder|lorem ipsum"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: confirmed | worker 3 step 1
+# page: http://127.0.0.1:4400/
+# message: "[R01x T2] placeholder text shown: 'Lorem ipsum'"
+# step 1: navigate None = "/"
+label = ""
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R17|/webtestpilot/*?controller&token|blank|name"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 3 step 31
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminCarrierWizard&token=9ae62224ef7e9508db03f381887df499
+# message: "[R17 T2] the form at /webtestpilot/*?controller&token rejects an empty 'name' but accepts one of only spaces"
+# step 31: fill [30] input[text] label="name" form#1 = "Express Z9"
+# step 31: fill [31] input[text] label="delay_1" form#1 = "1-2 days"
+# step 31: fill [32] input[text] label="grade" form#1 = "5"
+# step 31: fill [35] input[text] label="url" form#1 = "http://track.example.com/?num=@"
+# step 31: click [37] a "Next" href=#
+label = ""
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R23|/women/*#/*|recall|/*"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 1 step 6
+# page: http://127.0.0.1:4400/women/2-10-brown-bear-printed-sweater.html#/2-size-m
+# message: "[R23 T2] searching for 'Forecast 2026', an item shown earlier, does not find it"
+# step 6: select [13] select label="Size" options=S|M|L|XL form#1 = "M"
+# step 6: fill [14] input[number] label="Quantity" value="1" form#1 = "2"
+# step 6: click [17] button " ADD TO CART" form#1
+label = ""
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R05|/cart?action|phantom"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: confirmed | worker 1 step 19
+# page: http://127.0.0.1:4400/cart?action=show
+# message: "[R05 T1] a search for the made-up word 'zqx70f043' lists \"The Best Is Yet To Come'...\", 'The Adventure Begins Framed...', 'Today Is A Good Day Framed...'"
+# step 19: navigate None = "/cart?action=show"
+label = ""
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R05|/search?controller&s|phantom"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: confirmed | worker 4 step 10
+# page: http://127.0.0.1:4400/search?controller=search&s=Hummingbird
+# message: "[R05 T1] a search for the made-up word 'zqxc32e8e' lists 'Mountain Fox Cushion', 'Brown Bear Cushion'"
+# step 10: fill [8] input[text] label="Search" form#0 = "Hummingbird"
+# step 10: press [8] input[text] label="Search" form#0 = "Enter"
+label = ""
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R01x|/|placeholder|lorem ipsum"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 1 step 1
+# page: http://127.0.0.1:4400/
+# message: "[R01x T2] placeholder text shown: 'Lorem ipsum'"
+# step 1: navigate None = "/"
+label = ""
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/women/*|phantom"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: confirmed | worker 1 step 37
+# page: http://127.0.0.1:4400/women/2-10-brown-bear-printed-sweater.html
+# message: "[R05 T1] a search for the made-up word 'zqx6996da' lists \"The Best Is Yet To Come'...\", 'The Adventure Begins Framed...', 'Today Is A Good Day Framed...'"
+# step 37: navigate None = "/women/2-10-brown-bear-printed-sweater.html"
+label = ""
+
+["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 3 step 13
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13d57f45b742bb4937f55b5a5589c62#
+# message: "[R54 T2] a loading indicator (loading) is still shown 32 s after it first appeared, with the page settled"
+# step 13: click [28] button "Year" label="submitDateYear" form#1
+label = ""
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/search?controller&s|phantom"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: flaky | worker 4 step 3
+# page: http://127.0.0.1:4400/search?controller=search&s=%3Cb%3Etest%3C%2Fb%3E
+# message: "[R05 T1] a search for the made-up word 'zqxc32e8e' lists 'Mountain Fox Cushion', 'Brown Bear Cushion', 'Hummingbird Cushion'"
+# step 3: fill [8] input[text] label="Search" form#0 = "<b>test</b>"
+# step 3: press [8] input[text] label="Search" form#0 = "Enter"
+label = ""
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 3 step 5
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13d57f45b742bb4937f55b5a5589c62
+# message: "[R54 T2] a loading indicator (loading) is still shown 16 s after it first appeared, with the page settled"
+# step 5: click [10] a "shopping_basket Orders" href=/webtestpilot/index.php/sell/orders/?_token=5_brlHNfXZx1inib1qOKUoxxx81iY
+label = ""
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R23m|/webtestpilot/*?controller&token|wildcard|%"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 3 step 8
+# page: http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13d57f45b742bb4937f55b5a5589c62
+# message: "[R23m T2] searching for '%' returns 10 results, none containing it (the character is read as a wildcard)"
+# step 8: click [22] a "local_shipping Shipping" href=http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminCarriers&to
+label = ""
+
+["20261129-031952_prestashop_b4_n4_psrep4"."consistency|I-filter|/search?controller&s|search|<n>"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: confirmed | worker 2 step 49
+# page: http://127.0.0.1:4400/search?controller=search&s=verylongstringverylongstringverylongstringverylongstringverylongstringverylongstringverylongstringverylongstringverylongstringverylongstring
+# message: "[I-filter T2] search for '123456' lists 'Mountain Fox Notebook', which does not contain '123456', not even on its own page"
+# step 49: fill [10] input[text] label="Search" value="verylongstringverylongstringverylongstringverylongstringvery" form#1 = "123456"
+# step 49: press [10] input[text] label="Search" value="verylongstringverylongstringverylongstringverylongstringvery" form#1 = "Enter"
+label = ""
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/login|phantom"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: confirmed | worker 1 step 32
+# page: http://127.0.0.1:4400/login
+# message: "[R05 T1] a search for the made-up word 'zqxc42c80' lists 'Mountain Fox Notebook', 'Brown Bear Notebook', 'Hummingbird Notebook'"
+# step 32: navigate None = "/login"
+label = ""
+
+["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R01x|/order|placeholder|lorem ipsum"]
+# b4-faulty | shop: faulty (all 16 faults on) | gate: unverified | worker 4 step 43
+# page: http://127.0.0.1:4400/order
+# message: "[R01x T2] placeholder text shown: 'Lorem ipsum'"
+# step 43: click [19] a "Terms and conditions of use" href=http://127.0.0.1:4400/content/3-terms-and-conditions-of-use
+label = ""

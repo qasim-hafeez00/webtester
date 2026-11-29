@@ -63,7 +63,8 @@ from .stats import a12, bootstrap_ci, clopper_pearson, holm, mann_whitney_p, poi
 from .trace import read_trace
 
 CATALOGS = {"realworld": REPO_ROOT / "apps/realworld/faults/faults.toml",
-            "bookstack": REPO_ROOT / "apps/bookstack/faults/faults.toml"}
+            "bookstack": REPO_ROOT / "apps/bookstack/faults/faults.toml",
+            "prestashop": REPO_ROOT / "apps/prestashop/faults/faults.toml"}  # I110: PS02 reachable = false
 APP_ALIAS = {"bookstack-rebrand": "bookstack"}  # E6: the rebranded control has BookStack's faults
 BETA = 0.5  # F-beta weights precision over recall (a report a developer must triage costs more than a miss)
 FUNNEL = ("S1_reached", "S2_triggered", "S3_observed", "S4_armed", "S5_flagged", "S6_confirmed", "S7_matched")

@@ -100,10 +100,9 @@
       "run": "20261127-005733_prestashop_b0_n4_psrep1",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -128,10 +127,9 @@
       "run": "20261127-021013_prestashop_b0_n4_psrep2",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -156,10 +154,9 @@
       "run": "20261127-040159_prestashop_b0_n4_psrep3",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -184,10 +181,9 @@
       "run": "20261129-023856_prestashop_b0_n4_psrep4",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -212,10 +208,9 @@
       "run": "20261129-034248_prestashop_b0_n4_psrep5",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -240,39 +235,55 @@
     "by_app_type": {
      "Shop": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
     "mutation_score": {
      "prestashop": {
       "killed": 0,
-      "seeded": 16,
+      "seeded": 15,
       "score": 0.0
      }
     },
     "across_runs": {
      "prestashop": {
       "found": [],
-      "reachable": 16
+      "reachable": 15
      }
     },
     "by_family": {
      "unmapped": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
     "by_primitive": {
      "-": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
-    "by_severity": {},
-    "severity_weighted_recall": null
+    "by_severity": {
+     "display": {
+      "found": 0,
+      "runs_x_faults": 25,
+      "recall": 0.0
+     },
+     "function": {
+      "found": 0,
+      "runs_x_faults": 5,
+      "recall": 0.0
+     },
+     "data": {
+      "found": 0,
+      "runs_x_faults": 45,
+      "recall": 0.0
+     }
+    },
+    "severity_weighted_recall": 0.0
    },
    "false_alarms": {
     "runs": 0
@@ -450,12 +461,12 @@
    "funnel": {
     "stages": {
      "S1_reached": {
-      "passed": 0,
-      "measured": 0
+      "passed": 10,
+      "measured": 20
      },
      "S2_triggered": {
       "passed": 23,
-      "measured": 80
+      "measured": 75
      },
      "S3_observed": {
       "passed": 0,
@@ -475,39 +486,26 @@
      },
      "S7_matched": {
       "passed": 0,
-      "measured": 80
+      "measured": 75
      }
     },
     "first_failed": {
-     "S2_triggered": 57,
-     "S7_matched": 23
+     "S1_reached": 10,
+     "S7_matched": 23,
+     "S2_triggered": 42
     },
     "rows": [
      {
       "run": "20261127-005733_prestashop_b0_n4_psrep1",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-005733_prestashop_b0_n4_psrep1",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -570,14 +568,14 @@
      {
       "run": "20261127-005733_prestashop_b0_n4_psrep1",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -612,7 +610,7 @@
      {
       "run": "20261127-005733_prestashop_b0_n4_psrep1",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -626,7 +624,7 @@
      {
       "run": "20261127-005733_prestashop_b0_n4_psrep1",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -710,28 +708,14 @@
      {
       "run": "20261127-021013_prestashop_b0_n4_psrep2",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-021013_prestashop_b0_n4_psrep2",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -794,14 +778,14 @@
      {
       "run": "20261127-021013_prestashop_b0_n4_psrep2",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -836,7 +820,7 @@
      {
       "run": "20261127-021013_prestashop_b0_n4_psrep2",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -850,7 +834,7 @@
      {
       "run": "20261127-021013_prestashop_b0_n4_psrep2",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -934,28 +918,14 @@
      {
       "run": "20261127-040159_prestashop_b0_n4_psrep3",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-040159_prestashop_b0_n4_psrep3",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -1018,14 +988,14 @@
      {
       "run": "20261127-040159_prestashop_b0_n4_psrep3",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -1060,7 +1030,7 @@
      {
       "run": "20261127-040159_prestashop_b0_n4_psrep3",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -1074,7 +1044,7 @@
      {
       "run": "20261127-040159_prestashop_b0_n4_psrep3",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -1158,28 +1128,14 @@
      {
       "run": "20261129-023856_prestashop_b0_n4_psrep4",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261129-023856_prestashop_b0_n4_psrep4",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -1242,14 +1198,14 @@
      {
       "run": "20261129-023856_prestashop_b0_n4_psrep4",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -1284,7 +1240,7 @@
      {
       "run": "20261129-023856_prestashop_b0_n4_psrep4",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -1298,7 +1254,7 @@
      {
       "run": "20261129-023856_prestashop_b0_n4_psrep4",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -1382,28 +1338,14 @@
      {
       "run": "20261129-034248_prestashop_b0_n4_psrep5",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261129-034248_prestashop_b0_n4_psrep5",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -1466,14 +1408,14 @@
      {
       "run": "20261129-034248_prestashop_b0_n4_psrep5",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -1508,7 +1450,7 @@
      {
       "run": "20261129-034248_prestashop_b0_n4_psrep5",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -1522,7 +1464,7 @@
      {
       "run": "20261129-034248_prestashop_b0_n4_psrep5",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -1816,10 +1758,9 @@
       "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -1844,10 +1785,9 @@
       "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -1872,10 +1812,9 @@
       "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -1900,10 +1839,9 @@
       "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -1928,10 +1866,9 @@
       "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -1956,39 +1893,55 @@
     "by_app_type": {
      "Shop": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
     "mutation_score": {
      "prestashop": {
       "killed": 0,
-      "seeded": 16,
+      "seeded": 15,
       "score": 0.0
      }
     },
     "across_runs": {
      "prestashop": {
       "found": [],
-      "reachable": 16
+      "reachable": 15
      }
     },
     "by_family": {
      "unmapped": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
     "by_primitive": {
      "-": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
-    "by_severity": {},
-    "severity_weighted_recall": null
+    "by_severity": {
+     "display": {
+      "found": 0,
+      "runs_x_faults": 25,
+      "recall": 0.0
+     },
+     "function": {
+      "found": 0,
+      "runs_x_faults": 5,
+      "recall": 0.0
+     },
+     "data": {
+      "found": 0,
+      "runs_x_faults": 45,
+      "recall": 0.0
+     }
+    },
+    "severity_weighted_recall": 0.0
    },
    "false_alarms": {
     "runs": 0
@@ -2166,12 +2119,12 @@
    "funnel": {
     "stages": {
      "S1_reached": {
-      "passed": 0,
-      "measured": 0
+      "passed": 9,
+      "measured": 20
      },
      "S2_triggered": {
       "passed": 11,
-      "measured": 80
+      "measured": 75
      },
      "S3_observed": {
       "passed": 0,
@@ -2191,18 +2144,19 @@
      },
      "S7_matched": {
       "passed": 0,
-      "measured": 80
+      "measured": 75
      }
     },
     "first_failed": {
      "S7_matched": 11,
-     "S2_triggered": 69
+     "S2_triggered": 53,
+     "S1_reached": 11
     },
     "rows": [
      {
       "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -2210,20 +2164,6 @@
       "S6_confirmed": null,
       "S7_matched": false,
       "first_failed": "S7_matched",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
       "suppressed": {},
       "capped": 0
      },
@@ -2286,14 +2226,14 @@
      {
       "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -2328,7 +2268,7 @@
      {
       "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -2342,14 +2282,14 @@
      {
       "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -2426,28 +2366,14 @@
      {
       "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -2510,14 +2436,14 @@
      {
       "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -2552,7 +2478,7 @@
      {
       "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -2566,14 +2492,14 @@
      {
       "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -2650,7 +2576,7 @@
      {
       "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -2658,20 +2584,6 @@
       "S6_confirmed": null,
       "S7_matched": false,
       "first_failed": "S7_matched",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
       "suppressed": {},
       "capped": 0
      },
@@ -2734,14 +2646,14 @@
      {
       "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -2776,7 +2688,7 @@
      {
       "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -2790,7 +2702,7 @@
      {
       "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -2874,28 +2786,14 @@
      {
       "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -2958,14 +2856,14 @@
      {
       "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -3000,7 +2898,7 @@
      {
       "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -3014,14 +2912,14 @@
      {
       "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -3098,7 +2996,7 @@
      {
       "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -3106,20 +3004,6 @@
       "S6_confirmed": null,
       "S7_matched": false,
       "first_failed": "S7_matched",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
       "suppressed": {},
       "capped": 0
      },
@@ -3182,14 +3066,14 @@
      {
       "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -3224,7 +3108,7 @@
      {
       "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -3238,14 +3122,14 @@
      {
       "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -3737,10 +3621,9 @@
       "run": "20261127-013636_prestashop_b4_n4_psrep1",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -3765,10 +3648,9 @@
       "run": "20261127-032721_prestashop_b4_n4_psrep2",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -3793,10 +3675,9 @@
       "run": "20261127-044001_prestashop_b4_n4_psrep3",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -3821,10 +3702,9 @@
       "run": "20261129-031952_prestashop_b4_n4_psrep4",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -3849,10 +3729,9 @@
       "run": "20261129-042119_prestashop_b4_n4_psrep5",
       "app": "prestashop",
       "found": [],
-      "reachable": 16,
+      "reachable": 15,
       "enabled": [
        "PS01",
-       "PS02",
        "PS03",
        "PS04",
        "PS05",
@@ -3877,39 +3756,55 @@
     "by_app_type": {
      "Shop": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
     "mutation_score": {
      "prestashop": {
       "killed": 0,
-      "seeded": 16,
+      "seeded": 15,
       "score": 0.0
      }
     },
     "across_runs": {
      "prestashop": {
       "found": [],
-      "reachable": 16
+      "reachable": 15
      }
     },
     "by_family": {
      "unmapped": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
     "by_primitive": {
      "-": {
       "found": 0,
-      "runs_x_faults": 80,
+      "runs_x_faults": 75,
       "recall": 0.0
      }
     },
-    "by_severity": {},
-    "severity_weighted_recall": null
+    "by_severity": {
+     "display": {
+      "found": 0,
+      "runs_x_faults": 25,
+      "recall": 0.0
+     },
+     "function": {
+      "found": 0,
+      "runs_x_faults": 5,
+      "recall": 0.0
+     },
+     "data": {
+      "found": 0,
+      "runs_x_faults": 45,
+      "recall": 0.0
+     }
+    },
+    "severity_weighted_recall": 0.0
    },
    "false_alarms": {
     "runs": 5,
@@ -4393,12 +4288,12 @@
    "funnel": {
     "stages": {
      "S1_reached": {
-      "passed": 0,
-      "measured": 0
+      "passed": 8,
+      "measured": 20
      },
      "S2_triggered": {
       "passed": 9,
-      "measured": 80
+      "measured": 75
      },
      "S3_observed": {
       "passed": 0,
@@ -4418,18 +4313,19 @@
      },
      "S7_matched": {
       "passed": 0,
-      "measured": 80
+      "measured": 75
      }
     },
     "first_failed": {
      "S7_matched": 9,
-     "S2_triggered": 71
+     "S2_triggered": 54,
+     "S1_reached": 12
     },
     "rows": [
      {
       "run": "20261127-013636_prestashop_b4_n4_psrep1",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -4437,20 +4333,6 @@
       "S6_confirmed": null,
       "S7_matched": false,
       "first_failed": "S7_matched",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-013636_prestashop_b4_n4_psrep1",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
       "suppressed": {},
       "capped": 0
      },
@@ -4513,14 +4395,14 @@
      {
       "run": "20261127-013636_prestashop_b4_n4_psrep1",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -4555,7 +4437,7 @@
      {
       "run": "20261127-013636_prestashop_b4_n4_psrep1",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -4569,14 +4451,14 @@
      {
       "run": "20261127-013636_prestashop_b4_n4_psrep1",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -4653,7 +4535,7 @@
      {
       "run": "20261127-032721_prestashop_b4_n4_psrep2",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -4661,20 +4543,6 @@
       "S6_confirmed": null,
       "S7_matched": false,
       "first_failed": "S7_matched",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-032721_prestashop_b4_n4_psrep2",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
       "suppressed": {},
       "capped": 0
      },
@@ -4737,14 +4605,14 @@
      {
       "run": "20261127-032721_prestashop_b4_n4_psrep2",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -4779,7 +4647,7 @@
      {
       "run": "20261127-032721_prestashop_b4_n4_psrep2",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -4793,14 +4661,14 @@
      {
       "run": "20261127-032721_prestashop_b4_n4_psrep2",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -4877,7 +4745,7 @@
      {
       "run": "20261127-044001_prestashop_b4_n4_psrep3",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -4885,20 +4753,6 @@
       "S6_confirmed": null,
       "S7_matched": false,
       "first_failed": "S7_matched",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261127-044001_prestashop_b4_n4_psrep3",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
       "suppressed": {},
       "capped": 0
      },
@@ -4961,14 +4815,14 @@
      {
       "run": "20261127-044001_prestashop_b4_n4_psrep3",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -5003,7 +4857,7 @@
      {
       "run": "20261127-044001_prestashop_b4_n4_psrep3",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -5017,14 +4871,14 @@
      {
       "run": "20261127-044001_prestashop_b4_n4_psrep3",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -5101,28 +4955,14 @@
      {
       "run": "20261129-031952_prestashop_b4_n4_psrep4",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261129-031952_prestashop_b4_n4_psrep4",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -5185,14 +5025,14 @@
      {
       "run": "20261129-031952_prestashop_b4_n4_psrep4",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -5227,7 +5067,7 @@
      {
       "run": "20261129-031952_prestashop_b4_n4_psrep4",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -5241,14 +5081,14 @@
      {
       "run": "20261129-031952_prestashop_b4_n4_psrep4",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -5325,28 +5165,14 @@
      {
       "run": "20261129-042119_prestashop_b4_n4_psrep5",
       "fault": "PS01",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
-      "suppressed": {},
-      "capped": 0
-     },
-     {
-      "run": "20261129-042119_prestashop_b4_n4_psrep5",
-      "fault": "PS02",
-      "S1_reached": null,
-      "S2_triggered": false,
-      "S3_observed": null,
-      "S4_armed": null,
-      "S5_flagged": null,
-      "S6_confirmed": null,
-      "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -5409,14 +5235,14 @@
      {
       "run": "20261129-042119_prestashop_b4_n4_psrep5",
       "fault": "PS07",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },
@@ -5451,7 +5277,7 @@
      {
       "run": "20261129-042119_prestashop_b4_n4_psrep5",
       "fault": "PS10",
-      "S1_reached": null,
+      "S1_reached": true,
       "S2_triggered": true,
       "S3_observed": null,
       "S4_armed": null,
@@ -5465,14 +5291,14 @@
      {
       "run": "20261129-042119_prestashop_b4_n4_psrep5",
       "fault": "PS11",
-      "S1_reached": null,
+      "S1_reached": false,
       "S2_triggered": false,
       "S3_observed": null,
       "S4_armed": null,
       "S5_flagged": null,
       "S6_confirmed": null,
       "S7_matched": false,
-      "first_failed": "S2_triggered",
+      "first_failed": "S1_reached",
       "suppressed": {},
       "capped": 0
      },

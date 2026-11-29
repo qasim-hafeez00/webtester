@@ -9,15 +9,15 @@
 | Findings per distinct issue | 7.25 | |
 | Total recall per run | 0%, 0%, 0%, 0%, 0% | |
 | Oracle-conditioned recall per run | 0%, 0%, 0%, 0%, 0% | |
-| Faults found in any run | 0/16 | |
+| Faults found in any run | 0/15 | |
 
 Recall funnel (passed / measured, fault x run):
 
 | S1_reached | S2_triggered | S3_observed | S4_armed | S5_flagged | S6_confirmed | S7_matched |
 |---|---|---|---|---|---|---|
-| 0/0 | 23/80 | 0/0 | 0/0 | 0/0 | 0/0 | 0/80 |
+| 10/20 | 23/75 | 0/0 | 0/0 | 0/0 | 0/0 | 0/75 |
 
-First failed stage: {'S2_triggered': 57, 'S7_matched': 23}
+First failed stage: {'S1_reached': 10, 'S7_matched': 23, 'S2_triggered': 42}
 
 ## prestashop / b3v2
 
@@ -25,15 +25,15 @@ First failed stage: {'S2_triggered': 57, 'S7_matched': 23}
 |---|---|---|
 | Total recall per run | 0%, 0%, 0%, 0%, 0% | |
 | Oracle-conditioned recall per run | 0%, 0%, 0%, 0%, 0% | |
-| Faults found in any run | 0/16 | |
+| Faults found in any run | 0/15 | |
 
 Recall funnel (passed / measured, fault x run):
 
 | S1_reached | S2_triggered | S3_observed | S4_armed | S5_flagged | S6_confirmed | S7_matched |
 |---|---|---|---|---|---|---|
-| 0/0 | 11/80 | 0/0 | 0/0 | 0/0 | 0/0 | 0/80 |
+| 9/20 | 11/75 | 0/0 | 0/0 | 0/0 | 0/0 | 0/75 |
 
-First failed stage: {'S7_matched': 11, 'S2_triggered': 69}
+First failed stage: {'S7_matched': 11, 'S2_triggered': 53, 'S1_reached': 11}
 
 ## prestashop / b4
 
@@ -46,7 +46,7 @@ First failed stage: {'S7_matched': 11, 'S2_triggered': 69}
 | Findings per distinct issue | 2.03 | |
 | Total recall per run | 0%, 0%, 0%, 0%, 0% | |
 | Oracle-conditioned recall per run | 0%, 0%, 0%, 0%, 0% | |
-| Faults found in any run | 0/16 | |
+| Faults found in any run | 0/15 | |
 | Clean-app false alarms per run | 13.6 (68 in 5 runs) | 10.5609-17.2412 |
 | Clean-app false alarms per 100 armed checks | 1.4055 | 1.0915-1.7819 |
 | Gate recall loss | None | |
@@ -55,9 +55,9 @@ Recall funnel (passed / measured, fault x run):
 
 | S1_reached | S2_triggered | S3_observed | S4_armed | S5_flagged | S6_confirmed | S7_matched |
 |---|---|---|---|---|---|---|
-| 0/0 | 9/80 | 0/0 | 0/0 | 0/0 | 0/0 | 0/80 |
+| 8/20 | 9/75 | 0/0 | 0/0 | 0/0 | 0/0 | 0/75 |
 
-First failed stage: {'S7_matched': 9, 'S2_triggered': 71}
+First failed stage: {'S7_matched': 9, 'S2_triggered': 54, 'S1_reached': 12}
 
 ## Confidence score
 
