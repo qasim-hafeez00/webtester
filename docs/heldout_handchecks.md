@@ -36,3 +36,10 @@ Crawljax does not use. To be confirmed by the author from the screenshots and re
 Source check for HC3 (30 Nov, PrestaShop 8.2.8 in the container): `classes/Customer.php` line 906 builds
 `<field> LIKE '%<item>%'` with `pSQL()` (= `Db::escape`, quotes only), so `%` and `_` in the query act as wildcards;
 the catalog part of the search was not traced.
+
+## From the Crawljax runs (K7)
+
+| ID | Rule, run | Candidate | Check on the clean shop | Status |
+|---|---|---|---|---|
+| HC9 | console_error, Crawljax cjrep2 (4 times) | On the home page a request expecting JSON gets an HTML page ("Unexpected token '<', "<html> <he"... is not valid JSON"), next to the wishlist GraphQL error | Open `/` as a guest and as a logged-in buyer with the console and network panel open; find the request that returns HTML | pending |
+| HC10 | page_error, Crawljax cjrep2 (2 times) | "Cannot read properties of undefined (reading 'label')" on `/login?back=...password-recovery` (nested back= links) | Open `/login?back=<encoded /password-recovery>` with the console open | pending |

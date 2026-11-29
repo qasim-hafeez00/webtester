@@ -4182,3 +4182,15 @@ by = "claude"
 ["20261129-235320_prestashop_crawljax_n4_cjrep1"."http_5xx|GET /login|500"]
 label = "fp"  # not reproduced: the same nested /login?back= address (8 levels, 666 chars) and depths 1-9 answer 200 (checked 30 Nov, curl); transient, during the crawl's concurrent logins (Crawljax K7) | held-out
 by = "claude"
+
+["20261130-002550_prestashop_crawljax_n4_cjrep2"."page_error|Uncaught TypeError: Cannot read properties of undefined (reading 'label')"]
+label = "fp"  # hand check pending (HC10): JS error on the login page reached through nested back= links (Crawljax) | held-out
+by = "claude"
+
+["20261130-002550_prestashop_crawljax_n4_cjrep2"."console_error|GraphQL execution errors for query 'lists'"]
+label = "fp"  # blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log | held-out
+by = "claude"
+
+["20261130-002550_prestashop_crawljax_n4_cjrep2"."console_error|Unexpected token '<', \"<html>\n<he\"... is not valid JSON"]
+label = "fp"  # hand check pending (HC9): on the home page a request expecting JSON got an HTML page (Crawljax) | held-out
+by = "claude"

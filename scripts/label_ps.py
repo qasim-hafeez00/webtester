@@ -75,7 +75,7 @@ RULES = [  # (pattern on the signature, label, note); first match wins
      "harness: R20 keyed two notebooks by their shared variant fragment ('/<n>-paper_type-ruled'), so two products "
      "were read as one", "the click was on 'Brown Bear Notebook' itself; 'Mountain Fox Notebook' is another product"),
     (r"^request_failed\|.*", "fp", "net::ERR_NETWORK_CHANGED: the host's network changed, not the app"),
-    (r"^console_error\|(GraphQL execution errors for query <s>|u)$", "fp",
+    (r"^console_error\|(GraphQL execution errors for query (<s>|'lists')|u)$", "fp",
      "blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log"),
     (r"^http_5xx\|GET /login\|500$", "fp",
      "not reproduced: the same nested /login?back= address (8 levels, 666 chars) and depths 1-9 answer 200 (checked "
@@ -84,6 +84,10 @@ RULES = [  # (pattern on the signature, label, note); first match wins
      "transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page "
      "within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period)"),
     # --- new-bug candidates, hand check pending (docs/heldout_handchecks.md)
+    (r"""^console_error\|Unexpected token '<', "<html>\s*<he"\.\.\. is not valid JSON$""", HAND,
+     "hand check pending (HC9): on the home page a request expecting JSON got an HTML page (Crawljax)"),
+    (r"^page_error\|Uncaught TypeError: Cannot read properties of undefined \(reading 'label'\)$", HAND,
+     "hand check pending (HC10): JS error on the login page reached through nested back= links (Crawljax)"),
     (r"\|R01\|/webtestpilot/[^|]*\|undefined", HAND,
      "hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload"),
     (r"\|R17\|/webtestpilot/[^|]*\|blank\|name", HAND,
