@@ -43,3 +43,23 @@ the catalog part of the search was not traced.
 |---|---|---|---|---|
 | HC9 | console_error, Crawljax cjrep2 (4 times) | On the home page a request expecting JSON gets an HTML page ("Unexpected token '<', "<html> <he"... is not valid JSON"), next to the wishlist GraphQL error | Open `/` as a guest and as a logged-in buyer with the console and network panel open; find the request that returns HTML | pending |
 | HC10 | page_error, Crawljax cjrep2 (2 times) | "Cannot read properties of undefined (reading 'label')" on `/login?back=...password-recovery` (nested back= links) | Open `/login?back=<encoded /password-recovery>` with the console open | pending |
+
+## Clean-shop run, 30 Nov 04:02 (`logs/experiments/handchecks/20261130-040214/`, shop up with no faults, reset)
+
+| Check | Result on the clean shop | Proposed |
+|---|---|---|
+| HC1 | reproduced ("Current size: undefined.") | `new:` after the author's confirmation |
+| HC2 | reproduced (empty name rejected, three spaces accepted, wizard advances) | `new:` after confirmation |
+| HC3 | reproduced (46 results for '%', none containing it; source: `Customer.php` LIKE) | `new:` after confirmation |
+| HC4 | inconclusive: 3 elements keep a `loading` class with outside origins blocked and allowed (00:31: 3 vs 0), while the screenshot shows every widget rendered and no spinner | stays `fp` (no user-visible defect shown) |
+| HC5 | by design: Country first, then State: saved (redirect to /addresses); State before a Country change: State reset to 'Please choose', save refused | stays `fp` (by design) |
+| HC6 | reproduced (JS error 'reading data') | `new:` after confirmation |
+| HC7 | reproduced (Description keeps aria-selected="true", panel hidden) | `new:` after confirmation |
+| HC8 | reproduced (empty name: "The field name is required at least in English"; three spaces: "Successful creation") | `new:` after confirmation |
+| HC9 | no console error; `module/blockwishlist/action?action=getAllWishlist` answered HTML to 4 XHRs (guest and buyer) | stays `fp` (not reproduced) |
+| HC10 | not reproduced | stays `fp` |
+
+**To apply after confirming:** `python scripts/apply_handchecks.py HC1 HC2 HC3 HC6 HC7 HC8` (only the ids you
+reproduced yourself), then re-run the evaluation. If all six are confirmed (20 findings relabelled): faults found
+unchanged (0/15); B4 precision per distinct issue 4/32 (12%), gate-confirmed 3/32 (9%); clean false alarms 12.2 per
+run (61 in 5); H3 and H4 still missed (`logs/experiments/heldout_eval_d51_if_confirmed.md`).

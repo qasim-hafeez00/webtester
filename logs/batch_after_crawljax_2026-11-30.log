@@ -34185,3 +34185,17 @@ reset in 6.0s; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 
 up at http://127.0.0.1:4400 with faults: ['NONE']
 reset in 5.42s
 === 2026-11-30 04:02 hand checks HC1-HC10 on the clean shop
+HC1 reproduced
+HC2 reproduced
+HC3 read the screenshot: do the listed results contain '%'?
+HC4a None
+HC4b None
+HC5 not a bug: saves when Country is chosen first; the State reset follows the Country change
+HC6 reproduced
+HC7 reproduced (Description selected, panel hidden)
+HC8 reproduced
+HC9 not reproduced
+HC10 not reproduced
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\handchecks\20261130-040214\report.md
+down
+2026-11-30 04:05 after-crawljax done
