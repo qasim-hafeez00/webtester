@@ -33,7 +33,7 @@ PrestaShop (held-out) & 0/15 & 0/15 & 0.00 & 13.6 (7.8 gate-confirmed) \\
 
 The baselines fared no better. The crawler B0, the exploration-only LLM tester B3v2 and Crawljax also found 0 of
 15. Crawljax built 464--799 states per 30-minute run on PrestaShop, more than any of our testers, and triggered PS10
-and PS11 in every run, but its implicit signals (5 findings in four runs) matched no fault. On Conduit, where B4
+and PS11 in every run, but its implicit signals (7 findings in five runs) matched no fault. On Conduit, where B4
 found 5--7 of 8 faults per run, Crawljax exhausted its own frontier within two minutes (17--31 states; it cannot
 return reliably to states of the single-page front end) and found none ($p = 0.008$, $\hat{A}_{12} = 0$ in favour of
 B4). On BookStack, B4 found 6--8 of 13 per run and Crawljax none ($p = 0.008$), although

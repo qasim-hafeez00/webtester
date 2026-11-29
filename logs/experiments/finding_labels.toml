@@ -4238,3 +4238,11 @@ by = "claude"
 ["20261130-032644_bookstack_crawljax_n4_cjrep5"."http_5xx|GET /opensearch.xml|500"]
 label = "env: the benchmark image's PHP has short_open_tag on, so the '<?xml' line of BookStack's opensearch template is parsed as PHP and the description answers 500"  # laravel.log: syntax error, unexpected identifier 'version' in misc/opensearch.blade.php; php short_open_tag = 1 | Crawljax K7
 by = "claude"
+
+["20261130-033131_prestashop_crawljax_n4_cjrep2"."console_error|GraphQL execution errors for query 'lists'"]
+label = "fp"  # blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log | held-out
+by = "claude"
+
+["20261130-033131_prestashop_crawljax_n4_cjrep2"."console_error|Unexpected token '<', \"<html>\n<he\"... is not valid JSON"]
+label = "fp"  # hand check pending (HC9): on the home page a request expecting JSON got an HTML page (Crawljax) | held-out
+by = "claude"
