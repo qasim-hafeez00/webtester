@@ -31,8 +31,12 @@ PrestaShop (held-out) & 0/15 & 0/15 & 0.00 & 13.6 (7.8 gate-confirmed) \\
 {\footnotesize $^{a}$ offline resweep of the lock check, gate-confirmed findings.}
 \end{table}
 
-The baselines fared no better. The crawler B0 and the exploration-only LLM tester B3v2 also found 0 of 15.
-\todo{Crawljax row (K7, five runs per app at the B0 budget) once the queue ends; same table for Conduit and BookStack.}
+The baselines fared no better. The crawler B0, the exploration-only LLM tester B3v2 and Crawljax also found 0 of
+15. Crawljax built 464--799 states per 30-minute run on PrestaShop, more than any of our testers, and triggered PS10
+and PS11 in every run, but its implicit signals (5 findings in four runs) matched no fault. On Conduit, where B4
+found 5--7 of 8 faults per run, Crawljax exhausted its own frontier within two minutes (17--31 states; it cannot
+return reliably to states of the single-page front end) and found none ($p = 0.008$, $\hat{A}_{12} = 0$ in favour of
+B4). \todo{BookStack Crawljax row after its re-run (D70c, D70d).}
 Exploration differed by tester: B0 took a median of 573 steps and reached 111 abstract states but only 3 route
 shapes, while B4 took 57 steps, 25 states and 10 route shapes (states: $A_{12} = 1.0$ in favour of B0,
 $p_{holm} = 0.024$; routes: $p = 0.008$, exploratory). B3v2 and B4 did not differ significantly on any exploration
