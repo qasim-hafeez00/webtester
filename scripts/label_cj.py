@@ -22,6 +22,9 @@ RULES: list = [  # (app, pattern on the signature, label, note); first match win
      "env: the benchmark image's PHP has short_open_tag on, so the '<?xml' line of BookStack's opensearch template is "
      "parsed as PHP and the description answers 500",
      "laravel.log: syntax error, unexpected identifier 'version' in misc/opensearch.blade.php; php short_open_tag = 1"),
+    ("bookstack", r"^page_error\|unhandled rejection: Bad Gateway$",
+     "harness: the baseline's proxy answered 502 itself (upstream connection error); no 5xx from the app was logged",
+     "the proxy logs every app answer >= 500; none at that moment, so the 502 came from mitmproxy"),
 ]
 
 
