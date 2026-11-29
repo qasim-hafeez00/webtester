@@ -4194,3 +4194,11 @@ by = "claude"
 ["20261130-002550_prestashop_crawljax_n4_cjrep2"."console_error|Unexpected token '<', \"<html>\n<he\"... is not valid JSON"]
 label = "fp"  # hand check pending (HC9): on the home page a request expecting JSON got an HTML page (Crawljax) | held-out
 by = "claude"
+
+["20261130-012812_prestashop_crawljax_n4_cjrep4"."console_error|GraphQL execution errors for query 'lists'"]
+label = "fp"  # blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log | held-out
+by = "claude"
+
+["20261130-012812_prestashop_crawljax_n4_cjrep4"."console_error|Unexpected token '<', \"<html>\n<he\"... is not valid JSON"]
+label = "fp"  # hand check pending (HC9): on the home page a request expecting JSON got an HTML page (Crawljax) | held-out
+by = "claude"
