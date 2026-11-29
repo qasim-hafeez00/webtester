@@ -33,7 +33,7 @@
 \affiliation{\institution{Anonymous Institution}\country{Anonymous}}
 
 \begin{abstract}
-% AI draft (30 Nov 2026) for the author to rewrite; Crawljax sentence pending (K7).
+% AI draft (30 Nov 2026) for the author to rewrite; defect count pending the author's hand-check confirmation.
 LLM agents are increasingly proposed as specification-free testers of web applications: they explore an application
 and judge its behaviour without a test oracle written by a developer. How well do such testers transfer to an
 application they were not built on, and where do they lose the bugs they miss? We built a parallel LLM web tester
@@ -41,7 +41,7 @@ with a shared exploration frontier, 145 specification-free consistency rules and
 developed it on two open-source applications, locked it, and evaluated it with a crawler, an exploration-only LLM
 tester and Crawljax on a third application under a pre-registration. On the development applications the locked
 tester found a median of 5 of 8 and 6 of 13 seeded faults per run with precision 0.80--0.96. On the held-out shop it
-found none of 15 in any run, and neither did any baseline; \todo{Crawljax result}. A seven-stage recall funnel shows
+found none of 15 in any run, and neither did any baseline, including Crawljax, which found none on the development applications either. A seven-stage recall funnel shows
 why: 8 of the 15 faults were never triggered within the budget, and every triggered fault was missed by the rules,
 which also raised 13.6 false alarms per run on the fault-free twin, all reproducible. The rules had encoded the
 development applications' conventions (exact search, one price per product, real content). We report N previously

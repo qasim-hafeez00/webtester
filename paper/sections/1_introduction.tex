@@ -25,7 +25,7 @@ did it survive replay, and was it matched to the fault. The funnel turns a recal
 
 On the development applications the locked rule-based tester found a median of 5 of 8 (Conduit) and 6 of 13
 (BookStack) reachable faults per run. On the held-out application it found none of 15 in any of five runs, and so
-did the crawler and the exploration-only LLM tester \todo{and Crawljax}; all four testable pre-registered targets
+did the crawler, the exploration-only LLM tester and Crawljax; all four testable pre-registered targets
 were missed. The funnel shows two losses: 8 of the 15 faults were never triggered by any tester within the budget,
 and every triggered fault was missed by the rules, which instead raised 13.6 false alarms per run on the fault-free
 twin, every one of them reproducible. The rules had encoded conventions of the development applications (exact

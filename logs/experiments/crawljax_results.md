@@ -17,9 +17,9 @@ that fault; triggered = the fault's visible marker was logged. Crawljax findings
 
 | Tester | Runs | Faults found per run | Union | Triggered per run (median) | Findings (median) | Non-fp / labelled | Unlabelled | States (median) | vs Crawljax: p, A12 |
 |---|---|---|---|---|---|---|---|---|---|
-| Crawljax | 0 | | | | | | | | |
-| B0 (v3) | 5 | 0, 0, 0, 0, 0 | 0 (-) | 13 | 0 | 0/0 | 0 | 112 |  |
-| B4 (v5.0) | 5 | 6, 6, 6, 8, 7 | 8 (BS04 BS05 BS06 BS07 BS08 BS09 BS10 BS11) | 9 | 22 | 91/114 | 0 | 34 |  |
+| Crawljax | 5 | 0, 0, 0, 0, 0 | 0 (-) | 8 | 1 | 5/7 | 0 | 47 |  |
+| B0 (v3) | 5 | 0, 0, 0, 0, 0 | 0 (-) | 13 | 0 | 0/0 | 0 | 112 | 1.000, 0.50 |
+| B4 (v5.0) | 5 | 6, 6, 6, 8, 7 | 8 (BS04 BS05 BS06 BS07 BS08 BS09 BS10 BS11) | 9 | 22 | 91/114 | 0 | 34 | 0.008, 0.00 |
 
 ## Conduit (dev) (8 reachable faults)
 

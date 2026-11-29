@@ -4234,3 +4234,7 @@ by = "claude"
 ["20261130-032251_bookstack_crawljax_n4_cjrep4"."http_5xx|GET /opensearch.xml|500"]
 label = "env: the benchmark image's PHP has short_open_tag on, so the '<?xml' line of BookStack's opensearch template is parsed as PHP and the description answers 500"  # laravel.log: syntax error, unexpected identifier 'version' in misc/opensearch.blade.php; php short_open_tag = 1 | Crawljax K7
 by = "claude"
+
+["20261130-032644_bookstack_crawljax_n4_cjrep5"."http_5xx|GET /opensearch.xml|500"]
+label = "env: the benchmark image's PHP has short_open_tag on, so the '<?xml' line of BookStack's opensearch template is parsed as PHP and the description answers 500"  # laravel.log: syntax error, unexpected identifier 'version' in misc/opensearch.blade.php; php short_open_tag = 1 | Crawljax K7
+by = "claude"
