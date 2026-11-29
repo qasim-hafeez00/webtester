@@ -119,13 +119,17 @@ def main() -> int:
     (run / "findings.json").write_text(json.dumps(findings, indent=2), encoding="utf-8")
     # Crawljax may end before the cap when it has exhausted the states it finds; that is a valid run (exit recorded)
     inject_errors = sum(r["kind"] == "inject_error" for r in log)
-    healthy = rc == 0 and bool(cj) and len(log) > 0 and inject_errors == 0
+    # D70c: a crawl that stops early with almost no states is broken, not exhausted (BookStack 30 Nov: 1 state in
+    # 0.6 min after Crawljax's DOM serializer failed); a small app exhausted early still has its states
+    broken = (cj.get("minutes") or 0) < a.minutes / 2 and (cj.get("states") or 0) < 10
+    healthy = rc == 0 and bool(cj) and len(log) > 0 and inject_errors == 0 and not broken
     summary = {"agent": "crawljax", "app": app.name, "label": a.label, "rep": a.rep, "workers": a.browsers,
                "minutes": round(wall, 2), "crawl_minutes": cj.get("minutes"), "states": cj.get("states"),
                "edges": cj.get("edges"), "exit": cj.get("exit"), "faults_enabled": faults,
                "faults_exposed": exposed, "findings": len(findings), "tokens": 0,
                "start_url": start_url, "off_origin_blocked": sum(r["kind"] == "off_origin_blocked" for r in log),
-               "health": {"ok": healthy, "returncode": rc, "proxy_events": len(log), "inject_errors": inject_errors}}
+               "health": {"ok": healthy, "returncode": rc, "proxy_events": len(log), "inject_errors": inject_errors,
+                          "broken_crawl": broken}}
     (run / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("states", "edges", "faults_exposed", "findings", "health")}))
     return 0 if healthy else 1

@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.inject.Provider;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -44,7 +46,11 @@ import org.openqa.selenium.chrome.ChromeOptions;
  * Our adaptations, all outside Crawljax's crawl logic: (1) a browser provider that starts headless Chrome through the
  * proxy, including loopback addresses (Crawljax's builder lets Chrome bypass the proxy for 127.0.0.1), with the
  * image's own chromedriver instead of a run-time download; (2) each browser logs in after it starts with the
- * account of its slot (roles alternate, as for our workers); (3) logout and run-breaking controls are not clicked.
+ * account of its slot (roles alternate, as for our workers); (3) logout and run-breaking controls are not clicked;
+ * (4) D70c: the page source Crawljax parses for its state comparison has undeclared attribute prefixes renamed
+ * (BookStack's components use attributes such as {@code option:dropdown-search:url}, which Crawljax's XML serializer
+ * rejects as an undeclared namespace, ending the crawl at its first state). Only Crawljax's copy of the HTML changes;
+ * the live page, its scripts and the events Crawljax fires are untouched.
  *
  * Usage: java -jar crawljax-baseline.jar config.json  (see run_crawljax.py, which writes the config)
  */
@@ -69,7 +75,7 @@ public final class CrawljaxBaseline {
                     "--proxy-bypass-list=<-loopback>");
             ChromeDriverService svc = new ChromeDriverService.Builder()
                     .usingDriverExecutable(new File(cfg.get("chromedriver").getAsString())).build();
-            ChromeDriver driver = new ChromeDriver(svc, o);
+            ChromeDriver driver = new SourceSafeChromeDriver(svc, o);
             driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
             int i = slot.getAndIncrement();
             if (accounts.size() > 0) {
@@ -111,6 +117,39 @@ public final class CrawljaxBaseline {
             }
         });
         new CrawljaxRunner(b.build()).call();
+    }
+
+    /** D70c: a ChromeDriver whose page source has attribute names with an undeclared prefix (anything but xmlns,
+     * xml, xlink) renamed from {@code a:b} to {@code a__b}, inside tags only. */
+    static final class SourceSafeChromeDriver extends ChromeDriver {
+        private static final Pattern TAG = Pattern.compile("<[a-zA-Z][^<>]*>");
+        private static final Pattern ATTR = Pattern.compile(
+                "(\\s)(?!xmlns|xml:|xlink:)([a-zA-Z_][\\w.-]*):([\\w:.-]+)(?=\\s*=|\\s|/?>)");
+
+        SourceSafeChromeDriver(ChromeDriverService svc, ChromeOptions o) {
+            super(svc, o);
+        }
+
+        @Override
+        public String getPageSource() {
+            return sanitize(super.getPageSource());
+        }
+
+        static String sanitize(String html) {
+            if (html == null || html.indexOf(':') < 0) {
+                return html;
+            }
+            Matcher m = TAG.matcher(html);
+            StringBuilder sb = new StringBuilder(html.length());
+            while (m.find()) {
+                Matcher a = ATTR.matcher(m.group());
+                String fixed = a.replaceAll(r -> Matcher.quoteReplacement(
+                        r.group(1) + r.group(2) + "__" + r.group(3).replace(":", "__")));
+                m.appendReplacement(sb, Matcher.quoteReplacement(fixed));
+            }
+            m.appendTail(sb);
+            return sb.toString();
+        }
     }
 
     /** Log in with the account's recipe: field labels (placeholder or label text) and a submit button text. */

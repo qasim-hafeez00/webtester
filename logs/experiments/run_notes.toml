@@ -771,3 +771,22 @@ note = "Crawljax K7, PrestaShop rep 1, third try: reused the stale proxy contain
 ["20261130-002550_prestashop_crawljax_n4_cjrep2"]
 status = "invalid"
 note = "Crawljax K7, PrestaShop rep 2: healthy (394 states, PS10 PS11 triggered, 3 findings, labelled), but from 00:29 to 00:37 the assistant's hand-check script ran beside this time-bound crawl. Decided at 00:57, after seeing 394 states against rep 1's 570: the load cannot be separated from crawl variation, so rep 2 is re-run after the queue and the re-run is used whatever it shows."
+["20261130-023639_bookstack_crawljax_n4_cjrep1"]
+status = "invalid"
+note = "Crawljax K7, BookStack: the crawl ended after 0.6 min with 1 state: Crawljax's DOM serializer rejected BookStack's option:... attributes as an undeclared XML namespace (D70c). The run was marked healthy because an early Exhausted exit was accepted; run_crawljax.py now flags such crawls. Re-run after the fix."
+
+["20261130-023729_bookstack_crawljax_n4_cjrep2"]
+status = "invalid"
+note = "Crawljax K7, BookStack: the crawl ended after 0.6 min with 1 state: Crawljax's DOM serializer rejected BookStack's option:... attributes as an undeclared XML namespace (D70c). The run was marked healthy because an early Exhausted exit was accepted; run_crawljax.py now flags such crawls. Re-run after the fix."
+
+["20261130-023820_bookstack_crawljax_n4_cjrep3"]
+status = "invalid"
+note = "Crawljax K7, BookStack: the crawl ended after 0.6 min with 1 state: Crawljax's DOM serializer rejected BookStack's option:... attributes as an undeclared XML namespace (D70c). The run was marked healthy because an early Exhausted exit was accepted; run_crawljax.py now flags such crawls. Re-run after the fix."
+
+["20261130-023911_bookstack_crawljax_n4_cjrep4"]
+status = "invalid"
+note = "Crawljax K7, BookStack: the crawl ended after 0.6 min with 1 state: Crawljax's DOM serializer rejected BookStack's option:... attributes as an undeclared XML namespace (D70c). The run was marked healthy because an early Exhausted exit was accepted; run_crawljax.py now flags such crawls. Re-run after the fix."
+
+["20261130-024002_bookstack_crawljax_n4_cjrep5"]
+status = "invalid"
+note = "Crawljax K7, BookStack: the crawl ended after 0.6 min with 1 state: Crawljax's DOM serializer rejected BookStack's option:... attributes as an undeclared XML namespace (D70c). The run was marked healthy because an early Exhausted exit was accepted; run_crawljax.py now flags such crawls. Re-run after the fix."
