@@ -754,3 +754,7 @@ note = "Held-out (D51), B0 rep 5: healthy, all 4 workers stopped at max_minutes;
 ["20261129-071341_prestashop_b4_n4_psclean5"]
 status = "invalid"
 note = "Held-out (D51), B4 on the clean shop, rep 5: the Gemini daily quota ran out at step 22 (20 LLM failures, 429 'exceeded your current quota'); unhealthy, the batch stopped. A genuine quota stop, not the I101 misreading. Re-run after the 29 Nov 12:00 reset (queue window 2)."
+
+["20261129-131716_prestashop_crawljax_n4_cjrep1"]
+status = "invalid"
+note = "Crawljax baseline K7, PrestaShop rep 1, first try: Docker Desktop's VM stopped 27 s in (I111); no crawl result. Re-run after a Docker restart."

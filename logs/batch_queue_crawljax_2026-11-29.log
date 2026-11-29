@@ -42,3 +42,1103 @@ request returned 500 Internal Server Error for API route and version http://%2F%
 reset in 5.6s; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
 {"states": null, "edges": null, "faults_exposed": [], "findings": 0, "health": {"ok": false, "returncode": 125, "proxy_events": 4, "inject_errors": 0}}
 === 2026-11-29 13:17 crawljax prestashop cjrep1 (try 2) ===
+2026-11-29 13:28 crawljax queue: waiting for the held-out queue
+down
+down
+up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+=== 2026-11-29 13:28 crawljax prestashop cjrep1 (try 1) ===
+ Container wtbaseline-proxy-1  Recreate
+ Container wtbaseline-proxy-1  Recreated
+ Container wtbaseline-proxy-1  Starting
+ Container wtbaseline-proxy-1  Started
+08:29:11.696 [main] INFO  com.crawljax.core.plugin.Plugins - Loaded wt.CrawljaxBaseline$$Lambda/0x000078578c0c70f8@5443d039 as a PostCrawlingPlugin
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 7865
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 7865.
+08:29:22.434 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+08:29:22.445 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[baseline] browser 0 logged in as seller01@prestashop.test -> http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=3277030d3d03ba1880941f76f6148d95
+08:29:36.156 [main] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [0]
+08:29:36.163 [main] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 1
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 11594
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+08:29:36.188 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+08:29:36.199 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/P[1]/A[1]
+ChromeDriver was started successfully on port 11594.
+08:29:36.231 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 0 
+08:29:36.465 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 0 for 1
+08:29:36.465 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - Before 0
+08:29:36.465 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - After 0
+08:29:36.465 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 1, 0
+08:29:37.890 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+08:29:37.890 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+08:29:42.013 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 2
+08:29:42.041 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state1 added to the StateMachine.
+08:29:42.041 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 1
+08:29:42.042 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state1 for candidate elements
+08:29:47.598 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [1]
+08:29:47.626 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/A[1]
+[baseline] browser 1 logged in as buyer02@prestashop.test -> http://127.0.0.1:4400/
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 8916
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 8916.
+08:29:49.677 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state1
+08:29:50.547 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+08:29:50.548 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+08:29:50.600 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Added a reload edge from index to index
+08:29:50.653 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input map size 1
+08:29:50.653 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input map size 1
+08:29:50.654 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 1
+08:29:52.903 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Crawl depth is now 1
+08:29:52.905 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+08:29:52.905 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+08:29:53.365 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 1 
+08:29:53.409 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:53.437 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:29:53.758 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:53.759 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 1
+08:29:53.759 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - Before 0
+08:29:53.759 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - After 1
+08:29:53.759 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 1, 1
+08:29:53.812 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+08:29:53.953 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 2 with 0  to 1 
+08:29:54.284 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: bo_query
+08:29:54.406 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 2 with 0  to 1 
+08:29:54.522 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:54.582 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:29:54.863 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:54.864 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 2
+08:29:54.864 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - Before 0
+08:29:54.869 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - After 1
+08:29:54.869 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 2, 1
+08:29:55.012 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]
+08:29:55.203 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 2
+08:29:55.203 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - Before 0
+08:29:55.204 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - After 1
+08:29:55.204 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 2, 1
+08:29:55.699 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 3 with 0  to 1 
+08:29:55.781 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:55.821 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:29:55.966 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:55.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 3
+08:29:55.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - Before 0
+08:29:55.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - After 1
+08:29:55.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 3, 1
+08:29:56.085 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]
+08:29:56.753 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 4 with 0  to 1 
+08:29:56.856 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:56.939 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:29:57.199 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:57.200 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 4
+08:29:57.201 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - Before 0
+08:29:57.204 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - After 1
+08:29:57.205 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 4, 1
+08:29:57.377 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]
+08:29:58.025 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 5 with 0  to 1 
+08:29:58.180 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:58.261 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:29:58.564 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:58.564 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 5
+08:29:58.564 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - Before 0
+08:29:58.565 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - After 1
+08:29:58.637 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 5, 1
+08:29:58.753 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]
+08:29:59.268 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 3
+08:29:59.269 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state3 added to the StateMachine.
+08:29:59.275 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 2
+08:29:59.278 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state3 for candidate elements
+08:29:59.765 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 6 with 0  to 1 
+08:29:59.826 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:59.863 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:29:59.958 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:29:59.959 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 6
+08:29:59.959 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 6 - Before 0
+08:29:59.959 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 6 - After 1
+08:29:59.959 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 6, 1
+08:30:00.035 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]
+[baseline] browser 2 logged in as seller03@prestashop.test -> http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=f13d57f45b742bb4937f55b5a5589c62
+08:30:00.604 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 7 with 0  to 1 
+08:30:00.674 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:00.720 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:00.892 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:00.893 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 7
+08:30:00.893 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 7 - Before 0
+08:30:00.893 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 7 - After 1
+08:30:00.894 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 7, 1
+08:30:01.038 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 1755
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+08:30:02.194 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 8 with 0  to 1 
+ChromeDriver was started successfully on port 1755.
+08:30:02.277 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:02.423 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:02.712 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:02.713 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 8
+08:30:02.713 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 8 - Before 0
+08:30:02.714 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 8 - After 1
+08:30:02.726 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 8, 1
+08:30:02.839 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+08:30:04.145 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 9 with 0  to 1 
+08:30:04.310 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:04.353 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:04.465 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+08:30:04.465 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+08:30:04.554 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:04.554 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 9
+08:30:04.555 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 9 - Before 0
+08:30:04.555 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 9 - After 1
+08:30:04.555 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 9, 1
+08:30:04.712 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]
+08:30:05.727 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 10 with 0  to 1 
+08:30:05.815 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:05.934 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:06.277 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:06.279 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 10
+08:30:06.279 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 10 - Before 0
+08:30:06.280 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 10 - After 1
+08:30:06.280 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 10, 1
+08:30:06.345 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]
+08:30:06.718 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 11 with 0  to 1 
+08:30:06.816 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:06.868 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:06.982 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:06.983 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 11
+08:30:06.983 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 11 - Before 0
+08:30:06.983 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 11 - After 1
+08:30:06.983 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 11, 1
+08:30:07.051 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]
+08:30:07.424 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 12 with 0  to 1 
+08:30:07.456 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:07.476 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:07.549 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[5]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:07.549 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 12
+08:30:07.549 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 12 - Before 0
+08:30:07.549 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 12 - After 1
+08:30:07.549 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 12, 1
+08:30:07.598 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]
+08:30:07.928 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 13 with 0  to 1 
+08:30:07.961 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:07.980 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:08.041 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[6]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:08.041 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 13
+08:30:08.041 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 13 - Before 0
+08:30:08.041 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 13 - After 1
+08:30:08.041 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 13, 1
+08:30:08.058 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state index
+08:30:08.072 [pool-1-thread-2] INFO  com.crawljax.core.CrawlSession - Adding CrawlPath to session !!
+08:30:08.073 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - BT-state0:-1index_1_state1state1_2_state3
+08:30:08.129 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[7]/A[1]
+08:30:08.533 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 14 with 0  to 1 
+08:30:08.570 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[7]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[7]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:08.594 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:08.663 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[7]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[7]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:08.664 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 14
+08:30:08.664 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 14 - Before 0
+08:30:08.664 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 14 - After 1
+08:30:08.664 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 14, 1
+08:30:08.712 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]
+08:30:08.875 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Added a reload edge from state3 to index
+08:30:08.875 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+08:30:08.876 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/P[2]/A[1]
+08:30:08.919 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 3 with 0  to 0 
+08:30:09.109 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 0 for 3
+08:30:09.109 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - Before 0
+08:30:09.110 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - After 0
+08:30:09.110 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 3, 0
+08:30:09.176 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 15 with 0  to 1 
+08:30:09.220 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:09.250 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:09.359 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[8]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:09.360 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 15
+08:30:09.360 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 15 - Before 0
+08:30:09.360 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 15 - After 1
+08:30:09.361 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 15, 1
+08:30:09.452 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]
+08:30:09.888 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 16 with 0  to 1 
+08:30:09.992 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:10.027 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:10.219 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/UL[1]/LI[9]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:10.220 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 16
+08:30:10.220 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 16 - Before 0
+08:30:10.220 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 16 - After 1
+08:30:10.220 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 16, 1
+08:30:10.320 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/A[1]
+08:30:11.003 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 17 with 0  to 1 
+08:30:11.077 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:11.122 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:11.306 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/FORM[1]/DIV[1]/DIV[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:11.306 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 17
+08:30:11.306 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 17 - Before 0
+08:30:11.306 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 17 - After 1
+08:30:11.306 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 17, 1
+08:30:11.566 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[1]/LI[1]/A[1]
+08:30:12.090 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 18 with 0  to 1 
+08:30:12.123 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:12.143 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:12.211 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:12.211 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 18
+08:30:12.211 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 18 - Before 0
+08:30:12.211 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 18 - After 1
+08:30:12.211 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 18, 1
+08:30:12.252 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/A[1]
+08:30:12.386 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 4
+08:30:12.386 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state5 added to the StateMachine.
+08:30:12.387 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 1
+08:30:12.387 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state5 for candidate elements
+08:30:12.713 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 19 with 0  to 1 
+08:30:12.797 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:12.827 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:13.004 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:13.004 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 19
+08:30:13.004 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 19 - Before 0
+08:30:13.005 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 19 - After 1
+08:30:13.005 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 19, 1
+08:30:13.121 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+08:30:13.444 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 20 with 0  to 1 
+08:30:13.481 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:13.505 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:13.569 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:13.569 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 20
+08:30:13.569 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 20 - Before 0
+08:30:13.569 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 20 - After 1
+08:30:13.569 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 20, 1
+08:30:13.603 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+08:30:13.856 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 21 with 0  to 1 
+08:30:13.898 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:13.924 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:14.016 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:14.017 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 21
+08:30:14.017 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 21 - Before 0
+08:30:14.017 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 21 - After 1
+08:30:14.017 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 21, 1
+08:30:14.068 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]
+08:30:14.318 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 22 with 0  to 1 
+08:30:14.348 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:14.368 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:14.438 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:14.438 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 22
+08:30:14.438 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 22 - Before 0
+08:30:14.438 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 22 - After 1
+08:30:14.439 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 22, 1
+08:30:14.459 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [5]
+08:30:14.476 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]
+08:30:14.480 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/P[1]/STRONG[1]/A[1]
+[baseline] browser 3 logged in as buyer04@prestashop.test -> http://127.0.0.1:4400/
+08:30:14.844 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 23 with 0  to 1 
+08:30:14.886 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/P[1]/STRONG[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/P[1]/STRONG[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:14.911 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:14.986 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/P[1]/STRONG[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/P[1]/STRONG[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:14.986 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 23
+08:30:14.986 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 23 - Before 0
+08:30:14.986 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 23 - After 1
+08:30:14.986 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 23, 1
+08:30:14.994 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 4 with 0  to 1 
+08:30:15.064 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]
+08:30:15.103 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state5
+08:30:15.149 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:15.457 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 24 with 0  to 1 
+08:30:15.491 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:15.508 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:15.523 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 4
+08:30:15.523 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - Before 0
+08:30:15.524 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - After 1
+08:30:15.524 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 4, 1
+08:30:15.573 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:15.573 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 24
+08:30:15.573 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 24 - Before 0
+08:30:15.573 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 24 - After 1
+08:30:15.573 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 24, 1
+08:30:15.608 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[2]
+08:30:15.845 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Did not add reload edge from index to index
+08:30:15.849 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input map size 24
+08:30:15.850 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input map size 24
+08:30:15.850 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 3
+08:30:15.880 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 25 with 0  to 1 
+08:30:15.951 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[2]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[2]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:15.981 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:16.142 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[2]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[2]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:16.142 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 25
+08:30:16.142 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 25 - Before 0
+08:30:16.142 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 25 - After 1
+08:30:16.142 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 25, 1
+08:30:16.211 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[3]
+08:30:16.587 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 26 with 0  to 1 
+08:30:16.631 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[3]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[3]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:16.662 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:16.781 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[3]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[3]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:16.781 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 26
+08:30:16.781 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 26 - Before 0
+08:30:16.781 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 26 - After 1
+08:30:16.782 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 26, 1
+08:30:16.878 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[4]
+08:30:17.097 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 5
+08:30:17.098 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state7 added to the StateMachine.
+08:30:17.100 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 2
+08:30:17.101 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state7 for candidate elements
+08:30:17.349 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 27 with 0  to 1 
+08:30:17.390 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[4]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[4]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:17.413 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:17.491 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[4]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[4]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:17.491 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 27
+08:30:17.491 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 27 - Before 0
+08:30:17.491 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 27 - After 1
+08:30:17.491 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 27, 1
+08:30:17.526 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [7]
+08:30:17.552 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+08:30:17.565 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[5]
+08:30:17.950 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 28 with 0  to 1 
+08:30:17.978 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[5]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[5]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:17.995 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:18.052 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[5]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[5]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:18.052 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 28
+08:30:18.052 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 28 - Before 0
+08:30:18.052 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 28 - After 1
+08:30:18.052 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 28, 1
+08:30:18.123 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]
+08:30:18.232 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state7
+08:30:18.351 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Crawl depth is now 1
+08:30:18.351 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+08:30:18.351 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+08:30:18.771 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 29 with 0  to 1 
+08:30:18.812 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:18.830 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 5 with 0  to 4 
+08:30:18.834 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:18.915 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:18.915 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 29
+08:30:18.915 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 29 - Before 0
+08:30:18.915 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 29 - After 1
+08:30:18.916 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 29, 1
+08:30:18.946 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:18.986 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Did not add reload edge from index to index
+08:30:18.987 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input map size 29
+08:30:18.987 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input map size 29
+08:30:18.987 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 3
+08:30:18.992 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[2]
+08:30:19.059 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 1 
+08:30:19.206 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:19.291 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+08:30:19.352 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 30 with 0  to 1 
+08:30:19.394 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[2]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[2]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:19.417 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:19.444 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not input element values
+08:30:19.445 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not handle form elements
+08:30:19.445 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - invalid element state: Element is not currently interactable and may not be manipulated
+  (Session info: chrome=158.0.8127.88)
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [e96c515d8e11b6586ce9f7f13d233405, clearElement {id=f.4059A3EBB7492E963938D9C54330DA26.d.35186D1E084B5A5911BAC2C338706643.e.585}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:34365}, goog:processID: 56, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:34365/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on LINUX (e96c515d8e11b6586ce9f7f13d233405)] -> xpath: /HTML[1]/BODY/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]]
+Session ID: e96c515d8e11b6586ce9f7f13d233405
+08:30:19.518 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 2 for 5
+08:30:19.519 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - Before 0
+08:30:19.519 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - After 2
+08:30:19.519 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 5, 2
+08:30:19.532 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[2]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[2]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:19.532 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 30
+08:30:19.532 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 30 - Before 0
+08:30:19.533 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 30 - After 1
+08:30:19.533 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 30, 1
+08:30:19.603 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[3]
+08:30:19.646 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 1
+08:30:19.646 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - Before 0
+08:30:19.646 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - After 1
+08:30:19.646 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 1, 1
+08:30:19.731 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+08:30:20.007 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+08:30:20.914 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 31 with 0  to 1 
+08:30:20.971 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[3]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[3]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:21.014 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:21.068 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Crawl depth is now 1
+08:30:21.069 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input map size 30
+08:30:21.070 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input map size 30
+08:30:21.070 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 4
+08:30:21.107 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[3]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[3]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:21.109 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 31
+08:30:21.110 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 31 - Before 0
+08:30:21.110 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 31 - After 1
+08:30:21.110 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 31, 1
+08:30:21.159 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/FORM[1]/INPUT[2]
+08:30:21.198 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[4]
+08:30:21.223 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 2 with 0  to 1 
+08:30:21.355 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:21.607 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 32 with 0  to 1 
+08:30:21.646 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 6 with 0  to 4 
+08:30:21.653 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[4]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[4]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:21.681 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:21.782 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[4]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[4]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:21.782 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 32
+08:30:21.783 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 32 - Before 0
+08:30:21.783 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 32 - After 1
+08:30:21.783 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 32, 1
+08:30:21.792 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:21.876 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[5]
+08:30:21.901 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 2
+08:30:21.902 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - Before 0
+08:30:21.902 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - After 1
+08:30:21.902 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 2, 1
+08:30:22.078 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+08:30:22.366 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+08:30:22.515 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 33 with 0  to 1 
+08:30:22.569 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not input element values
+08:30:22.571 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not handle form elements
+08:30:22.571 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - invalid element state: Element is not currently interactable and may not be manipulated
+  (Session info: chrome=158.0.8127.88)
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [e96c515d8e11b6586ce9f7f13d233405, clearElement {id=f.4059A3EBB7492E963938D9C54330DA26.d.35186D1E084B5A5911BAC2C338706643.e.585}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:34365}, goog:processID: 56, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:34365/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on LINUX (e96c515d8e11b6586ce9f7f13d233405)] -> xpath: /HTML[1]/BODY/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]]
+Session ID: e96c515d8e11b6586ce9f7f13d233405
+08:30:22.593 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[5]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[5]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:22.623 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:22.647 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 2 for 6
+08:30:22.649 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 6 - Before 0
+08:30:22.651 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 6 - After 2
+08:30:22.651 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 6, 2
+08:30:22.737 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[5]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[2]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[5]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:22.737 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 33
+08:30:22.737 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 33 - Before 0
+08:30:22.738 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 33 - After 1
+08:30:22.738 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 33, 1
+08:30:22.816 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[3]/LI[1]/A[1]
+08:30:22.830 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+08:30:22.920 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 3 with 0  to 1 
+08:30:23.129 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:23.270 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 34 with 0  to 1 
+08:30:23.295 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Crawl depth is now 2
+08:30:23.300 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+08:30:23.301 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/A[1]
+08:30:23.325 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:23.351 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:23.472 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:23.472 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 34
+08:30:23.472 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 34 - Before 0
+08:30:23.472 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 34 - After 1
+08:30:23.472 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 34, 1
+08:30:23.532 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[3]/A[1]
+08:30:23.762 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 3
+08:30:23.762 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - Before 0
+08:30:23.762 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - After 1
+08:30:23.762 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 3, 1
+08:30:24.030 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 35 with 0  to 1 
+08:30:24.099 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:24.151 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:24.283 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[3]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[3]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:24.284 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 35
+08:30:24.284 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 35 - Before 0
+08:30:24.284 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 35 - After 1
+08:30:24.284 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 35, 1
+08:30:24.367 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[5]/A[1]
+08:30:24.489 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 7 with 0  to 4 
+08:30:24.694 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:24.824 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 4 
+08:30:25.057 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+08:30:25.120 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 36 with 0  to 1 
+08:30:25.214 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[5]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[5]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:25.288 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: stay_logged_in
+08:30:25.306 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+08:30:25.389 [pool-1-thread-3] ERROR com.crawljax.core.Crawler - Eventable element is not valid: no such element: Unable to locate element: {"method":"xpath","selector":"/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[5]/A[1]"}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://selenium.dev/exceptions/#no_such_element
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9702267c42ce98f8d7edf201f20d24f7, findElement {using=xpath, value=/HTML[1]/BODY/HEADER[1]/NAV[1]/UL[3]/LI[1]/UL[1]/LI[5]/A[1]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41933}, goog:processID: 275, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:41933/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9702267c42ce98f8d7edf201f20d24f7
+08:30:25.389 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 36
+08:30:25.390 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 36 - Before 0
+08:30:25.390 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 36 - After 1
+08:30:25.390 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 36, 1
+08:30:25.478 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+08:30:25.502 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not input element values
+08:30:25.502 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not handle form elements
+08:30:25.502 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - invalid element state: Element is not currently interactable and may not be manipulated
+  (Session info: chrome=158.0.8127.88)
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [e96c515d8e11b6586ce9f7f13d233405, clearElement {id=f.4059A3EBB7492E963938D9C54330DA26.d.35186D1E084B5A5911BAC2C338706643.e.585}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:34365}, goog:processID: 56, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:34365/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on LINUX (e96c515d8e11b6586ce9f7f13d233405)] -> xpath: /HTML[1]/BODY/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]]
+Session ID: e96c515d8e11b6586ce9f7f13d233405
+08:30:25.533 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+08:30:25.569 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 2 for 7
+08:30:25.570 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 7 - Before 0
+08:30:25.570 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 7 - After 2
+08:30:25.570 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 7, 2
