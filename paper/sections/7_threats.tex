@@ -29,6 +29,9 @@ daily quota ran out, with the same model and settings. \emph{Crawljax.} The exte
 with Chrome 158 in a container behind an injecting proxy, while our testers used Chrome 145 through Playwright; both
 saw the same application origin only, the same faults and the same start pages, and faults were injected into
 Crawljax's pages by a script tag inserted as the first child of \texttt{<head>} rather than before any page script.
+Two adaptations were needed for BookStack: the HTML that Crawljax parses for its state comparison has undeclared
+attribute prefixes renamed (its serializer rejected BookStack's component attributes), and the injected scripts carry
+the page's own Content-Security-Policy nonce; neither changes the live page or what Crawljax can click.
 \emph{Gate.} Replays on reset data cannot rebuild state created by other workers, so
 findings caused by races between workers end unverified or rejected; the gate under-reports exactly the defects
 parallelism exposes. \emph{Interference between workers.} In the held-out application a seller worker can, through
