@@ -8,10 +8,10 @@ that fault; triggered = the fault's visible marker was logged. Crawljax findings
 
 | Tester | Runs | Faults found per run | Union | Triggered per run (median) | Findings (median) | Non-fp / labelled | Unlabelled | States (median) | vs Crawljax: p, A12 |
 |---|---|---|---|---|---|---|---|---|---|
-| Crawljax | 0 | | | | | | | | |
-| B0 | 5 | 0, 0, 0, 0, 0 | 0 (-) | 5 | 4 | 0/29 | 0 | 111 |  |
-| B3v2 | 5 | 0, 0, 0, 0, 0 | 0 (-) | 2 | 0 | 0/0 | 0 | 21 |  |
-| B4 | 5 | 0, 0, 0, 0, 0 | 0 (-) | 2 | 13 | 0/65 | 0 | 25 |  |
+| Crawljax | 1 | 0 | 0 (-) | 2 | 1 | 0/1 | 0 | 570 |  |
+| B0 | 5 | 0, 0, 0, 0, 0 | 0 (-) | 5 | 4 | 0/29 | 0 | 111 | 1.000, 0.50 |
+| B3v2 | 5 | 0, 0, 0, 0, 0 | 0 (-) | 2 | 0 | 0/0 | 0 | 21 | 1.000, 0.50 |
+| B4 | 5 | 0, 0, 0, 0, 0 | 0 (-) | 2 | 13 | 0/65 | 0 | 25 | 1.000, 0.50 |
 
 ## BookStack (dev) (13 reachable faults)
 

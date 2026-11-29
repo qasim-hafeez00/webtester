@@ -77,6 +77,9 @@ RULES = [  # (pattern on the signature, label, note); first match wins
     (r"^request_failed\|.*", "fp", "net::ERR_NETWORK_CHANGED: the host's network changed, not the app"),
     (r"^console_error\|(GraphQL execution errors for query <s>|u)$", "fp",
      "blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log"),
+    (r"^http_5xx\|GET /login\|500$", "fp",
+     "not reproduced: the same nested /login?back= address (8 levels, 666 chars) and depths 1-9 answer 200 (checked "
+     "30 Nov, curl); transient, during the crawl's concurrent logins (Crawljax K7)"),
     (r"^http_5xx\|", "fp",
      "transient app-wide outage: 11 requests on 7 endpoints (shop and back office) got the same 2,694-byte error page "
      "within 11 s (21:37:39-50 UTC), 200 before and after; cause not found (host memory pressure, I102 period)"),

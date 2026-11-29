@@ -4178,3 +4178,7 @@ by = "claude"
 ["20261129-123947_prestashop_b4_n4_psclean5"."consistency|I-create|/address|home z1"]
 label = "fp"  # the worker chose State before Country; choosing the Country re-renders the form and resets State, so the save was refused (State required) and no address was created (cause of HC5, hand check pending) | held-out
 by = "claude"
+
+["20261129-235320_prestashop_crawljax_n4_cjrep1"."http_5xx|GET /login|500"]
+label = "fp"  # not reproduced: the same nested /login?back= address (8 levels, 666 chars) and depths 1-9 answer 200 (checked 30 Nov, curl); transient, during the crawl's concurrent logins (Crawljax K7) | held-out
+by = "claude"
