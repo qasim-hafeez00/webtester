@@ -25,8 +25,8 @@ that fault; triggered = the fault's visible marker was logged. Crawljax findings
 
 | Tester | Runs | Faults found per run | Union | Triggered per run (median) | Findings (median) | Non-fp / labelled | Unlabelled | States (median) | vs Crawljax: p, A12 |
 |---|---|---|---|---|---|---|---|---|---|
-| Crawljax | 0 | | | | | | | | |
-| B4 (v5.0) | 5 | 5, 5, 5, 6, 7 | 7 (F01 F02 F05 F06 F08 F09 F10) | 6 | 16 | 70/73 | 0 | 28 |  |
+| Crawljax | 5 | 0, 0, 0, 0, 0 | 0 (-) | 0 | 0 | 0/0 | 0 | 25 |  |
+| B4 (v5.0) | 5 | 5, 5, 5, 6, 7 | 7 (F01 F02 F05 F06 F08 F09 F10) | 6 | 16 | 70/73 | 0 | 28 | 0.008, 0.00 |
 
 A12 is the probability that a Crawljax run finds more faults than a run of the other tester (0.5 = equal).
 States are each tool's own count (Crawljax: DOM states after its near-duplicate merge; ours: abstract

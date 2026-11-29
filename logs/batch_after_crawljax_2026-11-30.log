@@ -1,3 +1,308 @@
 2026-11-30 00:59 after-crawljax: waiting for the Crawljax queue
 2026-11-30 02:50 relaunched with the D70c steps (rebuild, BookStack smoke and reps, PrestaShop rep 2, hand checks)
 2026-11-30 02:50 after-crawljax: waiting for the Crawljax queue
+=== 2026-11-30 02:57 rebuild the Crawljax runner (D70c)
+time="2026-11-30T02:58:21+05:00" level=warning msg="The \"APP_PORT\" variable is not set. Defaulting to a blank string."
+time="2026-11-30T02:58:21+05:00" level=warning msg="The \"FAULTS\" variable is not set. Defaulting to a blank string."
+time="2026-11-30T02:58:21+05:00" level=warning msg="The \"INJECT_JS\" variable is not set. Defaulting to a blank string."
+#1 [internal] load local bake definitions
+#1 reading from stdin 446B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 765B 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/selenium/standalone-chrome@sha256:fbce10ba3f369aa6d3c122a4cab9b7e72af2e80ac45f5e6c306f05b2ff83e270
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/selenium/standalone-chrome@sha256:fbce10ba3f369aa6d3c122a4cab9b7e72af2e80ac45f5e6c306f05b2ff83e270
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 45.69MB 5.0s
+#6 transferring context: 105.37MB 10.0s
+#6 transferring context: 131.55MB 12.5s done
+#6 DONE 12.6s
+
+#5 [1/2] FROM docker.io/selenium/standalone-chrome@sha256:fbce10ba3f369aa6d3c122a4cab9b7e72af2e80ac45f5e6c306f05b2ff83e270
+#5 CACHED
+
+#7 [2/2] COPY target/crawljax-baseline-1.0.jar /opt/crawljax-baseline.jar
+#7 DONE 1.6s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 1.2s done
+#8 writing image sha256:fe1ec367ab83b15feb8d786a0eefda9a24e3deaf8124c136a29946005c1c84af done
+#8 naming to docker.io/library/wtbaseline-crawler 0.0s done
+#8 DONE 1.3s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ crawler  Built
+down
+down
+up at http://127.0.0.1:4200 with faults: ['BS01', 'BS02', 'BS03', 'BS04', 'BS05', 'BS06', 'BS07', 'BS08', 'BS09', 'BS10', 'BS11', 'BS12', 'BS13', 'BS14', 'BS15', 'BS16', 'BS17', 'BS18']
+=== 2026-11-30 02:58 BookStack smoke crawl (3 min)
+ Network wtbaseline_default  Creating
+ Network wtbaseline_default  Created
+ Container wtbaseline-proxy-1  Creating
+ Container wtbaseline-proxy-1  Created
+ Container wtbaseline-proxy-1  Starting
+ Container wtbaseline-proxy-1  Started
+21:59:09.512 [main] INFO  com.crawljax.core.plugin.Plugins - Loaded wt.CrawljaxBaseline$$Lambda/0x00007ab5740ce248@7b94089b as a PostCrawlingPlugin
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 12469
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 12469.
+21:59:12.489 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+21:59:12.490 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[baseline] browser 0 logged in as worker01@bookstack.test -> http://127.0.0.1:4200/
+21:59:22.313 [main] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [0]
+21:59:22.316 [main] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 1
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 9343
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+21:59:22.339 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+21:59:22.348 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/A[1]
+ChromeDriver was started successfully on port 9343.
+21:59:23.087 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 1 
+21:59:23.400 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:23.727 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+21:59:23.727 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+21:59:24.097 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 1
+21:59:24.097 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - Before 0
+21:59:24.097 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - After 1
+21:59:24.097 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 1, 1
+21:59:24.214 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/DIV[1]/A[1]
+21:59:25.226 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 2 with 0  to 1 
+21:59:25.515 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:25.859 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 2
+21:59:25.859 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - Before 0
+21:59:25.859 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - After 1
+21:59:25.860 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 2, 1
+21:59:27.297 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/A[1]
+21:59:27.963 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 3 with 0  to 1 
+21:59:28.121 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:28.514 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 3
+21:59:28.514 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - Before 0
+21:59:28.514 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - After 1
+21:59:28.514 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 3, 1
+21:59:28.609 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/A[2]
+21:59:29.429 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 4 with 0  to 1 
+21:59:29.593 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:30.072 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 4
+21:59:30.072 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - Before 0
+21:59:30.072 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - After 1
+21:59:30.072 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 4, 1
+21:59:31.687 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 2
+21:59:31.691 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state2 added to the StateMachine.
+21:59:31.692 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 1
+21:59:31.693 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state2 for candidate elements
+21:59:31.873 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [2]
+21:59:31.897 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/ASIDE[1]/DIV[1]/DIV[1]/A[1]
+21:59:32.918 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 5 with 0  to 1 
+[baseline] browser 1 logged in as worker02@bookstack.test -> http://127.0.0.1:4200/
+21:59:33.072 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:33.394 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 5
+21:59:33.394 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - Before 0
+21:59:33.394 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - After 1
+21:59:33.394 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 5, 1
+21:59:33.897 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state2
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 12070
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 12070.
+21:59:36.792 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 3
+21:59:36.793 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state3 for candidate elements
+21:59:36.881 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+21:59:36.888 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+21:59:37.670 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [3]
+21:59:37.671 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Added a reload edge from index to state3
+21:59:37.671 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Initial state not the same as current state : Getting shortest path from current state
+21:59:37.684 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - state2 no path from state3
+21:59:37.689 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - Cannot go to state: 'state2' from: 'state3'
+21:59:37.690 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Not a valid path anymore index: state2
+21:59:37.691 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Tried to follow 
+21:59:37.692 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - index_4_state2
+21:59:37.693 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Saving failed backtracking path to 2
+21:59:37.693 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - backtrack status: false, reached NearDuplicate : -1 
+21:59:39.069 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 4
+21:59:39.070 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state4 added to the StateMachine.
+21:59:39.070 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 2
+21:59:39.071 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state4 for candidate elements
+21:59:39.419 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 2 states with unfired actions: [3, 4]
+21:59:39.448 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/NAV[1]/A[1]
+21:59:39.558 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - index has changed to: state3
+21:59:39.559 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Added a reload edge from state3 to state3
+21:59:39.560 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - state2 no path from state3
+21:59:39.560 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - state unreachable: Removing from candidate actions state2
+21:59:39.560 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Placing purged actions in unreachable cache for state2
+21:59:39.562 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+21:59:39.562 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/A[1]
+21:59:40.350 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 1 
+21:59:40.476 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:41.136 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 1
+21:59:41.137 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - Before 0
+21:59:41.137 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - After 1
+21:59:41.137 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 1, 1
+21:59:41.477 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/DIV[1]/A[1]
+21:59:41.938 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 6 with 0  to 3 
+21:59:42.438 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:42.815 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 2 with 0  to 1 
+21:59:43.038 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: name
+21:59:43.066 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:43.495 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/DIV[4]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[3]/DIV[2]/INPUT[1]
+21:59:43.582 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 2
+21:59:43.582 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - Before 0
+21:59:43.582 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - After 1
+21:59:43.582 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 2, 1
+21:59:44.448 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 3 for 6
+21:59:44.448 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 6 - Before 0
+21:59:44.449 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 6 - After 3
+21:59:44.449 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 6, 3
+21:59:47.142 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/A[1]
+[baseline] browser 2 logged in as worker03@bookstack.test -> http://127.0.0.1:4200/
+21:59:47.458 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - CLONE State detected: state7 and state2 are the same.
+21:59:47.458 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Placing state2 back in queue as it is rediscovered
+21:59:47.458 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 2 states with unfired actions: [4, 2]
+21:59:47.459 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Rediscovered state2 has unexplored actions
+21:59:47.508 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/ASIDE[1]/DIV[1]/DIV[1]/A[2]
+21:59:47.813 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 3 with 0  to 1 
+21:59:47.938 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:48.362 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state4
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 11204
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 11204.
+21:59:48.547 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 3
+21:59:48.548 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - Before 0
+21:59:48.552 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 3 - After 1
+21:59:48.554 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 3, 1
+21:59:48.652 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 7 with 0  to 1 
+21:59:48.721 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/NAV[1]/DIV[1]/A[2]
+21:59:48.838 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:50.048 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 4 with 0  to 1 
+21:59:50.256 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 7
+21:59:50.256 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 7 - Before 0
+21:59:50.256 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 7 - After 1
+21:59:50.256 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 7, 1
+21:59:50.424 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:51.237 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+21:59:51.238 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+21:59:51.410 [pool-1-thread-4] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 5
+21:59:51.421 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Parsing DOM of state state8 for candidate elements
+21:59:51.910 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 4
+21:59:51.911 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - Before 0
+21:59:51.911 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 4 - After 1
+21:59:51.912 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 4, 1
+21:59:52.587 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - There are 2 states with unfired actions: [2, 8]
+21:59:52.604 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Added a reload edge from index to state8
+21:59:52.604 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Initial state not the same as current state : Getting shortest path from current state
+21:59:52.604 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - state4 no path from state8
+21:59:52.605 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - Cannot go to state: 'state2' from: 'state8'
+21:59:52.605 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Not a valid path anymore index: state4
+21:59:52.605 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Tried to follow 
+21:59:52.605 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - index_4_state2state2_5_state4
+21:59:52.605 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Saving failed backtracking path to 4
+21:59:52.605 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - backtrack status: false, reached NearDuplicate : -1 
+21:59:53.330 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 6
+21:59:53.331 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state9 added to the StateMachine.
+21:59:53.331 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 3
+21:59:53.343 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state9 for candidate elements
+21:59:53.439 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5Benv%5D+{type:page}
+21:59:53.472 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5Benv%5D+{type:chapter}
+21:59:53.480 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5Benv%5D+{type:book}
+21:59:53.486 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5Benv%5D+{type:bookshelf}
+21:59:53.504 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5BSample+Tag%5D+{type:page}
+21:59:53.509 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5BSample+Tag%5D+{type:chapter}
+21:59:53.514 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5BSample+Tag%5D+{type:book}
+21:59:53.522 [pool-1-thread-2] INFO  c.c.core.CandidateElementExtractor - Unreadable external link http://127.0.0.1:4200/search?term=%5BSample+Tag%5D+{type:bookshelf}
+21:59:53.562 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 3 states with unfired actions: [2, 8, 9]
+21:59:53.578 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+21:59:54.662 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 7
+21:59:54.663 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state10 added to the StateMachine.
+21:59:54.663 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 1
+21:59:54.663 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state10 for candidate elements
+21:59:54.685 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 8 with 0  to 2 
+21:59:54.767 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - index has changed to: state8
+21:59:54.767 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Added a reload edge from state8 to state8
+21:59:54.768 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - state4 no path from state8
+21:59:54.768 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - state unreachable: Removing from candidate actions state4
+21:59:54.768 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Placing purged actions in unreachable cache for state4
+21:59:54.769 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state2
+21:59:54.809 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:54.866 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 3 states with unfired actions: [8, 9, 10]
+21:59:54.885 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/ASIDE[1]/DIV[1]/DIV[1]/A[1]
+21:59:55.166 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: search
+21:59:55.867 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 2 for 8
+21:59:55.867 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 8 - Before 0
+21:59:55.867 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 8 - After 2
+21:59:55.867 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 8, 2
+21:59:56.139 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+21:59:56.619 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 5 with 0  to 1 
+21:59:56.918 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:57.073 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - index has changed to: state8
+21:59:57.077 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Did not add reload edge from state8 to state8
+21:59:57.081 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Initial state not the same as current state : Getting shortest path from current state
+21:59:57.082 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - state2 no path from state8
+21:59:57.086 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - Cannot go to state: 'state2' from: 'state8'
+21:59:57.087 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Not a valid path anymore index: state2
+21:59:57.087 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Tried to follow 
+21:59:57.087 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - index_4_state2
+21:59:57.087 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Saving failed backtracking path to 2
+21:59:57.088 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - backtrack status: false, reached NearDuplicate : -1 
+21:59:57.434 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 5
+21:59:57.437 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - Before 0
+21:59:57.437 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 5 - After 1
+21:59:57.437 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 5, 1
+21:59:57.453 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 9 with 0  to 2 
+21:59:57.584 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+21:59:58.313 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: search
+21:59:59.427 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - index has changed to: state8
+21:59:59.428 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Did not add reload edge from state8 to state8
+21:59:59.429 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - state2 no path from state8
+21:59:59.429 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - state unreachable: Removing from candidate actions state2
+21:59:59.429 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Placing purged actions in unreachable cache for state2
+21:59:59.429 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+21:59:59.429 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/A[1]
+21:59:59.662 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 2 for 9
+21:59:59.663 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 9 - Before 0
+21:59:59.663 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 9 - After 2
+21:59:59.663 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 9, 2
+22:00:00.060 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/MAIN[1]/DIV[2]/DIV[1]/DIV[1]/SPAN[1]/DIV[1]/DIV[1]/A[1]
+22:00:01.298 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 1 
+22:00:01.616 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+22:00:02.209 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 10 with 0  to 2 
+22:00:02.330 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+22:00:02.362 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 1
+22:00:02.363 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - Before 0
+22:00:02.363 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - After 1
+22:00:02.363 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 1, 1
+22:00:02.445 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/HEADER[1]/DIV[1]/A[1]
+22:00:02.589 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: search
+22:00:02.939 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 8
+22:00:02.939 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state14 added to the StateMachine.
+22:00:02.939 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 2
+22:00:02.940 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state14 for candidate elements
+22:00:03.022 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 2 with 0  to 1 
+22:00:03.046 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 2 for 10
+22:00:03.047 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 10 - Before 0
+22:00:03.047 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 10 - After 2
+22:00:03.047 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 10, 2
+22:00:03.158 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+22:00:03.216 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 3 states with unfired actions: [9, 10, 14]
+22:00:03.251 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/DIV[4]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/NAV[1]/A[1]
+22:00:03.636 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 2
+22:00:03.637 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - Before 0
+22:00:03.637 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 2 - After 1
+22:00:03.637 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 2, 1
+[baseline] browser 3 logged in as worker04@bookstack.test -> http://127.0.0.1:4200/
+22:00:05.365 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 6 with 0  to 3 
+22:00:05.636 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: header-search-box-input
+22:00:05.758 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 9
