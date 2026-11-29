@@ -1,0 +1,7610 @@
+{
+ "runs": {
+  "faulty": 15,
+  "clean": 5,
+  "apps": [
+   "prestashop"
+  ],
+  "conditions": [
+   "b0",
+   "b3v2",
+   "b4"
+  ]
+ },
+ "by_app": {
+  "prestashop / b0": {
+   "precision": {
+    "unlabelled": 0,
+    "raw": {
+     "tp": 0,
+     "n": 29,
+     "precision": 0.0,
+     "ci95": [
+      0.0,
+      0.1194
+     ]
+    },
+    "distinct": {
+     "tp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "ci95": [
+      0.0,
+      0.6024
+     ],
+     "mixed": 0,
+     "findings_per_issue": 7.25
+    },
+    "by_tier": {
+     "implicit": {
+      "tp": 0,
+      "n": 29,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.1194
+      ]
+     }
+    },
+    "by_rule": {
+     "console_error": {
+      "tp": 0,
+      "n": 15,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.218
+      ],
+      "measured_tier": "T2"
+     },
+     "http_5xx": {
+      "tp": 0,
+      "n": 8,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.3694
+      ],
+      "measured_tier": "T2"
+     },
+     "page_error": {
+      "tp": 0,
+      "n": 5,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.5218
+      ],
+      "measured_tier": "T2"
+     },
+     "request_failed": {
+      "tp": 0,
+      "n": 1,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.975
+      ],
+      "measured_tier": "T2"
+     }
+    },
+    "by_label_kind": {
+     "fp": 20,
+     "harness": 9
+    },
+    "new_bugs": []
+   },
+   "recall": {
+    "per_run": [
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     }
+    ],
+    "by_app_type": {
+     "Shop": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "mutation_score": {
+     "prestashop": {
+      "killed": 0,
+      "seeded": 16,
+      "score": 0.0
+     }
+    },
+    "across_runs": {
+     "prestashop": {
+      "found": [],
+      "reachable": 16
+     }
+    },
+    "by_family": {
+     "unmapped": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "by_primitive": {
+     "-": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "by_severity": {},
+    "severity_weighted_recall": null
+   },
+   "false_alarms": {
+    "runs": 0
+   },
+   "f_beta": {
+    "beta": 0.5,
+    "distinct_precision_x_median_total_recall": null,
+    "f1": null
+   },
+   "rule_recall": {},
+   "reach": {
+    "controls_seen": 26299,
+    "controls_activated": 0,
+    "controls_activated_share": 0.0,
+    "write_success_by_form": {},
+    "write_success": null,
+    "input_classes_by_field_kind": {},
+    "routes_by_role": {
+     "default": 3
+    },
+    "data_depth_list_rule_arm_rate": null,
+    "api_endpoint_coverage": null,
+    "server_coverage": "not measured",
+    "unsupported_modalities_pages": {},
+    "build_modes": [
+     "prod"
+    ]
+   },
+   "efficiency": {
+    "per_run": [
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.8499,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.8279
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.8697,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.7335
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.8517,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.8323
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.8091,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.9451
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.8125,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.9308
+     }
+    ]
+   },
+   "cost": {
+    "per_run": [
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "tokens": 0,
+      "usd": 0.0,
+      "tokens_per_finding": 0,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": null,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.8125
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "tokens": 0,
+      "usd": 0.0,
+      "tokens_per_finding": 0,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": null,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.7727
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "tokens": 0,
+      "usd": 0.0,
+      "tokens_per_finding": 0,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": null,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.6842
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "tokens": 0,
+      "usd": 0.0,
+      "tokens_per_finding": 0,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": null,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.6
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "tokens": 0,
+      "usd": 0.0,
+      "tokens_per_finding": 0,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": null,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.7333
+     }
+    ]
+   },
+   "safety": {
+    "destructive_incidents": 0,
+    "out_of_scope_blocked": 4689,
+    "writes_refused_by_mode": 0,
+    "mode_violations": 0,
+    "cleanup_share_median": null,
+    "modes": [
+     "controlled"
+    ]
+   },
+   "gate": {
+    "gated": false
+   },
+   "funnel": {
+    "stages": {
+     "S1_reached": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S2_triggered": {
+      "passed": 23,
+      "measured": 80
+     },
+     "S3_observed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S4_armed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S5_flagged": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S6_confirmed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S7_matched": {
+      "passed": 0,
+      "measured": 80
+     }
+    },
+    "first_failed": {
+     "S2_triggered": 57,
+     "S7_matched": 23
+    },
+    "rows": [
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-005733_prestashop_b0_n4_psrep1",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-021013_prestashop_b0_n4_psrep2",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-040159_prestashop_b0_n4_psrep3",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-023856_prestashop_b0_n4_psrep4",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-034248_prestashop_b0_n4_psrep5",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     }
+    ],
+    "recall_lost_per_guard": {}
+   },
+   "checks": {
+    "logged": false
+   },
+   "spread": {
+    "faults_found": {
+     "n": 5,
+     "median": 0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_raw": {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_distinct": {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "findings": {
+     "n": 5,
+     "median": 4,
+     "q1": 4.0,
+     "q3": 7.0,
+     "mean": 5.8,
+     "sd": 4.5497,
+     "cv": 0.7844,
+     "boot95_mean": [
+      2.8,
+      10.0
+     ]
+    },
+    "distinct_issues": {
+     "n": 5,
+     "median": 3,
+     "q1": 2.0,
+     "q3": 3.0,
+     "mean": 2.4,
+     "sd": 0.8944,
+     "cv": 0.3727,
+     "boot95_mean": [
+      1.8,
+      3.0
+     ]
+    },
+    "unique_states": {
+     "n": 5,
+     "median": 111,
+     "q1": 100.0,
+     "q3": 112.0,
+     "mean": 106.8,
+     "sd": 9.471,
+     "cv": 0.0887,
+     "boot95_mean": [
+      99.8,
+      113.8
+     ]
+    },
+    "unique_routes": {
+     "n": 5,
+     "median": 3,
+     "q1": 3.0,
+     "q3": 3.0,
+     "mean": 3.0,
+     "sd": 0.0,
+     "cv": 0.0,
+     "boot95_mean": [
+      3.0,
+      3.0
+     ]
+    },
+    "steps": {
+     "n": 5,
+     "median": 573,
+     "q1": 482.0,
+     "q3": 681.0,
+     "mean": 578.0,
+     "sd": 115.2541,
+     "cv": 0.1994,
+     "boot95_mean": [
+      493.4,
+      669.4
+     ]
+    },
+    "tokens_total": {
+     "n": 5,
+     "median": 0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "duplicate_action_rate": {
+     "n": 5,
+     "median": 0.5951,
+     "q1": 0.4855,
+     "q3": 0.608,
+     "mean": 0.5533,
+     "sd": 0.0702,
+     "cv": 0.1269,
+     "boot95_mean": [
+      0.5005,
+      0.606
+     ]
+    },
+    "failed_action_rate": {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0038,
+     "mean": 0.0056,
+     "sd": 0.0106,
+     "cv": 1.8822,
+     "boot95_mean": [
+      0.0,
+      0.0154
+     ]
+    },
+    "travel_ratio": {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "new_states_per_step": {
+     "n": 5,
+     "median": 0.1745,
+     "q1": 0.1718,
+     "q3": 0.2098,
+     "mean": 0.1891,
+     "sd": 0.031,
+     "cv": 0.1637,
+     "boot95_mean": [
+      0.1665,
+      0.2118
+     ]
+    },
+    "healthy_runs": "5/5"
+   }
+  },
+  "prestashop / b3v2": {
+   "precision": {
+    "unlabelled": 0,
+    "raw": {
+     "tp": 0,
+     "n": 0,
+     "precision": null,
+     "ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "distinct": {
+     "tp": 0,
+     "n": 0,
+     "precision": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "mixed": 0,
+     "findings_per_issue": null
+    },
+    "by_tier": {},
+    "by_rule": {},
+    "by_label_kind": {},
+    "new_bugs": []
+   },
+   "recall": {
+    "per_run": [
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     }
+    ],
+    "by_app_type": {
+     "Shop": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "mutation_score": {
+     "prestashop": {
+      "killed": 0,
+      "seeded": 16,
+      "score": 0.0
+     }
+    },
+    "across_runs": {
+     "prestashop": {
+      "found": [],
+      "reachable": 16
+     }
+    },
+    "by_family": {
+     "unmapped": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "by_primitive": {
+     "-": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "by_severity": {},
+    "severity_weighted_recall": null
+   },
+   "false_alarms": {
+    "runs": 0
+   },
+   "f_beta": {
+    "beta": 0.5,
+    "distinct_precision_x_median_total_recall": null,
+    "f1": null
+   },
+   "rule_recall": {},
+   "reach": {
+    "controls_seen": 3017,
+    "controls_activated": 217,
+    "controls_activated_share": 0.0719,
+    "write_success_by_form": {},
+    "write_success": null,
+    "input_classes_by_field_kind": {},
+    "routes_by_role": {
+     "default": 12
+    },
+    "data_depth_list_rule_arm_rate": null,
+    "api_endpoint_coverage": null,
+    "server_coverage": "not measured",
+    "unsupported_modalities_pages": {},
+    "build_modes": [
+     "prod"
+    ]
+   },
+   "efficiency": {
+    "per_run": [
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.625,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.8956
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.6727,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 1.0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.5714,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.8169
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.6964,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.9452
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "dead_end_rate": 0.0,
+      "revisit_rate": 0.6034,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.8243
+     }
+    ]
+   },
+   "cost": {
+    "per_run": [
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "tokens": 200523,
+      "usd": 0.0,
+      "tokens_per_finding": null,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": 1,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.1429
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "tokens": 201932,
+      "usd": 0.0,
+      "tokens_per_finding": null,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": 0,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.1667
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "tokens": 199641,
+      "usd": 0.0,
+      "tokens_per_finding": null,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": 3,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.125
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "tokens": 204775,
+      "usd": 0.0,
+      "tokens_per_finding": null,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": 0,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.1765
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "tokens": 202886,
+      "usd": 0.0,
+      "tokens_per_finding": null,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": null,
+      "gate_minutes": null,
+      "judge_tokens": null,
+      "llm_retries": 0,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.1304
+     }
+    ]
+   },
+   "safety": {
+    "destructive_incidents": 0,
+    "out_of_scope_blocked": 67,
+    "writes_refused_by_mode": 0,
+    "mode_violations": 0,
+    "cleanup_share_median": null,
+    "modes": [
+     "controlled"
+    ]
+   },
+   "gate": {
+    "gated": false
+   },
+   "funnel": {
+    "stages": {
+     "S1_reached": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S2_triggered": {
+      "passed": 11,
+      "measured": 80
+     },
+     "S3_observed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S4_armed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S5_flagged": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S6_confirmed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S7_matched": {
+      "passed": 0,
+      "measured": 80
+     }
+    },
+    "first_failed": {
+     "S7_matched": 11,
+     "S2_triggered": 69
+    },
+    "rows": [
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     }
+    ],
+    "recall_lost_per_guard": {}
+   },
+   "checks": {
+    "logged": false
+   },
+   "spread": {
+    "faults_found": {
+     "n": 5,
+     "median": 0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "findings": {
+     "n": 5,
+     "median": 0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "distinct_issues": {
+     "n": 5,
+     "median": 0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "unique_states": {
+     "n": 5,
+     "median": 21,
+     "q1": 18.0,
+     "q3": 23.0,
+     "mean": 20.6,
+     "sd": 3.0496,
+     "cv": 0.148,
+     "boot95_mean": [
+      18.2,
+      22.8
+     ]
+    },
+    "unique_routes": {
+     "n": 5,
+     "median": 7,
+     "q1": 6.0,
+     "q3": 10.0,
+     "mean": 7.6,
+     "sd": 2.3022,
+     "cv": 0.3029,
+     "boot95_mean": [
+      5.8,
+      9.4
+     ]
+    },
+    "steps": {
+     "n": 5,
+     "median": 56,
+     "q1": 56.0,
+     "q3": 56.0,
+     "mean": 56.2,
+     "sd": 1.0954,
+     "cv": 0.0195,
+     "boot95_mean": [
+      55.4,
+      57.2
+     ]
+    },
+    "tokens_total": {
+     "n": 5,
+     "median": 201932,
+     "q1": 200523.0,
+     "q3": 202886.0,
+     "mean": 201951.4,
+     "sd": 2014.0038,
+     "cv": 0.01,
+     "boot95_mean": [
+      200452.0,
+      203450.8
+     ]
+    },
+    "duplicate_action_rate": {
+     "n": 5,
+     "median": 0.2889,
+     "q1": 0.2558,
+     "q3": 0.3457,
+     "mean": 0.2957,
+     "sd": 0.051,
+     "cv": 0.1725,
+     "boot95_mean": [
+      0.2553,
+      0.3361
+     ]
+    },
+    "failed_action_rate": {
+     "n": 5,
+     "median": 0.0357,
+     "q1": 0.0222,
+     "q3": 0.037,
+     "mean": 0.0354,
+     "sd": 0.0217,
+     "cv": 0.6125,
+     "boot95_mean": [
+      0.0193,
+      0.0535
+     ]
+    },
+    "travel_ratio": {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "new_states_per_step": {
+     "n": 5,
+     "median": 0.375,
+     "q1": 0.3273,
+     "q3": 0.3966,
+     "mean": 0.3662,
+     "sd": 0.0508,
+     "cv": 0.1387,
+     "boot95_mean": [
+      0.3274,
+      0.4051
+     ]
+    },
+    "healthy_runs": "5/5"
+   }
+  },
+  "prestashop / b4": {
+   "precision": {
+    "unlabelled": 0,
+    "raw": {
+     "tp": 0,
+     "n": 65,
+     "precision": 0.0,
+     "ci95": [
+      0.0,
+      0.0552
+     ]
+    },
+    "confirmed": {
+     "tp": 0,
+     "n": 32,
+     "precision": 0.0,
+     "ci95": [
+      0.0,
+      0.1089
+     ]
+    },
+    "judge_filtered": {
+     "tp": 0,
+     "n": 26,
+     "precision": 0.0,
+     "ci95": [
+      0.0,
+      0.1323
+     ]
+    },
+    "distinct": {
+     "tp": 0,
+     "n": 32,
+     "precision": 0.0,
+     "ci95": [
+      0.0,
+      0.1089
+     ],
+     "mixed": 0,
+     "findings_per_issue": 2.03
+    },
+    "by_tier": {
+     "T1": {
+      "tp": 0,
+      "n": 23,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.1482
+      ]
+     },
+     "T2": {
+      "tp": 0,
+      "n": 38,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.0925
+      ]
+     },
+     "T3": {
+      "tp": 0,
+      "n": 4,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.6024
+      ]
+     }
+    },
+    "by_rule": {
+     "I-create": {
+      "tp": 0,
+      "n": 4,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.6024
+      ],
+      "measured_tier": "T2"
+     },
+     "I-filter": {
+      "tp": 0,
+      "n": 1,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.975
+      ],
+      "measured_tier": "T2"
+     },
+     "I-submit": {
+      "tp": 0,
+      "n": 1,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.975
+      ],
+      "measured_tier": "T2"
+     },
+     "R01": {
+      "tp": 0,
+      "n": 2,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.8419
+      ],
+      "measured_tier": "T2"
+     },
+     "R01x": {
+      "tp": 0,
+      "n": 6,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.4593
+      ],
+      "measured_tier": "T2"
+     },
+     "R05": {
+      "tp": 0,
+      "n": 17,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.1951
+      ],
+      "measured_tier": "T2"
+     },
+     "R10": {
+      "tp": 0,
+      "n": 1,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.975
+      ],
+      "measured_tier": "T2"
+     },
+     "R17": {
+      "tp": 0,
+      "n": 4,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.6024
+      ],
+      "measured_tier": "T2"
+     },
+     "R20d": {
+      "tp": 0,
+      "n": 8,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.3694
+      ],
+      "measured_tier": "T2"
+     },
+     "R21s": {
+      "tp": 0,
+      "n": 1,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.975
+      ],
+      "measured_tier": "T2"
+     },
+     "R22": {
+      "tp": 0,
+      "n": 3,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.7076
+      ],
+      "measured_tier": "T2"
+     },
+     "R23": {
+      "tp": 0,
+      "n": 2,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.8419
+      ],
+      "measured_tier": "T2"
+     },
+     "R23m": {
+      "tp": 0,
+      "n": 2,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.8419
+      ],
+      "measured_tier": "T2"
+     },
+     "R54": {
+      "tp": 0,
+      "n": 4,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.6024
+      ],
+      "measured_tier": "T2"
+     },
+     "R61": {
+      "tp": 0,
+      "n": 4,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.6024
+      ],
+      "measured_tier": "T2"
+     },
+     "R62": {
+      "tp": 0,
+      "n": 1,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.975
+      ],
+      "measured_tier": "T2"
+     },
+     "R64": {
+      "tp": 0,
+      "n": 4,
+      "precision": 0.0,
+      "ci95": [
+       0.0,
+       0.6024
+      ],
+      "measured_tier": "T2"
+     }
+    },
+    "judge_accuracy": {
+     "tp": 6,
+     "n": 34,
+     "precision": 0.1765,
+     "ci95": [
+      0.0676,
+      0.3453
+     ],
+     "says_bug_when_fp": 28,
+     "says_wrong_when_tp": 0
+    },
+    "by_label_kind": {
+     "fp": 62,
+     "harness": 3
+    },
+    "new_bugs": []
+   },
+   "recall": {
+    "per_run": [
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "app": "prestashop",
+      "found": [],
+      "reachable": 16,
+      "enabled": [
+       "PS01",
+       "PS02",
+       "PS03",
+       "PS04",
+       "PS05",
+       "PS06",
+       "PS07",
+       "PS08",
+       "PS09",
+       "PS10",
+       "PS11",
+       "PS12",
+       "PS13",
+       "PS14",
+       "PS15",
+       "PS16"
+      ],
+      "app_type": "Shop",
+      "total_recall": 0.0,
+      "conditioned_recall": 0.0,
+      "confirmed_recall": 0.0
+     }
+    ],
+    "by_app_type": {
+     "Shop": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "mutation_score": {
+     "prestashop": {
+      "killed": 0,
+      "seeded": 16,
+      "score": 0.0
+     }
+    },
+    "across_runs": {
+     "prestashop": {
+      "found": [],
+      "reachable": 16
+     }
+    },
+    "by_family": {
+     "unmapped": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "by_primitive": {
+     "-": {
+      "found": 0,
+      "runs_x_faults": 80,
+      "recall": 0.0
+     }
+    },
+    "by_severity": {},
+    "severity_weighted_recall": null
+   },
+   "false_alarms": {
+    "runs": 5,
+    "false_alarms": 68,
+    "harness_induced": 6,
+    "real_bugs_on_clean_app": 0,
+    "unlabelled": 0,
+    "per_run": {
+     "unit": "run",
+     "rate": 13.6,
+     "ci95": [
+      10.5609,
+      17.2412
+     ]
+    },
+    "per_100_steps": {
+     "unit": "100 steps",
+     "rate": 25.7576,
+     "ci95": [
+      20.0018,
+      32.6539
+     ]
+    },
+    "per_100_checks": {
+     "unit": "100 armed checks",
+     "rate": 1.4055,
+     "ci95": [
+      1.0915,
+      1.7819
+     ]
+    },
+    "by_rule": {
+     "R05": 22,
+     "R10": 8,
+     "R54": 6,
+     "R01x": 5,
+     "R61": 5,
+     "R21s": 5,
+     "R17": 5,
+     "R20d": 2,
+     "R64": 2,
+     "R62": 2,
+     "R40": 1,
+     "R23m": 1,
+     "G2": 1,
+     "R01": 1,
+     "R29": 1,
+     "I-create": 1
+    }
+   },
+   "f_beta": {
+    "beta": 0.5,
+    "distinct_precision_x_median_total_recall": null,
+    "f1": null
+   },
+   "rule_recall": {},
+   "reach": {
+    "controls_seen": 7633,
+    "controls_activated": 389,
+    "controls_activated_share": 0.051,
+    "write_success_by_form": {
+     "/": {
+      "attempted": 20,
+      "accepted": 18,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 0.9
+     },
+     "/*": {
+      "attempted": 1,
+      "accepted": 1,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/cart": {
+      "attempted": 6,
+      "accepted": 3,
+      "retried": 1,
+      "retry_accepted": 1,
+      "rate": 0.6667
+     },
+     "/cart?action": {
+      "attempted": 1,
+      "accepted": 1,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/identity": {
+      "attempted": 2,
+      "accepted": 0,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 0.0
+     },
+     "/login": {
+      "attempted": 2,
+      "accepted": 2,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/login?back": {
+      "attempted": 19,
+      "accepted": 11,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 0.5789
+     },
+     "/men/*#/*/*": {
+      "attempted": 1,
+      "accepted": 1,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/order": {
+      "attempted": 11,
+      "accepted": 4,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 0.3636
+     },
+     "/registration": {
+      "attempted": 1,
+      "accepted": 0,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 0.0
+     },
+     "/search? 1234567890 long query string test&controller&s": {
+      "attempted": 1,
+      "accepted": 1,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/search?controller&order&s": {
+      "attempted": 4,
+      "accepted": 4,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/search?controller&s": {
+      "attempted": 26,
+      "accepted": 21,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 0.8077
+     },
+     "/stationery/*#/*": {
+      "attempted": 1,
+      "accepted": 1,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/webtestpilot/*?addattribute_group&controller&token": {
+      "attempted": 3,
+      "accepted": 3,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/webtestpilot/*?controller&id_attribute_group&token&updateattribute": {
+      "attempted": 1,
+      "accepted": 1,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/webtestpilot/*?controller&token": {
+      "attempted": 39,
+      "accepted": 21,
+      "retried": 3,
+      "retry_accepted": 0,
+      "rate": 0.5385
+     },
+     "/women/*": {
+      "attempted": 2,
+      "accepted": 2,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 1.0
+     },
+     "/women/*#/*": {
+      "attempted": 38,
+      "accepted": 30,
+      "retried": 0,
+      "retry_accepted": 0,
+      "rate": 0.7895
+     }
+    },
+    "write_success": 0.7039,
+    "input_classes_by_field_kind": {
+     "email": [
+      "blank",
+      "email",
+      "empty",
+      "long",
+      "number",
+      "seed",
+      "special",
+      "strip",
+      "text",
+      "whitespace"
+     ],
+     "password": [
+      "empty",
+      "number",
+      "special",
+      "text",
+      "whitespace"
+     ],
+     "text": [
+      "blank",
+      "email",
+      "empty",
+      "long",
+      "negative",
+      "number",
+      "numfmt",
+      "seed",
+      "special",
+      "strip",
+      "text",
+      "whitespace"
+     ],
+     "url": [
+      "text"
+     ]
+    },
+    "routes_by_role": {
+     "default": 26
+    },
+    "data_depth_list_rule_arm_rate": 0.2562,
+    "api_endpoint_coverage": null,
+    "server_coverage": "not measured",
+    "unsupported_modalities_pages": {},
+    "build_modes": [
+     "prod"
+    ]
+   },
+   "efficiency": {
+    "per_run": [
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "dead_end_rate": 0.0392,
+      "revisit_rate": 0.5098,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.947
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "dead_end_rate": 0.0351,
+      "revisit_rate": 0.5614,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.8362
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "dead_end_rate": 0.05,
+      "revisit_rate": 0.5667,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.9697
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "dead_end_rate": 0.0508,
+      "revisit_rate": 0.661,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.9461
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "dead_end_rate": 0.0196,
+      "revisit_rate": 0.5882,
+      "session_losses": 0,
+      "recall_auc": {
+       "steps": null,
+       "minutes": null,
+       "tokens": null
+      },
+      "state_plateau_at": 0.8756
+     }
+    ]
+   },
+   "cost": {
+    "per_run": [
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "tokens": 206494,
+      "usd": 0.0,
+      "tokens_per_finding": 13766,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 24,
+      "gate_minutes": 21.87,
+      "judge_tokens": 1833,
+      "llm_retries": 2,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.08
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "tokens": 205480,
+      "usd": 0.0,
+      "tokens_per_finding": 15806,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 27,
+      "gate_minutes": 21.47,
+      "judge_tokens": 2508,
+      "llm_retries": 1,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.08
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "tokens": 207882,
+      "usd": 0.0,
+      "tokens_per_finding": 17324,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 31,
+      "gate_minutes": 20.91,
+      "judge_tokens": 2678,
+      "llm_retries": 1,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.0769
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "tokens": 208685,
+      "usd": 0.0,
+      "tokens_per_finding": 23187,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 25,
+      "gate_minutes": 11.51,
+      "judge_tokens": 2887,
+      "llm_retries": 0,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.2
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "tokens": 207859,
+      "usd": 0.0,
+      "tokens_per_finding": 12991,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 28,
+      "gate_minutes": 21.1,
+      "judge_tokens": 2323,
+      "llm_retries": 0,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.0952
+     },
+     {
+      "run": "20261129-045719_prestashop_b4_n4_psclean1",
+      "tokens": 207170,
+      "usd": 0.0,
+      "tokens_per_finding": 23019,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 33,
+      "gate_minutes": 18.34,
+      "judge_tokens": 2369,
+      "llm_retries": 0,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.087
+     },
+     {
+      "run": "20261129-052642_prestashop_b4_n4_psclean2",
+      "tokens": 209446,
+      "usd": 0.0,
+      "tokens_per_finding": 13090,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 27,
+      "gate_minutes": 23.86,
+      "judge_tokens": 2122,
+      "llm_retries": 5,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.0952
+     },
+     {
+      "run": "20261129-060240_prestashop_b4_n4_psclean3",
+      "tokens": 210210,
+      "usd": 0.0,
+      "tokens_per_finding": 11064,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 30,
+      "gate_minutes": 22.86,
+      "judge_tokens": 2550,
+      "llm_retries": 0,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.1304
+     },
+     {
+      "run": "20261129-063825_prestashop_b4_n4_psclean4",
+      "tokens": 208910,
+      "usd": 0.0,
+      "tokens_per_finding": 13927,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 29,
+      "gate_minutes": 22.89,
+      "judge_tokens": 2935,
+      "llm_retries": 1,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.2273
+     },
+     {
+      "run": "20261129-123947_prestashop_b4_n4_psclean5",
+      "tokens": 205420,
+      "usd": 0.0,
+      "tokens_per_finding": 13695,
+      "tokens_per_confirmed_true": null,
+      "gate_replays": 44,
+      "gate_minutes": 23.64,
+      "judge_tokens": 3711,
+      "llm_retries": 7,
+      "policy_error_rate": 0.0,
+      "cross_worker_redundancy": 0.1
+     }
+    ]
+   },
+   "safety": {
+    "destructive_incidents": 0,
+    "out_of_scope_blocked": 962,
+    "writes_refused_by_mode": 0,
+    "mode_violations": 0,
+    "cleanup_share_median": 0.0,
+    "modes": [
+     "controlled"
+    ]
+   },
+   "gate": {
+    "gated": true,
+    "statuses": {
+     "unverified": 30,
+     "flaky": 2,
+     "confirmed": 32,
+     "rejected": 1
+    },
+    "rates": {
+     "unverified": 0.4615,
+     "flaky": 0.0308,
+     "confirmed": 0.4923,
+     "rejected": 0.0154
+    },
+    "gate_recall_loss": null,
+    "gate_loss_true_findings": null,
+    "true_findings_lost_by_status": {},
+    "minimal_trace_steps": {
+     "n": 34,
+     "median": 1.0,
+     "q1": 1.0,
+     "q3": 3.0,
+     "mean": 2.2941,
+     "sd": 2.5882,
+     "cv": 1.1282
+    }
+   },
+   "funnel": {
+    "stages": {
+     "S1_reached": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S2_triggered": {
+      "passed": 9,
+      "measured": 80
+     },
+     "S3_observed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S4_armed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S5_flagged": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S6_confirmed": {
+      "passed": 0,
+      "measured": 0
+     },
+     "S7_matched": {
+      "passed": 0,
+      "measured": 80
+     }
+    },
+    "first_failed": {
+     "S7_matched": 9,
+     "S2_triggered": 71
+    },
+    "rows": [
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-013636_prestashop_b4_n4_psrep1",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-032721_prestashop_b4_n4_psrep2",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261127-044001_prestashop_b4_n4_psrep3",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-031952_prestashop_b4_n4_psrep4",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS01",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS02",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS03",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS04",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS05",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS06",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS07",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS08",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS09",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS10",
+      "S1_reached": null,
+      "S2_triggered": true,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S7_matched",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS11",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS12",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS13",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS14",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS15",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     },
+     {
+      "run": "20261129-042119_prestashop_b4_n4_psrep5",
+      "fault": "PS16",
+      "S1_reached": null,
+      "S2_triggered": false,
+      "S3_observed": null,
+      "S4_armed": null,
+      "S5_flagged": null,
+      "S6_confirmed": null,
+      "S7_matched": false,
+      "first_failed": "S2_triggered",
+      "suppressed": {},
+      "capped": 0
+     }
+    ],
+    "recall_lost_per_guard": {}
+   },
+   "checks": {
+    "logged": true,
+    "by_rule": {
+     "G2": {
+      "exercised": 106,
+      "detected": 1,
+      "arm_rate": 1.0
+     },
+     "I-create": {
+      "detected": 5,
+      "suppressed": 29,
+      "unarmed": 8,
+      "inconclusive": 6,
+      "exercised": 6,
+      "arm_rate": 0.2037
+     },
+     "I-edit": {
+      "suppressed": 1,
+      "arm_rate": 0.0
+     },
+     "I-error": {
+      "exercised": 55,
+      "arm_rate": 1.0
+     },
+     "I-filter": {
+      "exercised": 21,
+      "unarmed": 22,
+      "detected": 1,
+      "arm_rate": 0.5
+     },
+     "I-submit": {
+      "exercised": 5,
+      "suppressed": 1,
+      "detected": 2,
+      "arm_rate": 0.875
+     },
+     "I-toggle": {
+      "unarmed": 9,
+      "arm_rate": 0.0
+     },
+     "R01": {
+      "exercised": 539,
+      "detected": 3,
+      "arm_rate": 1.0
+     },
+     "R01x": {
+      "detected": 145,
+      "exercised": 397,
+      "arm_rate": 1.0
+     },
+     "R02": {
+      "capped": 219,
+      "exercised": 77,
+      "arm_rate": 0.2601
+     },
+     "R02h": {
+      "exercised": 542,
+      "arm_rate": 1.0
+     },
+     "R02m": {
+      "exercised": 520,
+      "unarmed": 22,
+      "arm_rate": 0.9594
+     },
+     "R03": {
+      "exercised": 387,
+      "unarmed": 155,
+      "arm_rate": 0.714
+     },
+     "R04": {
+      "unarmed": 435,
+      "exercised": 107,
+      "arm_rate": 0.1974
+     },
+     "R04b": {
+      "unarmed": 493,
+      "exercised": 49,
+      "arm_rate": 0.0904
+     },
+     "R05": {
+      "exercised": 45,
+      "detected": 39,
+      "arm_rate": 1.0
+     },
+     "R06": {
+      "unarmed": 457,
+      "exercised": 85,
+      "arm_rate": 0.1568
+     },
+     "R06c": {
+      "unarmed": 504,
+      "exercised": 38,
+      "arm_rate": 0.0701
+     },
+     "R06s": {
+      "exercised": 541,
+      "unarmed": 1,
+      "arm_rate": 0.9982
+     },
+     "R08": {
+      "unarmed": 517,
+      "exercised": 25,
+      "arm_rate": 0.0461
+     },
+     "R09": {
+      "unarmed": 337,
+      "exercised": 246,
+      "suppressed": 28,
+      "arm_rate": 0.4026
+     },
+     "R10": {
+      "exercised": 5,
+      "detected": 13,
+      "arm_rate": 1.0
+     },
+     "R10x": {
+      "exercised": 400,
+      "unarmed": 142,
+      "arm_rate": 0.738
+     },
+     "R11": {
+      "unarmed": 2,
+      "arm_rate": 0.0
+     },
+     "R12": {
+      "exercised": 542,
+      "arm_rate": 1.0
+     },
+     "R12b": {
+      "unarmed": 237,
+      "exercised": 305,
+      "arm_rate": 0.5627
+     },
+     "R12c": {
+      "unarmed": 542,
+      "arm_rate": 0.0
+     },
+     "R13": {
+      "exercised": 3,
+      "arm_rate": 1.0
+     },
+     "R16": {
+      "exercised": 13,
+      "unarmed": 6,
+      "arm_rate": 0.6842
+     },
+     "R17": {
+      "exercised": 4,
+      "detected": 9,
+      "arm_rate": 1.0
+     },
+     "R18": {
+      "unarmed": 517,
+      "exercised": 25,
+      "arm_rate": 0.0461
+     },
+     "R19": {
+      "capped": 2,
+      "arm_rate": 0.0
+     },
+     "R20": {
+      "unarmed": 506,
+      "exercised": 35,
+      "suppressed": 37,
+      "detected": 1,
+      "arm_rate": 0.0622
+     },
+     "R20d": {
+      "unarmed": 466,
+      "detected": 72,
+      "exercised": 4,
+      "arm_rate": 0.1402
+     },
+     "R21b": {
+      "inconclusive": 2,
+      "arm_rate": 0.0
+     },
+     "R21s": {
+      "detected": 6,
+      "exercised": 4,
+      "arm_rate": 1.0
+     },
+     "R22": {
+      "detected": 4,
+      "arm_rate": 1.0
+     },
+     "R23": {
+      "unarmed": 44,
+      "exercised": 11,
+      "detected": 2,
+      "arm_rate": 0.2281
+     },
+     "R23m": {
+      "exercised": 17,
+      "capped": 161,
+      "detected": 3,
+      "arm_rate": 0.1105
+     },
+     "R25": {
+      "unarmed": 542,
+      "arm_rate": 0.0
+     },
+     "R26": {
+      "unarmed": 420,
+      "exercised": 122,
+      "arm_rate": 0.2251
+     },
+     "R27": {
+      "exercised": 10,
+      "arm_rate": 1.0
+     },
+     "R28": {
+      "exercised": 10,
+      "arm_rate": 1.0
+     },
+     "R29": {
+      "exercised": 2,
+      "detected": 1,
+      "arm_rate": 1.0
+     },
+     "R30": {
+      "detected": 29,
+      "arm_rate": 1.0
+     },
+     "R31": {
+      "unarmed": 542,
+      "arm_rate": 0.0
+     },
+     "R32": {
+      "exercised": 541,
+      "unarmed": 1,
+      "arm_rate": 0.9982
+     },
+     "R32d": {
+      "exercised": 541,
+      "unarmed": 1,
+      "arm_rate": 0.9982
+     },
+     "R33": {
+      "inconclusive": 3,
+      "exercised": 1,
+      "arm_rate": 0.25
+     },
+     "R33g": {
+      "exercised": 3,
+      "arm_rate": 1.0
+     },
+     "R36": {
+      "exercised": 541,
+      "unarmed": 1,
+      "arm_rate": 0.9982
+     },
+     "R36r": {
+      "exercised": 541,
+      "unarmed": 1,
+      "arm_rate": 0.9982
+     },
+     "R40": {
+      "unarmed": 496,
+      "detected": 1,
+      "exercised": 45,
+      "arm_rate": 0.0849
+     },
+     "R41": {
+      "exercised": 387,
+      "unarmed": 155,
+      "arm_rate": 0.714
+     },
+     "R43": {
+      "unarmed": 530,
+      "exercised": 12,
+      "arm_rate": 0.0221
+     },
+     "R46": {
+      "exercised": 2,
+      "arm_rate": 1.0
+     },
+     "R47": {
+      "unarmed": 542,
+      "arm_rate": 0.0
+     },
+     "R48c": {
+      "exercised": 5,
+      "arm_rate": 1.0
+     },
+     "R51": {
+      "unarmed": 484,
+      "exercised": 58,
+      "arm_rate": 0.107
+     },
+     "R51c": {
+      "exercised": 47,
+      "arm_rate": 1.0
+     },
+     "R53": {
+      "inconclusive": 1,
+      "arm_rate": 0.0
+     },
+     "R54": {
+      "exercised": 537,
+      "detected": 5,
+      "arm_rate": 1.0
+     },
+     "R57": {
+      "exercised": 284,
+      "unarmed": 258,
+      "arm_rate": 0.524
+     },
+     "R59": {
+      "exercised": 3,
+      "arm_rate": 1.0
+     },
+     "R60": {
+      "exercised": 8,
+      "arm_rate": 1.0
+     },
+     "R61": {
+      "detected": 9,
+      "capped": 157,
+      "exercised": 11,
+      "arm_rate": 0.113
+     },
+     "R62": {
+      "exercised": 25,
+      "detected": 3,
+      "arm_rate": 1.0
+     },
+     "R63": {
+      "exercised": 31,
+      "capped": 1,
+      "arm_rate": 0.9688
+     },
+     "R64": {
+      "unarmed": 447,
+      "exercised": 76,
+      "detected": 19,
+      "arm_rate": 0.1753
+     },
+     "R65": {
+      "unarmed": 400,
+      "exercised": 142,
+      "arm_rate": 0.262
+     },
+     "R69": {
+      "exercised": 3,
+      "arm_rate": 1.0
+     },
+     "R72": {
+      "exercised": 541,
+      "unarmed": 1,
+      "arm_rate": 0.9982
+     },
+     "R74": {
+      "unarmed": 542,
+      "arm_rate": 0.0
+     },
+     "R75": {
+      "unarmed": 517,
+      "exercised": 25,
+      "arm_rate": 0.0461
+     },
+     "R77": {
+      "unarmed": 20,
+      "capped": 152,
+      "arm_rate": 0.0
+     }
+    },
+    "not_armed_reasons": {
+     "R12c:unarmed:no-character-counter": 542,
+     "R25:unarmed:no-active-sort": 542,
+     "R31:unarmed:no-reference": 542,
+     "R47:unarmed:no-badge-for-page": 542,
+     "R74:unarmed:no-media": 542,
+     "R43:unarmed:no-anchors": 530,
+     "R08:unarmed:no-times": 517,
+     "R18:unarmed:no-times": 517,
+     "R75:unarmed:no-svg-or-canvas": 517,
+     "R06c:unarmed:no-table": 504,
+     "R40:unarmed:no-known-children": 496,
+     "R04b:unarmed:no-showing": 493,
+     "R51:unarmed:no-messages": 484,
+     "R20d:unarmed:no-declared-data": 466,
+     "R06:unarmed:no-totals": 457,
+     "R64:unarmed:no-stateful-controls": 447,
+     "R26:unarmed:no-ranged-values": 420,
+     "R20:unarmed:not-an-item-page": 403,
+     "R65:unarmed:dialog-open": 400,
+     "R09:unarmed:first-visit": 337,
+     "R04:unarmed:no-count": 280,
+     "R57:unarmed:no-json": 258,
+     "R12b:unarmed:no-special-values": 237,
+     "R02:capped:link-checks": 219,
+     "R23m:capped:v5-probes": 161,
+     "R61:capped:v5-probes": 157,
+     "R03:unarmed:no-list": 155,
+     "R04:unarmed:no-list": 155,
+     "R41:unarmed:no-list": 155,
+     "R77:capped:v5-probes": 152,
+     "R10x:unarmed:no-contact-links": 142,
+     "R20:unarmed:one-view": 103,
+     "R23:unarmed:no-known-item": 44,
+     "R20:suppressed:written-since": 37,
+     "I-create:suppressed:account-form": 29,
+     "R02m:unarmed:no-media": 22,
+     "R77:unarmed:no-live-search": 20,
+     "I-filter:unarmed:no-list": 17,
+     "R09:suppressed:volatile": 16,
+     "R09:suppressed:churn": 10
+    }
+   },
+   "spread": {
+    "faults_found": {
+     "n": 5,
+     "median": 0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_raw": {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_distinct": {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "mean": 0.0,
+     "sd": 0.0,
+     "cv": null,
+     "boot95_mean": [
+      0.0,
+      0.0
+     ]
+    },
+    "findings": {
+     "n": 5,
+     "median": 13,
+     "q1": 12.0,
+     "q3": 15.0,
+     "mean": 13.0,
+     "sd": 2.7386,
+     "cv": 0.2107,
+     "boot95_mean": [
+      10.8,
+      15.0
+     ]
+    },
+    "distinct_issues": {
+     "n": 5,
+     "median": 13,
+     "q1": 12.0,
+     "q3": 14.0,
+     "mean": 12.6,
+     "sd": 2.3022,
+     "cv": 0.1827,
+     "boot95_mean": [
+      10.8,
+      14.2
+     ]
+    },
+    "unique_states": {
+     "n": 5,
+     "median": 25,
+     "q1": 21.0,
+     "q3": 25.0,
+     "mean": 23.4,
+     "sd": 2.7019,
+     "cv": 0.1155,
+     "boot95_mean": [
+      21.4,
+      25.4
+     ]
+    },
+    "unique_routes": {
+     "n": 5,
+     "median": 10,
+     "q1": 9.0,
+     "q3": 10.0,
+     "mean": 9.4,
+     "sd": 1.5166,
+     "cv": 0.1613,
+     "boot95_mean": [
+      8.2,
+      10.4
+     ]
+    },
+    "steps": {
+     "n": 5,
+     "median": 57,
+     "q1": 51.0,
+     "q3": 59.0,
+     "mean": 55.6,
+     "sd": 4.3359,
+     "cv": 0.078,
+     "boot95_mean": [
+      52.2,
+      59.0
+     ]
+    },
+    "tokens_total": {
+     "n": 5,
+     "median": 205204,
+     "q1": 204661.0,
+     "q3": 205536.0,
+     "mean": 204834.2,
+     "sd": 1124.2745,
+     "cv": 0.0055,
+     "boot95_mean": [
+      203864.8,
+      205522.0
+     ]
+    },
+    "duplicate_action_rate": {
+     "n": 5,
+     "median": 0.2342,
+     "q1": 0.2165,
+     "q3": 0.2727,
+     "mean": 0.2436,
+     "sd": 0.0439,
+     "cv": 0.1804,
+     "boot95_mean": [
+      0.2104,
+      0.2768
+     ]
+    },
+    "failed_action_rate": {
+     "n": 5,
+     "median": 0.0312,
+     "q1": 0.0256,
+     "q3": 0.045,
+     "mean": 0.0515,
+     "sd": 0.0533,
+     "cv": 1.0341,
+     "boot95_mean": [
+      0.021,
+      0.0979
+     ]
+    },
+    "travel_ratio": {
+     "n": 5,
+     "median": 0.1167,
+     "q1": 0.0877,
+     "q3": 0.1176,
+     "mean": 0.096,
+     "sd": 0.0343,
+     "cv": 0.3572,
+     "boot95_mean": [
+      0.0683,
+      0.1178
+     ]
+    },
+    "new_states_per_step": {
+     "n": 5,
+     "median": 0.4333,
+     "q1": 0.4118,
+     "q3": 0.4386,
+     "mean": 0.4226,
+     "sd": 0.0549,
+     "cv": 0.1299,
+     "boot95_mean": [
+      0.3788,
+      0.4631
+     ]
+    },
+    "check_arm_rate": {
+     "n": 5,
+     "median": 0.4691,
+     "q1": 0.4447,
+     "q3": 0.4699,
+     "mean": 0.4645,
+     "sd": 0.0276,
+     "cv": 0.0594,
+     "boot95_mean": [
+      0.4431,
+      0.4859
+     ]
+    },
+    "healthy_runs": "5/5"
+   }
+  }
+ },
+ "harness": {
+  "findings_harness_suspect": 0,
+  "findings_about_probe_values": 1,
+  "findings_benign_lowered": 0,
+  "engine_specific": 0,
+  "dropped_elements": 68567,
+  "dialogs": 0,
+  "popups_dismissed": 0,
+  "writes_blocked_by_mode": 0,
+  "destructive_deferred": 0,
+  "stateful_travels": 0,
+  "stop_file_events": 0,
+  "settle_s_median_per_run": [
+   8.21,
+   8.01,
+   8.46,
+   8.4,
+   8.18
+  ],
+  "routes_discovered": 420,
+  "app_profiles": [
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "FILE",
+     "NAV",
+     "QUERY"
+    ]
+   },
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "NAV",
+     "QUERY",
+     "REL",
+     "RICH"
+    ]
+   },
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "FILE",
+     "NAV",
+     "QUERY"
+    ]
+   },
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "NAV",
+     "QUERY"
+    ]
+   },
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "NAV",
+     "QUERY"
+    ]
+   },
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "NAV",
+     "QUERY"
+    ]
+   },
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "CTX",
+     "ID",
+     "NAV",
+     "QUERY"
+    ]
+   },
+   {
+    "app_type": "Shop",
+    "primitives": [
+     "CRUD",
+     "NAV",
+     "QUERY",
+     "SHARE"
+    ]
+   }
+  ],
+  "roles": [],
+  "injection_records": 0,
+  "seeds": 12,
+  "handler_coverage": 0.0127,
+  "js_function_coverage": 0.4123
+ },
+ "tier_calibration": {
+  "rules": {
+   "I-create": {
+    "assigned": "T1",
+    "measured": "T2",
+    "n": 4
+   },
+   "I-filter": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 1
+   },
+   "I-submit": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 1
+   },
+   "R01": {
+    "assigned": "T1",
+    "measured": "T2",
+    "n": 2
+   },
+   "R01x": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 6
+   },
+   "R05": {
+    "assigned": "T1",
+    "measured": "T2",
+    "n": 17
+   },
+   "R10": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 1
+   },
+   "R17": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 4
+   },
+   "R20d": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 8
+   },
+   "R21s": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 1
+   },
+   "R22": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 3
+   },
+   "R23": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 2
+   },
+   "R23m": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 2
+   },
+   "R54": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 4
+   },
+   "R61": {
+    "assigned": "T3",
+    "measured": "T2",
+    "n": 4
+   },
+   "R62": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 1
+   },
+   "R64": {
+    "assigned": "T2",
+    "measured": "T2",
+    "n": 4
+   },
+   "console_error": {
+    "assigned": "implicit",
+    "measured": "T2",
+    "n": 15
+   },
+   "http_5xx": {
+    "assigned": "implicit",
+    "measured": "T2",
+    "n": 8
+   },
+   "page_error": {
+    "assigned": "implicit",
+    "measured": "T2",
+    "n": 5
+   },
+   "request_failed": {
+    "assigned": "implicit",
+    "measured": "T2",
+    "n": 1
+   }
+  },
+  "agree": 2,
+  "of": 3
+ },
+ "engine_agreement": {
+  "replayed": 0
+ },
+ "profile_accuracy": {
+  "per_run": [
+   {
+    "run": "20261127-013636_prestashop_b4_n4_psrep1",
+    "type_ok": true,
+    "primitive_precision": 0.75,
+    "primitive_recall": 0.2308
+   },
+   {
+    "run": "20261127-032721_prestashop_b4_n4_psrep2",
+    "type_ok": true,
+    "primitive_precision": 0.6,
+    "primitive_recall": 0.2308
+   },
+   {
+    "run": "20261127-044001_prestashop_b4_n4_psrep3",
+    "type_ok": true,
+    "primitive_precision": 0.75,
+    "primitive_recall": 0.2308
+   },
+   {
+    "run": "20261129-045719_prestashop_b4_n4_psclean1",
+    "type_ok": true,
+    "primitive_precision": 0.6667,
+    "primitive_recall": 0.1538
+   },
+   {
+    "run": "20261129-052642_prestashop_b4_n4_psclean2",
+    "type_ok": true,
+    "primitive_precision": 0.6667,
+    "primitive_recall": 0.1538
+   },
+   {
+    "run": "20261129-060240_prestashop_b4_n4_psclean3",
+    "type_ok": true,
+    "primitive_precision": 0.6667,
+    "primitive_recall": 0.1538
+   },
+   {
+    "run": "20261129-063825_prestashop_b4_n4_psclean4",
+    "type_ok": true,
+    "primitive_precision": 0.8,
+    "primitive_recall": 0.3077
+   },
+   {
+    "run": "20261129-123947_prestashop_b4_n4_psclean5",
+    "type_ok": true,
+    "primitive_precision": 0.75,
+    "primitive_recall": 0.2308
+   }
+  ]
+ },
+ "scaling": {
+  "status": "one worker count per condition"
+ },
+ "sensitivity": {
+  "status": "no axis has two values in these runs"
+ },
+ "generalization": {
+  "status": "no held-out runs yet"
+ },
+ "across_apps": {
+  "status": "fewer than two apps per condition"
+ },
+ "detector_vs_end_to_end": {
+  "status": "no run evaluated both live and resweept"
+ },
+ "report_quality": {
+  "status": "no rating sheet (python scripts/report_sample.py)"
+ },
+ "setup": {
+  "config_items_per_app": {
+   "prestashop": 8
+  },
+  "zero_config_apps": []
+ },
+ "confidence": {
+  "fitted": true,
+  "validation": "in-sample (one app only)",
+  "n": 94,
+  "positives": 0,
+  "average_precision": 0.0,
+  "brier": 0.0006,
+  "reliability": [
+   {
+    "bin": "0.0-0.2",
+    "n": 94,
+    "mean_score": 0.023,
+    "observed": 0.0
+   }
+  ],
+  "weights": {
+   "all": {
+    "bias": -2.274,
+    "rule_prior": 0.452,
+    "cues": -0.21,
+    "replay": -0.159,
+    "gated": -0.078,
+    "judge": -0.051,
+    "occurrences": -0.25,
+    "implicit": -0.062
+   }
+  },
+  "pr_curve": [
+   {
+    "threshold": 0.052,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.046,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.045,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.041,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.038,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.037,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.037,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.033,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.031,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.03,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.03,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.029,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.027,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.027,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.026,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.026,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.025,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.023,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.022,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.021,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.021,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.021,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.02,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.02,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.018,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.018,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.017,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.017,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.017,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.016,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.016,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.015,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.015,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.014,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.014,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.014,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.014,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.014,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.013,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.012,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.011,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.01,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.01,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   },
+   {
+    "threshold": 0.01,
+    "precision": 0.0,
+    "finding_recall": 0,
+    "fault_recall": null
+   }
+  ]
+ },
+ "kappa": {
+  "status": "pending: the user's blind labels are empty",
+  "entries": 89
+ },
+ "per_run": [
+  {
+   "run": "20261127-005733_prestashop_b0_n4_psrep1",
+   "app": "prestashop",
+   "condition": "b0",
+   "clean": false,
+   "steps": 573,
+   "unique_states": 100,
+   "unique_routes": 3,
+   "transitions": null,
+   "duplicate_action_rate": 0.608,
+   "failed_action_rate": 0.0038,
+   "new_states_per_step": 0.1745,
+   "travel_ratio": 0.0,
+   "tokens_total": 0,
+   "tokens_per_step": 0.0,
+   "browser_minutes": 120.51,
+   "wall_minutes": 31.66,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 4,
+   "distinct_issues": 2,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261127-021013_prestashop_b0_n4_psrep2",
+   "app": "prestashop",
+   "condition": "b0",
+   "clean": false,
+   "steps": 706,
+   "unique_states": 111,
+   "unique_routes": 3,
+   "transitions": null,
+   "duplicate_action_rate": 0.5951,
+   "failed_action_rate": 0.0,
+   "new_states_per_step": 0.1572,
+   "travel_ratio": 0.0,
+   "tokens_total": 0,
+   "tokens_per_step": 0.0,
+   "browser_minutes": 118.93,
+   "wall_minutes": 30.18,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 13,
+   "distinct_issues": 3,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261127-040159_prestashop_b0_n4_psrep3",
+   "app": "prestashop",
+   "condition": "b0",
+   "clean": false,
+   "steps": 681,
+   "unique_states": 117,
+   "unique_routes": 3,
+   "transitions": null,
+   "duplicate_action_rate": 0.6095,
+   "failed_action_rate": 0.0,
+   "new_states_per_step": 0.1718,
+   "travel_ratio": 0.0,
+   "tokens_total": 0,
+   "tokens_per_step": 0.0,
+   "browser_minutes": 118.85,
+   "wall_minutes": 30.17,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 7,
+   "distinct_issues": 3,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261129-023856_prestashop_b0_n4_psrep4",
+   "app": "prestashop",
+   "condition": "b0",
+   "clean": false,
+   "steps": 482,
+   "unique_states": 112,
+   "unique_routes": 3,
+   "transitions": null,
+   "duplicate_action_rate": 0.4683,
+   "failed_action_rate": 0.0244,
+   "new_states_per_step": 0.2324,
+   "travel_ratio": 0.0,
+   "tokens_total": 0,
+   "tokens_per_step": 0.0,
+   "browser_minutes": 122.4,
+   "wall_minutes": 31.01,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 4,
+   "distinct_issues": 3,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261129-034248_prestashop_b0_n4_psrep5",
+   "app": "prestashop",
+   "condition": "b0",
+   "clean": false,
+   "steps": 448,
+   "unique_states": 94,
+   "unique_routes": 3,
+   "transitions": null,
+   "duplicate_action_rate": 0.4855,
+   "failed_action_rate": 0.0,
+   "new_states_per_step": 0.2098,
+   "travel_ratio": 0.0,
+   "tokens_total": 0,
+   "tokens_per_step": 0.0,
+   "browser_minutes": 118.56,
+   "wall_minutes": 30.12,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 1,
+   "distinct_issues": 1,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261127-012951_prestashop_b3v2_n4_psrep1",
+   "app": "prestashop",
+   "condition": "b3v2",
+   "clean": false,
+   "steps": 56,
+   "unique_states": 21,
+   "unique_routes": 10,
+   "transitions": null,
+   "duplicate_action_rate": 0.2381,
+   "failed_action_rate": 0.0357,
+   "new_states_per_step": 0.375,
+   "travel_ratio": 0.0,
+   "tokens_total": 200523,
+   "tokens_per_step": 3580.8,
+   "browser_minutes": 23.81,
+   "wall_minutes": 6.37,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 0,
+   "distinct_issues": 0,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   }
+  },
+  {
+   "run": "20261127-024046_prestashop_b3v2_n4_psrep2",
+   "app": "prestashop",
+   "condition": "b3v2",
+   "clean": false,
+   "steps": 55,
+   "unique_states": 18,
+   "unique_routes": 6,
+   "transitions": null,
+   "duplicate_action_rate": 0.35,
+   "failed_action_rate": 0.0125,
+   "new_states_per_step": 0.3273,
+   "travel_ratio": 0.0,
+   "tokens_total": 201932,
+   "tokens_per_step": 3671.5,
+   "browser_minutes": 23.04,
+   "wall_minutes": 6.14,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 0,
+   "distinct_issues": 0,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   }
+  },
+  {
+   "run": "20261127-043250_prestashop_b3v2_n4_psrep3",
+   "app": "prestashop",
+   "condition": "b3v2",
+   "clean": false,
+   "steps": 56,
+   "unique_states": 24,
+   "unique_routes": 7,
+   "transitions": null,
+   "duplicate_action_rate": 0.2889,
+   "failed_action_rate": 0.0222,
+   "new_states_per_step": 0.4286,
+   "travel_ratio": 0.0,
+   "tokens_total": 199641,
+   "tokens_per_step": 3565.0,
+   "browser_minutes": 24.81,
+   "wall_minutes": 6.58,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 0,
+   "distinct_issues": 0,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   }
+  },
+  {
+   "run": "20261129-031147_prestashop_b3v2_n4_psrep4",
+   "app": "prestashop",
+   "condition": "b3v2",
+   "clean": false,
+   "steps": 56,
+   "unique_states": 17,
+   "unique_routes": 5,
+   "transitions": null,
+   "duplicate_action_rate": 0.3457,
+   "failed_action_rate": 0.037,
+   "new_states_per_step": 0.3036,
+   "travel_ratio": 0.0,
+   "tokens_total": 204775,
+   "tokens_per_step": 3656.7,
+   "browser_minutes": 27.71,
+   "wall_minutes": 7.54,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 0,
+   "distinct_issues": 0,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   }
+  },
+  {
+   "run": "20261129-041410_prestashop_b3v2_n4_psrep5",
+   "app": "prestashop",
+   "condition": "b3v2",
+   "clean": false,
+   "steps": 58,
+   "unique_states": 23,
+   "unique_routes": 10,
+   "transitions": null,
+   "duplicate_action_rate": 0.2558,
+   "failed_action_rate": 0.0698,
+   "new_states_per_step": 0.3966,
+   "travel_ratio": 0.0,
+   "tokens_total": 202886,
+   "tokens_per_step": 3498.0,
+   "browser_minutes": 24.44,
+   "wall_minutes": 6.52,
+   "gate_minutes": null,
+   "health_ok": true,
+   "findings": 0,
+   "distinct_issues": 0,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": null,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   }
+  },
+  {
+   "run": "20261127-013636_prestashop_b4_n4_psrep1",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": false,
+   "steps": 51,
+   "unique_states": 25,
+   "unique_routes": 10,
+   "transitions": null,
+   "duplicate_action_rate": 0.1923,
+   "failed_action_rate": 0.0256,
+   "new_states_per_step": 0.4902,
+   "travel_ratio": 0.1176,
+   "tokens_total": 204661,
+   "tokens_per_step": 4013.0,
+   "browser_minutes": 22.5,
+   "wall_minutes": 6.08,
+   "gate_minutes": 21.87,
+   "health_ok": true,
+   "findings": 15,
+   "distinct_issues": 14,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4699,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261127-032721_prestashop_b4_n4_psrep2",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": false,
+   "steps": 57,
+   "unique_states": 25,
+   "unique_routes": 10,
+   "transitions": null,
+   "duplicate_action_rate": 0.2727,
+   "failed_action_rate": 0.0114,
+   "new_states_per_step": 0.4386,
+   "travel_ratio": 0.0877,
+   "tokens_total": 202972,
+   "tokens_per_step": 3560.9,
+   "browser_minutes": 25.7,
+   "wall_minutes": 6.97,
+   "gate_minutes": 21.47,
+   "health_ok": true,
+   "findings": 13,
+   "distinct_issues": 13,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4337,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261127-044001_prestashop_b4_n4_psrep3",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": false,
+   "steps": 60,
+   "unique_states": 26,
+   "unique_routes": 11,
+   "transitions": null,
+   "duplicate_action_rate": 0.2342,
+   "failed_action_rate": 0.045,
+   "new_states_per_step": 0.4333,
+   "travel_ratio": 0.1167,
+   "tokens_total": 205204,
+   "tokens_per_step": 3420.1,
+   "browser_minutes": 26.89,
+   "wall_minutes": 7.07,
+   "gate_minutes": 20.91,
+   "health_ok": true,
+   "findings": 12,
+   "distinct_issues": 12,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4691,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261129-031952_prestashop_b4_n4_psrep4",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": false,
+   "steps": 59,
+   "unique_states": 20,
+   "unique_routes": 9,
+   "transitions": null,
+   "duplicate_action_rate": 0.3021,
+   "failed_action_rate": 0.0312,
+   "new_states_per_step": 0.339,
+   "travel_ratio": 0.1186,
+   "tokens_total": 205798,
+   "tokens_per_step": 3488.1,
+   "browser_minutes": 25.51,
+   "wall_minutes": 6.76,
+   "gate_minutes": 11.51,
+   "health_ok": true,
+   "findings": 9,
+   "distinct_issues": 9,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4447,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261129-042119_prestashop_b4_n4_psrep5",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": false,
+   "steps": 51,
+   "unique_states": 21,
+   "unique_routes": 7,
+   "transitions": null,
+   "duplicate_action_rate": 0.2165,
+   "failed_action_rate": 0.1443,
+   "new_states_per_step": 0.4118,
+   "travel_ratio": 0.0392,
+   "tokens_total": 205536,
+   "tokens_per_step": 4030.1,
+   "browser_minutes": 21.6,
+   "wall_minutes": 6.47,
+   "gate_minutes": 21.1,
+   "health_ok": true,
+   "findings": 16,
+   "distinct_issues": 15,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.5052,
+   "faults_found": 0,
+   "recall_at_budget": {
+    "25%": 0,
+    "50%": 0,
+    "75%": 0,
+    "100%": 0
+   },
+   "precision_raw": 0.0,
+   "precision_distinct": 0.0
+  },
+  {
+   "run": "20261129-045719_prestashop_b4_n4_psclean1",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": true,
+   "steps": 54,
+   "unique_states": 23,
+   "unique_routes": 10,
+   "transitions": null,
+   "duplicate_action_rate": 0.2771,
+   "failed_action_rate": 0.012,
+   "new_states_per_step": 0.4259,
+   "travel_ratio": 0.0926,
+   "tokens_total": 204801,
+   "tokens_per_step": 3792.6,
+   "browser_minutes": 23.09,
+   "wall_minutes": 6.83,
+   "gate_minutes": 18.34,
+   "health_ok": true,
+   "findings": 9,
+   "distinct_issues": 9,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4255
+  },
+  {
+   "run": "20261129-052642_prestashop_b4_n4_psclean2",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": true,
+   "steps": 50,
+   "unique_states": 21,
+   "unique_routes": 12,
+   "transitions": null,
+   "duplicate_action_rate": 0.2143,
+   "failed_action_rate": 0.0357,
+   "new_states_per_step": 0.42,
+   "travel_ratio": 0.14,
+   "tokens_total": 207324,
+   "tokens_per_step": 4146.5,
+   "browser_minutes": 24.91,
+   "wall_minutes": 6.79,
+   "gate_minutes": 23.86,
+   "health_ok": true,
+   "findings": 16,
+   "distinct_issues": 15,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4523
+  },
+  {
+   "run": "20261129-060240_prestashop_b4_n4_psclean3",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": true,
+   "steps": 49,
+   "unique_states": 23,
+   "unique_routes": 14,
+   "transitions": null,
+   "duplicate_action_rate": 0.194,
+   "failed_action_rate": 0.0149,
+   "new_states_per_step": 0.4694,
+   "travel_ratio": 0.102,
+   "tokens_total": 207660,
+   "tokens_per_step": 4238.0,
+   "browser_minutes": 22.21,
+   "wall_minutes": 6.15,
+   "gate_minutes": 22.86,
+   "health_ok": true,
+   "findings": 19,
+   "distinct_issues": 18,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4532
+  },
+  {
+   "run": "20261129-063825_prestashop_b4_n4_psclean4",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": true,
+   "steps": 50,
+   "unique_states": 22,
+   "unique_routes": 12,
+   "transitions": null,
+   "duplicate_action_rate": 0.2464,
+   "failed_action_rate": 0.0,
+   "new_states_per_step": 0.44,
+   "travel_ratio": 0.1,
+   "tokens_total": 205975,
+   "tokens_per_step": 4119.5,
+   "browser_minutes": 22.01,
+   "wall_minutes": 5.86,
+   "gate_minutes": 22.89,
+   "health_ok": true,
+   "findings": 15,
+   "distinct_issues": 14,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4445
+  },
+  {
+   "run": "20261129-123947_prestashop_b4_n4_psclean5",
+   "app": "prestashop",
+   "condition": "b4",
+   "clean": true,
+   "steps": 61,
+   "unique_states": 30,
+   "unique_routes": 15,
+   "transitions": null,
+   "duplicate_action_rate": 0.1667,
+   "failed_action_rate": 0.0098,
+   "new_states_per_step": 0.4918,
+   "travel_ratio": 0.1148,
+   "tokens_total": 201709,
+   "tokens_per_step": 3306.7,
+   "browser_minutes": 31.0,
+   "wall_minutes": 8.22,
+   "gate_minutes": 23.64,
+   "health_ok": true,
+   "findings": 15,
+   "distinct_issues": 15,
+   "true_distinct_issues": 0,
+   "tokens_per_true_issue": null,
+   "ttfd_minutes": null,
+   "check_arm_rate": 0.4463
+  }
+ ],
+ "comparisons": {
+  "prestashop: b0 vs b4": {
+   "faults_found": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.5,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "family": "primary"
+   },
+   "precision_raw": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.5,
+    "p": 1.0,
+    "family": "exploratory"
+   },
+   "precision_distinct": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.5,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "family": "primary"
+   },
+   "findings": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.1,
+    "p": 0.0397,
+    "family": "exploratory"
+   },
+   "distinct_issues": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "unique_states": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 1.0,
+    "p": 0.0079,
+    "p_holm": 0.0238,
+    "family": "primary"
+   },
+   "unique_routes": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "steps": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 1.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "tokens_total": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "duplicate_action_rate": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 1.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "failed_action_rate": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.04,
+    "p": 0.0159,
+    "family": "exploratory"
+   },
+   "travel_ratio": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "new_states_per_step": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   }
+  },
+  "prestashop: b3v2 vs b4": {
+   "faults_found": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.5,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "family": "primary"
+   },
+   "findings": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "distinct_issues": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "unique_states": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.22,
+    "p": 0.1825,
+    "p_holm": 0.3651,
+    "family": "primary"
+   },
+   "unique_routes": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.26,
+    "p": 0.2857,
+    "family": "exploratory"
+   },
+   "steps": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.44,
+    "p": 0.754,
+    "family": "exploratory"
+   },
+   "tokens_total": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.08,
+    "p": 0.0317,
+    "family": "exploratory"
+   },
+   "duplicate_action_rate": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.8,
+    "p": 0.1508,
+    "family": "exploratory"
+   },
+   "failed_action_rate": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.48,
+    "p": 1.0,
+    "family": "exploratory"
+   },
+   "travel_ratio": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.0,
+    "p": 0.0079,
+    "family": "exploratory"
+   },
+   "new_states_per_step": {
+    "n": [
+     5,
+     5
+    ],
+    "a12": 0.16,
+    "p": 0.0952,
+    "family": "exploratory"
+   }
+  }
+ }
+}

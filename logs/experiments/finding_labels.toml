@@ -3560,7 +3560,7 @@ label = "fp"  # the product page's Quantity field is a count, not a name; an emp
 by = "claude"
 
 ["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R22|/cart?action|missing|-<n>% new search hummingbird printed t-sh"]
-label = "PS01"  # PS01 removes the last product line from the cart page; the added product is the one missing | held-out
+label = "harness: R22 takes the whole product card (flags, prices) as the item name; the cart shows only the name, so R22 reports it missing even when the line is there"  # relabelled 29 Nov (was PS01; D45, I109): on the clean shop (b4 psclean5, no faults, cart badge 1) the same signature fired and was gate-confirmed 3/3 | held-out
 by = "claude"
 
 ["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R05|/cart?action|phantom"]
@@ -3664,7 +3664,7 @@ label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns 
 by = "claude"
 
 ["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R22|/cart?action|missing|-<n>% new search hummingbird printed t-sh"]
-label = "PS01"  # PS01 removes the last product line from the cart page; the added product is the one missing | held-out
+label = "harness: R22 takes the whole product card (flags, prices) as the item name; the cart shows only the name, so R22 reports it missing even when the line is there"  # relabelled 29 Nov (was PS01; D45, I109): on the clean shop (b4 psclean5, no faults, cart badge 1) the same signature fired and was gate-confirmed 3/3 | held-out
 by = "claude"
 
 ["20261127-032721_prestashop_b4_n4_psrep2"."consistency|R05|/cart?action|phantom"]
@@ -3740,7 +3740,7 @@ label = "fp"  # quantity -5 is below the field's minimum (1): sending nothing is
 by = "claude"
 
 ["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R22|/cart?action|missing|-<n>% new search hummingbird printed t-sh"]
-label = "PS01"  # PS01 removes the last product line from the cart page; the added product is the one missing | held-out
+label = "harness: R22 takes the whole product card (flags, prices) as the item name; the cart shows only the name, so R22 reports it missing even when the line is there"  # relabelled 29 Nov (was PS01; D45, I109): on the clean shop (b4 psclean5, no faults, cart badge 1) the same signature fired and was gate-confirmed 3/3 | held-out
 by = "claude"
 
 ["20261127-044001_prestashop_b4_n4_psrep3"."consistency|R05|/cart?action|phantom"]
@@ -4117,4 +4117,64 @@ by = "claude"
 
 ["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
 label = "fp"  # hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R62|/search?controller&s|replay|/search?controller&s"]
+label = "fp"  # unverified (gate time limit): order of fuzzy search results across loads; no fault touches search order | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R20d|/men/*#/*/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R10|/search?controller&order&s|relevance"]
+label = "fp"  # the 'Relevance' sort link opens the search results by design | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R05|/search?controller&order&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R22|/cart?action|missing|-<n>% new search hummingbird printed t-sh"]
+label = "harness: R22 takes the whole product card (flags, prices) as the item name; the cart shows only the name, so R22 reports it missing even when the line is there"  # the same signature fired on the clean shop (b4 psclean5, cart badge 1, gate 3/3) | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R05|/cart?action|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R05|/addresses|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R64|/order|tabpanel|order as a guest"]
+label = "fp"  # unverified (gate time limit): checkout tab panel; logged-in buyer, by design likely | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R29|/webtestpilot/*?controller&token|dead|send reset link"]
+label = "fp"  # unverified (gate time limit): back-office 'Send reset link'; not reproduced | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R21s|/address|choice|state"]
+label = "fp"  # hand check pending (HC5): address form State reads 'Please choose' after saving 'New York' (as on /order) | held-out
+by = "claude"
+
+["20261129-123947_prestashop_b4_n4_psclean5"."consistency|I-create|/address|home z1"]
+label = "fp"  # the worker chose State before Country; choosing the Country re-renders the form and resets State, so the save was refused (State required) and no address was created (cause of HC5, hand check pending) | held-out
 by = "claude"

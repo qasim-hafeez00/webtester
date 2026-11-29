@@ -17,8 +17,9 @@ P = ROOT / "logs/experiments/finding_labels.toml"
 HAND = "fp"  # until the hand check (docs/heldout_handchecks.md)
 RULES = [  # (pattern on the signature, label, note); first match wins
     # --- seeded faults
-    (r"\|R22\|/cart\?action\|missing\|", "PS01",
-     "PS01 removes the last product line from the cart page; the added product is the one missing"),
+    # I109: R22 fires on this card text whether or not PS01 removed the line (clean shop psclean5), so not PS01 (D45)
+    (r"\|R22\|/cart\?action\|missing\|-<n>% new search", "harness: R22 takes the whole product card (flags, prices) as the item name; the cart shows only the name, so R22 reports it missing even when the line is there",
+     "the same signature fired on the clean shop (b4 psclean5, cart badge 1, gate 3/3)"),
     # --- by design (verified from the run evidence or the shop's settings)
     (r"\|R05\|[^|]*\|phantom$", "fp",
      "PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design"),
@@ -58,6 +59,11 @@ RULES = [  # (pattern on the signature, label, note); first match wins
      "hand check pending (HC5): address form State reads 'Please choose' after saving 'New York' (as on /order)"),
     (r"\|R17\|/webtestpilot/[^|]*(id_attribute_group|conf&controller&token)[^|]*\|blank\|name_1", HAND,
      "hand check pending (HC8): attribute group / value form accepts a name of only spaces"),
+    (r"\|I-create\|/address\|home z1$", "fp",
+     "the worker chose State before Country; choosing the Country re-renders the form and resets State, so the save "
+     "was refused (State required) and no address was created (cause of HC5, hand check pending)"),
+    (r"\|R29\|/webtestpilot/[^|]*\|dead\|send reset link$", "fp",
+     "unverified (gate time limit): back-office 'Send reset link'; not reproduced"),
     # --- environment or harness
     (r"^console_error\|Error loading (new contributors|top companies|contributors data): TypeError: Failed to fetch",
      "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks",

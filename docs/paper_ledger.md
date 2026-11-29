@@ -287,3 +287,13 @@ Last updated: 2026-10-26 (after the BookStack held-out runs, `bsrep`).
 - **Repo layout:** `src/webtester` (harness), `apps/realworld`, `apps/bookstack`, `configs/`, `scripts/run_batch.py`, `tests/` (offline and live), `logs/` (progress, decisions, issues, registry, notes, labels).
 - **Commands to reproduce:** [docs/phase2_runbook.md](phase2_runbook.md).
 - **Not yet done:** the git history has no commits yet (as of 16 Oct). Commit before submission.
+
+### PrestaShop held-out (D51, 27-29 Nov; v5.0.1; `logs/experiments/heldout_eval_d51.md`, D73)
+- Runs: B0, B3v2, B4 x 5 valid on the faulty shop (all faults on), B4 x 5 on the clean shop; N = 4, 190k tokens, 30 min. Invalid and re-run: B0 rep 4 x 4 (I101-I105), B4 clean rep 5 x 1 (key quota). Key switch 9 -> 10 for the last run (D72).
+- Faults found: 0 of 15 reachable, every condition, every run. H1, H2, H3, H4 not met; H5 not evaluable.
+- Fault triggered (fault x run, of 80 incl. unreachable PS02): B0 23, B3v2 11, B4 9; matched by a finding 0.
+- B4 precision: 0/65 findings, 0/32 distinct issues, 0/32 gate-confirmed.
+- B4 clean shop: 68 findings in 5 runs = 13.6 per run (95% 10.6-17.2), limit 1.0. Largest causes: R05 on fuzzy search (PS_SEARCH_FUZZY = 1), R01x demo Lorem ipsum.
+- Exploration medians: steps B0 573, B3v2 56, B4 57; unique states 111, 21, 25; routes 3, 7, 10. B0 vs B4 states A12 1.0 p_holm 0.024.
+- PS01 relabelled (I109): R22 fired with the same signature on the clean shop; it matches the whole product card text, so it reports a cart item missing whether or not it is there.
+- New-bug candidates pending hand check: HC1-HC8 (`docs/heldout_handchecks.md`); HC5 likely by design (State reset by a Country change).

@@ -1,1 +1,44 @@
 2026-11-29 04:37 crawljax queue: waiting for the held-out queue
+down
+down
+up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+=== 2026-11-29 13:17 crawljax prestashop cjrep1 (try 1) ===
+ Network wtbaseline_default  Creating
+ Network wtbaseline_default  Created
+ Container wtbaseline-proxy-1  Creating
+ Container wtbaseline-proxy-1  Created
+ Container wtbaseline-proxy-1  Starting
+ Container wtbaseline-proxy-1  Started
+08:17:22.458 [main] INFO  com.crawljax.core.plugin.Plugins - Loaded wt.CrawljaxBaseline$$Lambda/0x00007125080c70f8@5443d039 as a PostCrawlingPlugin
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 27058
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 27058.
+08:17:29.313 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+08:17:29.315 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[baseline] browser 0 logged in as seller01@prestashop.test -> http://127.0.0.1:4400/webtestpilot/index.php?controller=AdminDashboard&token=3277030d3d03ba1880941f76f6148d95
+08:17:38.420 [main] INFO  c.c.core.UnfiredFragmentCandidates - There are 1 states with unfired actions: [0]
+08:17:38.423 [main] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 1
+08:17:38.444 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+Starting ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32}) on port 15006
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+08:17:38.454 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/P[1]/A[1]
+ChromeDriver was started successfully on port 15006.
+08:17:38.476 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 1 with 0  to 0 
+08:17:38.746 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 0 for 1
+08:17:38.746 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - Before 0
+08:17:38.746 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 1 - After 0
+08:17:38.746 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 1, 0
+08:17:40.869 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 158
+08:17:40.870 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for . You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.9.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+08:17:42.693 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 2
+08:17:42.703 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state1 added to the StateMachine.
+08:17:42.704 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 1
+08:17:42.704 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state1 for candidate elements
+time="2026-11-29T13:17:44+05:00" level=error msg="error waiting for container: unexpected EOF"
+
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?all=1&filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.oneoff%3DFalse%22%3Atrue%2C%22com.docker.compose.project%3Dwtbaseline%22%3Atrue%7D%7D, check if the server supports the requested API version
+reset in 5.6s; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+{"states": null, "edges": null, "faults_exposed": [], "findings": 0, "health": {"ok": false, "returncode": 125, "proxy_events": 4, "inject_errors": 0}}
+=== 2026-11-29 13:17 crawljax prestashop cjrep1 (try 2) ===

@@ -215,4 +215,5 @@ Only runs marked **valid** count towards reported results.
 | `20261129-052642_prestashop_b4_n4_psclean2` | unreviewed | ok | B4 | 4 | 0 | 6.79 | 50 | 21 | 12 | 21% | 16 (6 conf.) | – | 207324 |  |
 | `20261129-060240_prestashop_b4_n4_psclean3` | unreviewed | ok | B4 | 4 | 0 | 6.15 | 49 | 23 | 14 | 19% | 19 (7 conf.) | – | 207660 |  |
 | `20261129-063825_prestashop_b4_n4_psclean4` | unreviewed | ok | B4 | 4 | 0 | 5.86 | 50 | 22 | 12 | 25% | 15 (8 conf.) | – | 205975 |  |
-| `20261129-071341_prestashop_b4_n4_psclean5` | unreviewed | ⚠ 20 LLM failures | B4 | 4 | 0 | 4.19 | 22 | 11 | 7 | 21% | 3 (2 conf.) | – | 68286 |  |
+| `20261129-071341_prestashop_b4_n4_psclean5` | invalid | ⚠ 20 LLM failures | B4 | 4 | 0 | 4.19 | 22 | 11 | 7 | 21% | 3 (2 conf.) | – | 68286 | Held-out (D51), B4 on the clean shop, rep 5: the Gemini daily quota ran out at step 22 (20 LLM failures, 429 'exceeded your current quota'); unhealthy, the batch stopped. A genuine quota stop, not the I101 misreading. Re-run after the 29 Nov 12:00 reset (queue window 2). |
+| `20261129-123947_prestashop_b4_n4_psclean5` | unreviewed | ok | B4 | 4 | 0 | 8.22 | 61 | 30 | 15 | 17% | 15 (11 conf.) | – | 201709 |  |

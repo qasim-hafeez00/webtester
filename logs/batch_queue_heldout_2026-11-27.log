@@ -992,3 +992,36 @@ wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.
 waiting 264 min for the quota reset
 12:05 probe: ERR LLM call failed after 7 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error
 12:18 probe: ERR LLM call failed after 7 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error
+12:29 probe: ERR LLM call failed after 7 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error
+12:39 probe: OK
+healthy at http://127.0.0.1:4400; faults: none
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 5 --label psclean
+=== b4 n=4 psclean5 ===
+run finished in 36.3 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-123947_prestashop_b4_n4_psclean5
+  run_id                   20261129-123947_prestashop_b4_n4_psclean5
+  agent                    b4
+  workers                  4
+  faults                   []
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    61
+  wall_minutes             8.22
+  unique_states            30
+  unique_routes            15
+  actions                  102
+  duplicate_action_rate    0.1667
+  failed_action_rate       0.0098
+  findings                 15
+  findings_by_kind         {'consistency': 15}
+  llm_calls                62
+  llm_retries              7
+  policy_errors            0
+  tokens_total             201709
+  tokens_per_step          3306.7
+  gate                     {'candidates': 15, 'confirmed': 11, 'unverified': 4, 'replays': 44, 'minutes': 23.64, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 11, 'judge_tokens': 3711, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       11
+  judge_verdicts           {'bug': 8, 'wrong_expectation': 3}
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+2026-11-29 13:16 queue done
+down
+2026-11-29 13:16 held-out done
