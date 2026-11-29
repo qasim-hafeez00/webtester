@@ -128,5 +128,37 @@ against about 2{,}300--2{,}974 on BookStack, and took a median of 57 steps in it
 application's larger pages also shortened exploration.
 
 \subsection{RQ6: Real Defects}\label{sec:rq6}
-\todo{Table of previously unknown defects: Conduit \#196--\#199, BookStack \#6271--\#6273; PrestaShop candidates
-HC1--HC8 after the author's hand checks on the clean shop (docs/heldout\_handchecks.md); status (anonymised).}
+Besides the seeded faults, the testers flagged behaviour of the unmodified applications that we reproduced by hand
+and consider defects (Table~\ref{tab:real}). The Conduit and BookStack defects were reproduced on the clean
+applications (BookStack on its latest release) and reported to the maintainers; the PrestaShop candidates come from
+the held-out runs and were reproduced on the fault-free shop. \todo{author's confirmation of P1--P5 and their
+reports; maintainer responses}
+
+\begin{table}[t]
+\caption{Previously unknown defects found by the studied testers (reports anonymised for review).}
+\label{tab:real}
+\small
+\begin{tabular}{llp{6.3cm}l}
+\toprule
+ID & App & Defect & Status \
+\midrule
+C1 & Conduit & a missing profile or article answers 500, not 404 (follow, favourite, comment) & reported \
+C2 & Conduit & a duplicate user name or e-mail on update answers 500 & reported \
+C3 & Conduit & the password is not trimmed on update, locking the user out; blank names accepted & reported \
+C4 & Conduit & the bio and image cannot be cleared & reported \
+B1 & BookStack & search treats \texttt{\%} and \texttt{\_} as wildcards & reported \
+B2 & BookStack & a non-numeric id in draft and user addresses answers 500 & reported \
+B3 & BookStack & the skip link has no target on guest pages & reported \
+P1 & PrestaShop & back-office search treats \texttt{\%} as a wildcard (all 46 entities match) & reproduced \
+P2 & PrestaShop & the carrier wizard accepts a name of only spaces & reproduced \
+P3 & PrestaShop & the carrier wizard shows ``Current size: undefined'' & reproduced \
+P4 & PrestaShop & Stats $>$ Newsletter throws a JavaScript error & reproduced \
+P5 & PrestaShop & product tabs keep \texttt{aria-selected} on the tab that was left & reproduced \
+\bottomrule
+\end{tabular}
+\end{table}
+
+The wildcard defect appears in two independent code bases (B1, P1); in BookStack's source the query is placed in a
+SQL \texttt{LIKE} pattern without escaping \texttt{\%} and \texttt{\_} \todo{check PrestaShop's AdminSearch source}. The rule that found it (R23m) was written for BookStack and transferred, which is the
+one place in our data where a development rule caught a real defect on the held-out application. The held-out
+candidates count as real defects, not as detections of seeded faults, so they change none of the RQ1--RQ4 numbers.
