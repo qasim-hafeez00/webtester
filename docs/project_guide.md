@@ -808,14 +808,26 @@ noisy rule and four faults that the agent triggered without any rule reporting t
   shop: the rule compared the whole product card (badges and prices) with the cart, which shows only the name. By the
   labelling rule (a finding that would also occur on a correct app is not a detection), the three were relabelled
   as the tool's own error. The episode is reported in the paper.
-- **Crawljax baseline (D70-D70b, K7).** Crawljax 5.2.3 runs in a container behind a proxy that injects the same
-  faults, blocks other origins as our harness does, and serves a start page linking each role's start page. Built and
-  smoke-tested on 29 Nov; its queue (5 runs per app) lost a run to a Docker crash (I111) and ten hours to a process
-  stop while the laptop was on battery (I112), and was relaunched at 23:55.
-- **Paper.** Framing fixed as an empirical study (ISSTA Option B, D71). The results, discussion, abstract, threats and
-  conclusion are drafted from the evaluation outputs for the author to rewrite; Crawljax numbers and the real-defect
-  count are still open.
-- **Open for the author.** Hand checks HC1-HC8 on the fault-free shop (`docs/heldout_handchecks.md`); the blind sample
+- **Crawljax baseline (D70-D70d, K7), complete 30 Nov.** Crawljax 5.2.3 runs in a container behind a proxy that
+  injects the same faults, blocks other origins as our harness does, and serves a start page linking each role's start
+  page. Five valid runs per app. It found no seeded fault on any app: PrestaShop 0 of 15 (464-799 states, PS10 and PS11
+  triggered every run, 7 findings all false alarms), BookStack 0 of 13 (B4: 6-8, p = 0.008; it triggered a median of 8
+  faults but cannot recognise them), Conduit 0 of 8 (B4: 5-7, p = 0.008; Crawljax exhausts the single-page app in
+  under 2 minutes). Two fixes were needed for BookStack before its runs counted: Crawljax's DOM serializer rejected
+  BookStack's `option:` attributes (D70c), and BookStack's Content-Security-Policy blocked the injected fault script
+  until it carried the page's nonce (D70d). Lost time: a Docker crash (I111) and ten hours of a stopped queue while the
+  laptop was on battery (I112). Table: `logs/experiments/crawljax_results.md`.
+- **Hand checks (30 Nov, scripted on the fault-free shop, for the author to confirm).** Six held-out candidates
+  reproduce: back-office search treats `%` as a wildcard, carrier wizard accepts a name of spaces and shows 'Current
+  size: undefined', Stats > Newsletter throws a JS error, product tabs keep aria-selected on the tab left, attribute
+  names of spaces accepted. The address State reset is by design; the dashboard spinner is inconclusive; two Crawljax
+  candidates did not reproduce. If the author confirms all six, B4's precision becomes 4 of 32 distinct issues and the
+  clean-shop false alarms 12.2 per run; no target changes (`docs/heldout_handchecks.md`).
+- **Paper.** Framing fixed as an empirical study (ISSTA Option B, D71). Every section is drafted from the evaluation
+  outputs for the author to rewrite, Crawljax included; open: the real-defect count (after the author's confirmation),
+  the second rater, a funnel figure and source-line counts.
+- **Open for the author.** Confirm the six reproduced hand checks from the screenshots and run
+  `python scripts/apply_handchecks.py <confirmed ids>` (`docs/heldout_handchecks.md`); the blind sample
   of 50 labels (`logs/experiments/label_check_heldout.toml`, then `python scripts/blind_sample_heldout.py --kappa`); a
   second rater; rewriting the paper.
 
