@@ -59,7 +59,7 @@ max_output_tokens = 800
 json_mode = true
 min_interval_s = 6.5
 key_fallback = true
-api_key_env = "GEMINI_API_KEY_9"   # D52: PrestaShop pins key 9 (unused by Night 4); rotate on 429 as D41
+api_key_env = "GEMINI_API_KEY_10"   # D72: key 10 from 29 Nov 12:3x (key 9 out of daily quota at b4 psclean5). D52: PrestaShop pinned key 9 (unused by Night 4); rotate on 429 as D41
 price_in = 0.0
 price_out = 0.0
 
