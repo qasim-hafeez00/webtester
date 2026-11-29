@@ -158,7 +158,8 @@ P5 & PrestaShop & product tabs keep \texttt{aria-selected} on the tab that was l
 \end{tabular}
 \end{table}
 
-The wildcard defect appears in two independent code bases (B1, P1); in BookStack's source the query is placed in a
-SQL \texttt{LIKE} pattern without escaping \texttt{\%} and \texttt{\_} \todo{check PrestaShop's AdminSearch source}. The rule that found it (R23m) was written for BookStack and transferred, which is the
+The wildcard defect appears in two independent code bases (B1, P1); in both, the query is placed in a SQL \texttt{LIKE}
+pattern with quotes escaped but \texttt{\%} and \texttt{\_} not (BookStack's search runner; PrestaShop 8.2.8's customer
+search, \texttt{Customer.php}). The rule that found it (R23m) was written for BookStack and transferred, which is the
 one place in our data where a development rule caught a real defect on the held-out application. The held-out
 candidates count as real defects, not as detections of seeded faults, so they change none of the RQ1--RQ4 numbers.

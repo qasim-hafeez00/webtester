@@ -32,3 +32,7 @@ Crawljax does not use. To be confirmed by the author from the screenshots and re
 | HC6 | reproduced: "Cannot read properties of undefined (reading 'data')" on Stats > Newsletter | 20261130-003001/HC6.png | `new: Stats > Newsletter throws a JS error` |
 | HC7 | reproduced: after 'Product Details' is clicked, 'Description' keeps aria-selected="true" while its panel is hidden | 20261130-002928/HC7.png | `new: product tabs keep aria-selected on the tab that was left` |
 | HC8 | not yet run (writes attribute groups Crawljax's seller would see) | - | pending (end of the Crawljax queue) |
+
+Source check for HC3 (30 Nov, PrestaShop 8.2.8 in the container): `classes/Customer.php` line 906 builds
+`<field> LIKE '%<item>%'` with `pSQL()` (= `Db::escape`, quotes only), so `%` and `_` in the query act as wildcards;
+the catalog part of the search was not traced.
