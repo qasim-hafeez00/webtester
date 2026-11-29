@@ -39343,3 +39343,628 @@ Session ID: f15ad247789d3e762d186c7d358277d1
 19:20:45.723 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
 19:20:46.496 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 520 with 0  to 1 
 19:20:46.864 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:47.510 [pool-1-thread-5] INFO  c.c.b.WebDriverBackedEmbeddedBrowser - Adding number to form input
+19:20:47.757 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 520
+19:20:47.757 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 520 - Before 0
+19:20:47.757 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 520 - After 1
+19:20:47.757 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 520, 1
+19:20:48.046 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:20:48.339 [pool-1-thread-4] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 520
+19:20:48.339 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - State state566 added to the StateMachine.
+19:20:48.339 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 24
+19:20:48.339 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Parsing DOM of state state566 for candidate elements
+19:20:49.025 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 521
+19:20:49.025 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state567 added to the StateMachine.
+19:20:49.026 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 39
+19:20:49.026 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state567 for candidate elements
+19:20:49.234 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 398 with 0  to 3 
+19:20:49.419 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - There are 19 states with unfired actions: [193, 11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 565, 566]
+19:20:49.454 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:20:49.503 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:49.627 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [193, 11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 565, 566, 567]
+19:20:49.659 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:20:49.761 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 521 with 0  to 1 
+19:20:50.042 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:50.186 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: quantity_wanted
+19:20:50.937 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: group_4
+19:20:51.006 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 521
+19:20:51.006 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 521 - Before 0
+19:20:51.006 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 521 - After 1
+19:20:51.006 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 521, 1
+19:20:51.068 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 386 with 0  to 1 
+19:20:51.245 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:20:51.301 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:51.444 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 391 with 0  to 1 
+19:20:51.592 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 3 for 398
+19:20:51.592 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 398 - Before 0
+19:20:51.592 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 398 - After 3
+19:20:51.592 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 398, 3
+19:20:51.837 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:51.947 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:20:52.463 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 386
+19:20:52.463 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 386 - Before 0
+19:20:52.463 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 386 - After 1
+19:20:52.463 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 386, 1
+19:20:52.764 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:20:53.026 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 391
+19:20:53.026 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 391 - Before 0
+19:20:53.026 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 391 - After 1
+19:20:53.026 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 391, 1
+19:20:53.339 [pool-1-thread-5] INFO  c.c.b.WebDriverBackedEmbeddedBrowser - Adding number to form input
+19:20:53.379 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:20:53.421 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 522 with 0  to 1 
+19:20:53.703 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:54.733 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 522
+19:20:54.733 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 522 - Before 0
+19:20:54.733 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 522 - After 1
+19:20:54.733 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 522, 1
+19:20:54.847 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 387 with 0  to 1 
+19:20:55.050 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 399 with 0  to 3 
+19:20:55.114 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:55.330 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:55.369 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 392 with 0  to 1 
+19:20:55.661 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:56.110 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: quantity_wanted
+19:20:56.129 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 387
+19:20:56.130 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 387 - Before 0
+19:20:56.137 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 387 - After 1
+19:20:56.137 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 387, 1
+19:20:56.777 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:20:56.931 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 392
+19:20:56.931 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 392 - Before 0
+19:20:56.931 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 392 - After 1
+19:20:56.931 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 392, 1
+19:20:57.172 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: group_4
+19:20:57.299 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:20:57.792 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 522
+19:20:57.792 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state568 added to the StateMachine.
+19:20:57.793 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 24
+19:20:57.793 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state568 for candidate elements
+19:20:58.067 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 3 for 399
+19:20:58.067 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 399 - Before 0
+19:20:58.067 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 399 - After 3
+19:20:58.068 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 399, 3
+19:20:58.663 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 18 states with unfired actions: [193, 11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 568]
+19:20:58.664 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 388 with 0  to 1 
+19:20:58.721 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:20:58.861 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:59.153 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 393 with 0  to 1 
+19:20:59.360 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:20:59.828 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 388
+19:20:59.828 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 388 - Before 0
+19:20:59.828 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 388 - After 1
+19:20:59.828 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 388, 1
+19:21:00.108 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 523 with 0  to 1 
+19:21:00.127 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 393
+19:21:00.127 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 393 - Before 0
+19:21:00.127 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 393 - After 1
+19:21:00.127 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 393, 1
+19:21:00.419 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:00.607 [pool-1-thread-5] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 523
+19:21:00.608 [pool-1-thread-5] INFO  c.crawljax.core.state.StateMachine - State state569 added to the StateMachine.
+19:21:00.608 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 7
+19:21:00.609 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Parsing DOM of state state569 for candidate elements
+19:21:01.434 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 523
+19:21:01.435 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 523 - Before 0
+19:21:01.435 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 523 - After 1
+19:21:01.435 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 523, 1
+19:21:01.706 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - There are 19 states with unfired actions: [193, 11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 568, 569]
+19:21:01.762 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:01.798 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:02.607 [pool-1-thread-4] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 524
+19:21:02.608 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - State state570 added to the StateMachine.
+19:21:02.608 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 25
+19:21:02.608 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Parsing DOM of state state570 for candidate elements
+19:21:02.721 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - CLONE State detected: state571 and state126 are the same.
+19:21:02.769 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [193, 11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 568, 569, 278]
+19:21:02.775 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state193
+19:21:02.803 [pool-1-thread-2] INFO  com.crawljax.core.CrawlSession - Adding CrawlPath to session !!
+19:21:02.804 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - BT-state278:-1index_3_state5state5_4_state7state7_1_state11state11_2_state13state13_101_state134state134_102_state136state136_199_state278state278_297_state436state436_300_state443state443_303_state447state447_306_state451state451_309_state455state455_312_state459state459_315_state463state463_318_state466state466_321_state470state470_324_state475state475_327_state479state479_330_state483state483_333_state486state486_336_state491state491_339_state493state493_342_state498state498_345_state501state501_348_state505state505_351_state509state509_354_state513state513_357_state518state518_360_state525state525_363_state529state529_366_state533state533_369_state538state538_372_state542state542_375_state546state546_378_state550state550_381_state554state554_384_state559state559_387_state562state562_390_state567state567_393_state126
+19:21:03.206 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 568, 569, 278, 570]
+19:21:03.246 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:03.327 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 400 with 0  to 1 
+19:21:03.369 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 524 with 0  to 1 
+19:21:03.495 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:03.538 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:03.785 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Did not add reload edge from state126 to index
+19:21:03.786 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 523
+19:21:03.786 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 523
+19:21:03.786 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 3
+19:21:03.839 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/FORM[1]/INPUT[2]
+19:21:03.840 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+19:21:04.469 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 524
+19:21:04.469 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 524 - Before 0
+19:21:04.469 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 524 - After 1
+19:21:04.469 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 524, 1
+19:21:04.503 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 400
+19:21:04.503 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 400 - Before 0
+19:21:04.503 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 400 - After 1
+19:21:04.503 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 400, 1
+19:21:04.786 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:04.824 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:04.880 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 389 with 0  to 1 
+19:21:05.111 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:06.042 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 389
+19:21:06.043 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 389 - Before 0
+19:21:06.043 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 389 - After 1
+19:21:06.043 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 389, 1
+19:21:06.298 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:06.643 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 525 with 0  to 1 
+19:21:06.661 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 401 with 0  to 1 
+19:21:06.885 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:06.902 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:07.131 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Crawl depth is now 1
+19:21:07.132 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 524
+19:21:07.132 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 524
+19:21:07.132 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 256
+19:21:07.309 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/FORM[1]/INPUT[2]
+19:21:07.817 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 390 with 0  to 1 
+19:21:07.829 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 525
+19:21:07.829 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 525 - Before 0
+19:21:07.829 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 525 - After 1
+19:21:07.829 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 525, 1
+19:21:07.903 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 401
+19:21:07.903 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 401 - Before 0
+19:21:07.903 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 401 - After 1
+19:21:07.903 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 401, 1
+19:21:08.118 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:08.233 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:09.103 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 390
+19:21:09.103 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 390 - Before 0
+19:21:09.103 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 390 - After 1
+19:21:09.103 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 390, 1
+19:21:09.428 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:10.001 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 402 with 0  to 1 
+19:21:10.194 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:10.618 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 525
+19:21:10.618 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state573 added to the StateMachine.
+19:21:10.618 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 25
+19:21:10.618 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state573 for candidate elements
+19:21:10.887 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 391 with 0  to 1 
+19:21:10.976 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Crawl depth is now 2
+19:21:10.976 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+19:21:10.976 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/SECTION[1]/DIV[1]/DIV[1]/A[1]
+19:21:10.986 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 402
+19:21:10.986 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 402 - Before 0
+19:21:10.986 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 402 - After 1
+19:21:10.986 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 402, 1
+19:21:11.176 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:11.466 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 18 states with unfired actions: [11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 573]
+19:21:11.533 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:11.958 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 394 with 0  to 1 
+19:21:12.175 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 391
+19:21:12.175 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 391 - Before 0
+19:21:12.175 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 391 - After 1
+19:21:12.175 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 391, 1
+19:21:12.287 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:13.202 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 394
+19:21:13.202 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 394 - Before 0
+19:21:13.202 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 394 - After 1
+19:21:13.202 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 394, 1
+19:21:13.265 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 526 with 0  to 1 
+19:21:13.499 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:13.786 [pool-1-thread-5] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 526
+19:21:13.787 [pool-1-thread-5] INFO  c.crawljax.core.state.StateMachine - State state574 added to the StateMachine.
+19:21:13.787 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 8
+19:21:13.787 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Parsing DOM of state state574 for candidate elements
+19:21:14.190 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 526
+19:21:14.190 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 526 - Before 0
+19:21:14.190 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 526 - After 1
+19:21:14.190 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 526, 1
+19:21:14.334 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - There are 19 states with unfired actions: [11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 573, 574]
+19:21:14.353 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:14.376 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:14.566 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 527
+19:21:14.567 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state575 added to the StateMachine.
+19:21:14.567 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 3
+19:21:14.567 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state575 for candidate elements
+19:21:14.791 [pool-1-thread-4] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 528
+19:21:14.791 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - State state576 added to the StateMachine.
+19:21:14.791 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 26
+19:21:14.792 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Parsing DOM of state state576 for candidate elements
+19:21:15.322 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 573, 574, 576]
+19:21:15.361 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:15.639 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 403 with 0  to 1 
+19:21:15.651 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 527 with 0  to 1 
+19:21:15.748 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:15.795 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:16.250 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 403
+19:21:16.250 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 403 - Before 0
+19:21:16.250 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 403 - After 1
+19:21:16.251 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 403, 1
+19:21:16.322 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 392 with 0  to 1 
+19:21:16.361 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 527
+19:21:16.362 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 527 - Before 0
+19:21:16.362 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 527 - After 1
+19:21:16.362 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 527, 1
+19:21:16.380 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:16.442 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:16.488 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:16.793 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 574, 576, 575]
+19:21:16.824 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/UL[1]/LI[1]/A[1]
+19:21:16.897 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 392
+19:21:16.897 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 392 - Before 0
+19:21:16.897 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 392 - After 1
+19:21:16.897 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 392, 1
+19:21:17.029 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:17.193 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 404 with 0  to 1 
+19:21:17.336 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:17.392 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 528 with 0  to 1 
+19:21:17.414 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 395 with 0  to 1 
+19:21:17.643 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:17.658 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:18.039 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 404
+19:21:18.039 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 404 - Before 0
+19:21:18.039 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 404 - After 1
+19:21:18.039 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 404, 1
+19:21:18.157 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 393 with 0  to 1 
+19:21:18.201 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:18.263 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 395
+19:21:18.263 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 395 - Before 0
+19:21:18.263 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 395 - After 1
+19:21:18.263 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 395, 1
+19:21:18.333 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 528
+19:21:18.333 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 528 - Before 0
+19:21:18.333 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 528 - After 1
+19:21:18.333 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 528, 1
+19:21:18.387 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:18.550 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 19 states with unfired actions: [11, 347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 576, 193]
+19:21:18.550 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Resetting the crawler and Going to state state11
+19:21:18.605 [pool-1-thread-2] INFO  com.crawljax.core.CrawlSession - Adding CrawlPath to session !!
+19:21:18.606 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - BT-state193:-1index_3_state5state5_256_state193state193_394_state575
+19:21:19.461 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 393
+19:21:19.462 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 393 - Before 0
+19:21:19.462 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 393 - After 1
+19:21:19.462 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 393, 1
+19:21:19.690 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:19.733 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Added a reload edge from state575 to index
+19:21:19.743 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 528
+19:21:19.743 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 528
+19:21:19.743 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 3
+19:21:19.775 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/FORM[1]/INPUT[2]
+19:21:19.775 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+19:21:19.985 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 405 with 0  to 1 
+19:21:20.221 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:21.019 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 405
+19:21:21.019 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 405 - Before 0
+19:21:21.019 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 405 - After 1
+19:21:21.020 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 405, 1
+19:21:21.030 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 529
+19:21:21.031 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state578 added to the StateMachine.
+19:21:21.031 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 26
+19:21:21.031 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state578 for candidate elements
+19:21:21.447 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 394 with 0  to 1 
+19:21:21.610 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:21.614 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 18 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 578]
+19:21:21.676 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:22.238 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 394
+19:21:22.238 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 394 - Before 0
+19:21:22.238 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 394 - After 1
+19:21:22.238 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 394, 1
+19:21:22.238 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Crawl depth is now 1
+19:21:22.238 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 528
+19:21:22.238 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 528
+19:21:22.238 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 4
+19:21:22.386 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/FORM[1]/INPUT[2]
+19:21:23.025 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 529 with 0  to 1 
+19:21:23.228 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+19:21:23.415 [pool-1-thread-5] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 530
+19:21:23.415 [pool-1-thread-5] INFO  c.crawljax.core.state.StateMachine - State state579 added to the StateMachine.
+19:21:23.415 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 9
+19:21:23.415 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Parsing DOM of state state579 for candidate elements
+19:21:23.448 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:24.036 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - There are 19 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 578, 579]
+19:21:24.094 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:24.207 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 529
+19:21:24.208 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 529 - Before 0
+19:21:24.208 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 529 - After 1
+19:21:24.208 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 529, 1
+19:21:24.369 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:25.092 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 406 with 0  to 1 
+19:21:25.132 [pool-1-thread-4] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 531
+19:21:25.132 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - State state580 added to the StateMachine.
+19:21:25.132 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 27
+19:21:25.132 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Parsing DOM of state state580 for candidate elements
+19:21:25.176 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:25.276 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Crawl depth is now 2
+19:21:25.276 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 529
+19:21:25.276 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input map size 529
+19:21:25.276 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Used a form input combination for backtracking 1
+19:21:25.285 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 530 with 0  to 1 
+19:21:25.315 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/FORM[1]/INPUT[2]
+19:21:25.391 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:25.500 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 578, 579, 580]
+19:21:25.520 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:25.576 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 406
+19:21:25.576 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 406 - Before 0
+19:21:25.576 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 406 - After 1
+19:21:25.576 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 406, 1
+19:21:25.671 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: /HTML[1]/BODY[1]/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]
+19:21:25.690 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:25.781 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 530
+19:21:25.782 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 530 - Before 0
+19:21:25.782 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 530 - After 1
+19:21:25.782 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 530, 1
+19:21:25.793 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not input element values
+19:21:25.793 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - Could not handle form elements
+19:21:25.793 [pool-1-thread-2] ERROR com.crawljax.forms.FormHandler - invalid element state: Element is not currently interactable and may not be manipulated
+  (Session info: chrome=158.0.8127.88)
+Build info: version: '4.9.0', revision: 'd7057100a6'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.6.87.2-microsoft-standard-WSL2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [8bdeba1a5b5e5b8a0d18924da84fb0c1, clearElement {id=f.831C27C6FF435F068C2CA20EFC235894.d.DDBC9E2A9180947C73B4042DBB9E1333.e.6645}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:38347}, goog:processID: 57, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: LINUX, proxy: Proxy(), se:cdp: ws://localhost:38347/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on LINUX (8bdeba1a5b5e5b8a0d18924da84fb0c1)] -> xpath: /HTML[1]/BODY/MAIN[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/SECTION[1]/FORM[1]/SECTION[1]/DIV[4]/DIV[1]/DIV[1]/INPUT[1]]
+Session ID: 8bdeba1a5b5e5b8a0d18924da84fb0c1
+19:21:25.884 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:26.345 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 395 with 0  to 1 
+19:21:26.498 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:26.671 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 407 with 0  to 1 
+19:21:26.823 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:27.088 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 531 with 0  to 1 
+19:21:27.109 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 395
+19:21:27.109 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 395 - Before 0
+19:21:27.109 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 395 - After 1
+19:21:27.109 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 395, 1
+19:21:27.253 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:27.278 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:27.499 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 407
+19:21:27.499 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 407 - Before 0
+19:21:27.499 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 407 - After 1
+19:21:27.499 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 407, 1
+19:21:27.577 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Crawl depth is now 3
+19:21:27.577 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - backtrack status: true, reached NearDuplicate : -1 
+19:21:27.577 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:27.609 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:27.833 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 531
+19:21:27.833 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 531 - Before 0
+19:21:27.833 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 531 - After 1
+19:21:27.833 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 531, 1
+19:21:28.256 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 396 with 0  to 1 
+19:21:28.269 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 396 with 0  to 1 
+19:21:28.428 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:28.432 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:28.575 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 408 with 0  to 1 
+19:21:28.690 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:28.849 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 396
+19:21:28.849 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 396 - Before 0
+19:21:28.849 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 396 - After 1
+19:21:28.849 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 396, 1
+19:21:28.872 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 396
+19:21:28.872 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 396 - Before 0
+19:21:28.872 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 396 - After 1
+19:21:28.872 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 396, 1
+19:21:28.989 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:29.172 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 408
+19:21:29.172 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 408 - Before 0
+19:21:29.173 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 408 - After 1
+19:21:29.173 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 408, 1
+19:21:29.816 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 532
+19:21:29.816 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state581 added to the StateMachine.
+19:21:29.816 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 27
+19:21:29.816 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state581 for candidate elements
+19:21:30.152 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 397 with 0  to 1 
+19:21:30.239 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 18 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 581]
+19:21:30.270 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:30.307 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:30.825 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 397
+19:21:30.825 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 397 - Before 0
+19:21:30.825 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 397 - After 1
+19:21:30.825 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 397, 1
+19:21:30.962 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 533
+19:21:30.962 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state582 added to the StateMachine.
+19:21:30.962 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 4
+19:21:30.962 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state582 for candidate elements
+19:21:30.996 [pool-1-thread-5] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 534
+19:21:30.997 [pool-1-thread-5] INFO  c.crawljax.core.state.StateMachine - State state583 added to the StateMachine.
+19:21:30.997 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 10
+19:21:30.997 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Parsing DOM of state state583 for candidate elements
+19:21:31.272 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 532 with 0  to 1 
+19:21:31.391 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - There are 19 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 581, 583]
+19:21:31.421 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:31.421 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:32.091 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 532
+19:21:32.091 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 532 - Before 0
+19:21:32.091 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 532 - After 1
+19:21:32.091 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 532, 1
+19:21:32.233 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:32.577 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 409 with 0  to 1 
+19:21:32.687 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:32.975 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 581, 583, 582]
+19:21:33.006 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:33.124 [pool-1-thread-4] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 535
+19:21:33.124 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - State state584 added to the StateMachine.
+19:21:33.124 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 28
+19:21:33.124 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Parsing DOM of state state584 for candidate elements
+19:21:33.300 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 409
+19:21:33.300 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 409 - Before 0
+19:21:33.300 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 409 - After 1
+19:21:33.300 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 409, 1
+19:21:33.330 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 533 with 0  to 1 
+19:21:33.418 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:33.470 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:33.573 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - There are 21 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 581, 583, 582, 584]
+19:21:33.597 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:33.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 533
+19:21:33.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 533 - Before 0
+19:21:33.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 533 - After 1
+19:21:33.967 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 533, 1
+19:21:34.112 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:34.477 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 410 with 0  to 1 
+19:21:34.578 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:34.635 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 398 with 0  to 1 
+19:21:34.751 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:34.814 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 397 with 0  to 1 
+19:21:34.922 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 410
+19:21:34.922 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 410 - Before 0
+19:21:34.922 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 410 - After 1
+19:21:34.922 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 410, 1
+19:21:34.926 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:35.009 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:35.022 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 534 with 0  to 1 
+19:21:35.083 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 398
+19:21:35.083 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 398 - Before 0
+19:21:35.083 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 398 - After 1
+19:21:35.083 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 398, 1
+19:21:35.122 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:35.193 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:35.313 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 397
+19:21:35.313 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 397 - Before 0
+19:21:35.313 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 397 - After 1
+19:21:35.313 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 397, 1
+19:21:35.551 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:35.814 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 534
+19:21:35.814 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 534 - Before 0
+19:21:35.817 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 534 - After 1
+19:21:35.817 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 534, 1
+19:21:36.030 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 411 with 0  to 1 
+19:21:36.143 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:36.273 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 399 with 0  to 1 
+19:21:36.384 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:36.491 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 411
+19:21:36.492 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 411 - Before 0
+19:21:36.492 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 411 - After 1
+19:21:36.492 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 411, 1
+19:21:37.213 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 399
+19:21:37.213 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 399 - Before 0
+19:21:37.213 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 399 - After 1
+19:21:37.214 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 399, 1
+19:21:37.368 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 398 with 0  to 1 
+19:21:37.391 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:37.593 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:38.064 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 536
+19:21:38.065 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state585 added to the StateMachine.
+19:21:38.065 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 28
+19:21:38.065 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state585 for candidate elements
+19:21:38.594 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 398
+19:21:38.594 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 398 - Before 0
+19:21:38.594 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 398 - After 1
+19:21:38.594 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 398, 1
+19:21:38.604 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 19 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 582, 585]
+19:21:38.643 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:38.717 [pool-1-thread-5] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 537
+19:21:38.717 [pool-1-thread-5] INFO  c.crawljax.core.state.StateMachine - State state586 added to the StateMachine.
+19:21:38.717 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 11
+19:21:38.717 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Parsing DOM of state state586 for candidate elements
+19:21:38.736 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 400 with 0  to 1 
+19:21:38.752 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:38.979 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:39.335 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 582, 585, 586]
+19:21:39.361 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:39.582 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 400
+19:21:39.582 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 400 - Before 0
+19:21:39.582 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 400 - After 1
+19:21:39.582 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 400, 1
+19:21:39.743 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 535 with 0  to 1 
+19:21:39.860 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:40.307 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 412 with 0  to 1 
+19:21:40.472 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:40.516 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 535
+19:21:40.516 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 535 - Before 0
+19:21:40.516 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 535 - After 1
+19:21:40.516 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 535, 1
+19:21:40.674 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:40.741 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 399 with 0  to 1 
+19:21:40.944 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:40.987 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 412
+19:21:40.988 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 412 - Before 0
+19:21:40.988 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 412 - After 1
+19:21:40.988 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 412, 1
+19:21:41.179 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:41.685 [pool-1-thread-4] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 538
+19:21:41.686 [pool-1-thread-4] INFO  c.crawljax.core.state.StateMachine - State state587 added to the StateMachine.
+19:21:41.686 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 29
+19:21:41.686 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Parsing DOM of state state587 for candidate elements
+19:21:41.703 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 399
+19:21:41.703 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 399 - Before 0
+19:21:41.703 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 399 - After 1
+19:21:41.703 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 399, 1
+19:21:41.951 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 536 with 0  to 1 
+19:21:42.101 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:42.112 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - There are 21 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 582, 585, 586, 587]
+19:21:42.134 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:42.218 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 413 with 0  to 1 
+19:21:42.321 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:42.703 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 536
+19:21:42.704 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 536 - Before 0
+19:21:42.704 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 536 - After 1
+19:21:42.704 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 536, 1
+19:21:42.974 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:43.255 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 413
+19:21:43.255 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 413 - Before 0
+19:21:43.255 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 413 - After 1
+19:21:43.255 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 413, 1
+19:21:43.335 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 401 with 0  to 1 
+19:21:43.495 [pool-1-thread-2] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 539
+19:21:43.497 [pool-1-thread-2] INFO  c.crawljax.core.state.StateMachine - State state588 added to the StateMachine.
+19:21:43.497 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 5
+19:21:43.497 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Parsing DOM of state state588 for candidate elements
+19:21:43.512 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:43.626 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:44.223 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 582, 587, 588]
+19:21:44.280 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:44.541 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 401
+19:21:44.542 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 401 - Before 0
+19:21:44.542 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 401 - After 1
+19:21:44.542 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 401, 1
+19:21:44.615 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 537 with 0  to 1 
+19:21:44.786 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:44.819 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:44.904 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 414 with 0  to 1 
+19:21:45.066 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:45.570 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 400 with 0  to 1 
+19:21:45.576 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 537
+19:21:45.576 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 537 - Before 0
+19:21:45.576 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - event 537 - After 1
+19:21:45.576 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - input for 537, 1
+19:21:45.633 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 414
+19:21:45.634 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 414 - Before 0
+19:21:45.634 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 414 - After 1
+19:21:45.634 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 414, 1
+19:21:45.663 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:45.871 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 402 with 0  to 1 
+19:21:46.074 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:46.284 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 400
+19:21:46.284 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 400 - Before 0
+19:21:46.284 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 400 - After 1
+19:21:46.284 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 400, 1
+19:21:46.407 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]
+19:21:46.791 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 402
+19:21:46.791 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 402 - Before 0
+19:21:46.791 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 402 - After 1
+19:21:46.791 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 402, 1
+19:21:46.948 [pool-1-thread-4] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:47.328 [pool-1-thread-5] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 540
+19:21:47.328 [pool-1-thread-5] INFO  c.crawljax.core.state.StateMachine - State state589 added to the StateMachine.
+19:21:47.328 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 12
+19:21:47.328 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Parsing DOM of state state589 for candidate elements
+19:21:47.466 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 401 with 0  to 1 
+19:21:47.575 [pool-1-thread-3] INFO  c.c.c.state.InMemoryStateFlowGraph - Number of states in the graph is now 541
+19:21:47.575 [pool-1-thread-3] INFO  c.crawljax.core.state.StateMachine - State state590 added to the StateMachine.
+19:21:47.575 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - New DOM is a new state! crawl depth is now 29
+19:21:47.575 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Parsing DOM of state state590 for candidate elements
+19:21:47.663 [pool-1-thread-2] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:47.770 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - There are 20 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 582, 588, 589]
+19:21:47.802 [pool-1-thread-5] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:48.027 [pool-1-thread-4] INFO  com.crawljax.core.Crawler - Changing related inputs for 403 with 0  to 1 
+19:21:48.053 [pool-1-thread-3] INFO  c.c.core.UnfiredFragmentCandidates - There are 21 states with unfired actions: [347, 353, 136, 147, 430, 436, 5, 205, 138, 487, 9, 53, 502, 22, 564, 278, 193, 582, 588, 589, 590]
+19:21:48.086 [pool-1-thread-3] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]
+19:21:48.170 [pool-1-thread-4] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:48.187 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 401
+19:21:48.187 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 401 - Before 0
+19:21:48.187 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - event 401 - After 1
+19:21:48.187 [pool-1-thread-2] INFO  c.c.core.UnfiredFragmentCandidates - input for 401, 1
+19:21:48.375 [pool-1-thread-2] INFO  com.crawljax.core.Crawler -  Event xpath /HTML[1]/BODY[1]/MAIN[1]/HEADER[1]/NAV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/A[1]
+19:21:48.926 [pool-1-thread-5] INFO  com.crawljax.core.Crawler - Changing related inputs for 415 with 0  to 1 
+19:21:48.964 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 403
+19:21:48.965 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 403 - Before 0
+19:21:48.965 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - event 403 - After 1
+19:21:48.965 [pool-1-thread-4] INFO  c.c.core.UnfiredFragmentCandidates - input for 403, 1
+19:21:49.102 [pool-1-thread-5] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:49.358 [pool-1-thread-3] INFO  com.crawljax.core.Crawler - Changing related inputs for 538 with 0  to 1 
+19:21:49.549 [pool-1-thread-3] INFO  com.crawljax.forms.FormHandler - Filling in: s
+19:21:49.859 [pool-1-thread-2] INFO  com.crawljax.core.Crawler - Changing related inputs for 402 with 0  to 1 
+19:21:49.917 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - Changing related inputs to worked inputs 1 for 415
+19:21:49.918 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 415 - Before 0
+19:21:49.918 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - event 415 - After 1
+19:21:49.918 [pool-1-thread-5] INFO  c.c.core.UnfiredFragmentCandidates - input for 415, 1

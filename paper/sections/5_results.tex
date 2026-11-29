@@ -115,9 +115,17 @@ demo text) are deterministic and reproduce perfectly. The LLM judge attached to 
 misreadings.
 
 \subsection{RQ5: Parallel Exploration}\label{sec:rq5}
-\todo{Shared frontier vs independent workers at equal tokens (duplicates -34\% to -48\%, p = 0.008, replicated over
-three harness versions, Conduit); held-out exploration per tester (above); tokens per step on PrestaShop
-3,307--4,238 vs BookStack about 2,300--2,974.}
+On Conduit, at four workers and an equal token budget, the shared frontier (B3v2) reached more abstract states than
+independent workers (B2: median 38 vs 32, $p = 0.024$, $\hat{A}_{12} = 0.96$) and repeated fewer actions (duplicate
+rate 37\% vs 56\%, $p = 0.008$), in fewer steps (124 vs 139, $p = 0.008$). Partitioning the application without
+sharing (B3v2-local) did not achieve this (states 38 vs 26, $p = 0.024$; duplicates 37\% vs 51\%, $p = 0.016$), so the
+gain comes from sharing what workers have done, not from dividing the work. Inside the full tester, removing the
+frontier (A-G1) raised duplicates from 32\% to 57\%, 28\% to 56\% and 31\% to 60\% in three successive harness
+versions ($p = 0.008$ each); the effect on states did not replicate, and the frontier did not change what was found
+(true findings per run 8 vs 11, $p = 0.42$, harness v3). Parallel exploration therefore makes a fixed budget less
+wasteful but, on its own, does not raise detection. On PrestaShop, B4 spent 3{,}307--4{,}238 tokens per step,
+against about 2{,}300--2{,}974 on BookStack, and took a median of 57 steps in its budget, so the held-out
+application's larger pages also shortened exploration.
 
 \subsection{RQ6: Real Defects}\label{sec:rq6}
 \todo{Table of previously unknown defects: Conduit \#196--\#199, BookStack \#6271--\#6273; PrestaShop candidates

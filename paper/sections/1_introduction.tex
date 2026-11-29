@@ -23,18 +23,20 @@ To explain misses rather than only count them, we follow every injected fault th
 page reached, did the fault fire, could a browser observe it, was any oracle armed on that page, was a finding raised,
 did it survive replay, and was it matched to the fault. The funnel turns a recall number into a diagnosis.
 
-\todo{Paragraph: headline results. On the development applications the rule-based tester found a median of 5 of 8
-(Conduit) and 6 of 13 (BookStack) reachable faults per run (Night 4, locked code). On the held-out application it found
-\todo{N} of 15, against \todo{B0, B3v2, Crawljax}; all pre-registered targets except \todo{H4?} were missed. The funnel
-shows the loss is mainly \todo{reach/trigger: B4 triggered 7 of 48 fault-runs in reps 1--3}, and precision fell from
-0.96--0.98 to \todo{N} because rules tuned on two applications misread a third (fuzzy search, sale prices, demo
-content).}
+On the development applications the locked rule-based tester found a median of 5 of 8 (Conduit) and 6 of 13
+(BookStack) reachable faults per run. On the held-out application it found none of 15 in any of five runs, and so
+did the crawler and the exploration-only LLM tester \todo{and Crawljax}; all four testable pre-registered targets
+were missed. The funnel shows two losses: 8 of the 15 faults were never triggered by any tester within the budget,
+and every triggered fault was missed by the rules, which instead raised 13.6 false alarms per run on the fault-free
+twin, every one of them reproducible. The rules had encoded conventions of the development applications (exact
+search, one price per product, real content) that the third application does not share.
 
-\todo{Paragraph: the second lesson, from the development history: oracles the LLM proposes test the effect of the
-agent's own action, so they miss content that is wrong on arrival (4 of 6 semantic faults on Conduit, 0 of 13 on
-BookStack); and replay proves that a finding reproduces, not that it is a bug.}
+Two further lessons come from the development history and the gate. Oracles that the LLM proposes test the effect
+of the agent's own action, so they miss content that is wrong on arrival: they caught 4 of 6 semantic faults on
+Conduit and 0 of 13 on BookStack. And replay proves that a finding reproduces, not that it is a bug: on the held-out
+application the gate confirmed 71 findings, all false alarms.
 
-Contributions \todo{finalise after the results}:
+Contributions:
 \begin{itemize}[leftmargin=*]
   \item a pre-registered held-out evaluation of specification-free web testers, with locked code, a fault list read only
   after the lock, and every target reported whether met or missed;
@@ -42,7 +44,7 @@ Contributions \todo{finalise after the results}:
   three applications;
   \item a cause analysis of why consistency rules and LLM-proposed checks that work on the development applications fail
   or misfire on an unseen one, and of what replay-based gating confirms and loses;
-  \item an open tester with parallel LLM explorers, a shared frontier (\todo{34--48\%} fewer duplicate actions), consistency
+  \item an open tester with parallel LLM explorers, a shared frontier (34--48\% fewer duplicate actions), consistency
   rules from a table of 163 fault families, and a replay gate, together with the full artifact;
   \item \todo{N} previously unknown defects reported to the maintainers of the subject applications.
 \end{itemize}

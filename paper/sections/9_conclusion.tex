@@ -1,2 +1,12 @@
+% AI draft (30 Nov 2026) for the author to rewrite.
 \section{Conclusion}\label{sec:conclusion}
-\todo{Write last.}
+We built a specification-free LLM web tester with parallel workers, consistency rules and a reproduce-before-report
+gate, developed it on two applications until it found most of their seeded faults with high precision, locked it,
+and tested it on a third application under a pre-registration. It found none of that application's faults, and
+neither did a crawler, an exploration-only LLM tester or Crawljax \todo{confirm after K7}. A recall funnel located
+the loss: most faults were never triggered within the budget, and the rules, which had encoded the development
+applications' conventions, missed the triggered ones and raised reproducible false alarms on the fault-free twin. The
+shared frontier reduced repeated work but not missed faults. We conclude that results on development applications
+say little about an unseen one, and we recommend pre-registered held-out applications, clean-twin runs and a recall
+funnel as standard parts of evaluating specification-free web testers. All code, runs, labels and the
+pre-registration are available (Data Availability).

@@ -78,7 +78,9 @@ application. Its fault list was not read until the harness was frozen (\S\ref{se
   \item[B3v2] parallel LLM explorers with the shared frontier and implicit oracles only (no consistency rules, no
   gate): the exploration of our system without its oracles.
   \item[B4] the full system: B3's exploration with the state graph, run memory, consistency rules and the gate.
-  \item[\todo{Crawljax}] an external, specification-free baseline~\cite{crawljax-tweb12}, at equal wall-clock budget.
+  \item[Crawljax] an external, specification-free crawler~\cite{crawljax-tweb12} (version 5.2.3, four browsers,
+  30 minutes, the same logins and start pages), run behind a proxy that injects the same client-side faults and records
+  the same implicit signals (server errors, uncaught page errors, console errors) and fault markers.
 \end{description}
 During development we also ran ablations without the frontier (A-G1) and without semantic oracles (A-G3); A-G2 needs
 no runs, because the gate does not change exploration: B4's raw candidates are its gate-off condition, compared
