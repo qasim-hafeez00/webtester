@@ -124,7 +124,9 @@ def main() -> None:
             if lab is None and s in lk:
                 lab, note = lk[s], "same signature labelled in another held-out run"
             if lab is None:
-                print(f"UNMATCHED {r.name} | {s[:100]} | {x['message'][:200]}".replace("\n", " "))
+                first = x.get("first") or {}  # Crawljax findings (K7) carry the proxy record instead of a message
+                msg = x.get("message") or first.get("msg") or first.get("url", "")
+                print(f"UNMATCHED {r.name} | {s[:100]} | {str(msg)[:200]}".replace("\n", " "))
                 continue
             n[lab] = n.get(lab, 0) + 1
             out.append(f"[{json.dumps(r.name)}.{json.dumps(s, ensure_ascii=False)}]\nlabel = "

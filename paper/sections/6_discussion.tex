@@ -1,8 +1,47 @@
-% Stub, Option B (D71): lessons, written after the results.
+% Option B (D71). AI draft (30 Nov 2026) for the author to rewrite; facts from sec:results and logs/decisions.md D73.
 \section{Discussion}\label{sec:discussion}
-\todo{Lessons: (1) development-app results overstate transfer: report a pre-registered held-out app; (2) on an unseen
-app the budget is spent before most faults fire, so exploration reach, not oracle strength, bounds recall first;
-(3) rules encode the development apps' conventions (exact search, single price, real content) and misfire where a
-third app differs, so a rule needs a precondition the page shows, not a convention; (4) LLM-proposed checks test the
-effect of the agent's own action, not content on arrival; (5) replay proves reproducibility, not correctness, and a time
-limit makes the gate lose true findings; (6) implications for tool builders and for evaluation practice.}
+
+\paragraph{Development results overstate transfer.}
+The same locked tester, at the same budget, found a median of five or six seeded faults per run on the two
+applications it was built on and none on the third. Every rule and threshold was frozen before PrestaShop was set up,
+and the hypotheses were registered before its fault list was read, so the gap is not a tuning artefact of the
+held-out run; it is the size of the development bias. A spec-free web tester evaluated only on the applications that
+shaped its checks reports a number that does not describe an unseen application. We recommend that such evaluations
+include at least one application set up and run under a pre-registration, and report its numbers next to the
+development ones, as Table~\ref{tab:transfer} does.
+
+\paragraph{On an unseen application, reach fails first.}
+Eight of fifteen reachable faults were never triggered by any tester. The benchmark's faults fire in specific states
+(a cart of exactly three items, a list sorted by price, an order in a given status); a crawler revisits fixed pages
+and an LLM explorer follows the flows it finds plausible, and neither reaches these states within 30 minutes. Recall
+is therefore bounded by exploration before any oracle is consulted. Better oracles alone cannot recover these faults;
+the tester needs either state-directed exploration (seeding the states that application types commonly get wrong)
+or a much larger budget.
+
+\paragraph{Rules encode conventions.}
+Where faults did fire, the rules missed them, and where nothing was wrong, the rules fired. Both have one cause: a
+rule that held on the development applications was a convention of those applications, not a property of web
+applications. Exact search, a single price per product, real content and one-step creation were true of Conduit and
+BookStack and false of the PrestaShop demo shop. A spec-free rule should therefore be armed only by a precondition
+the page itself shows (a search page that states it matches exactly, a single displayed price), not by the shape of
+the page. The development lock check measured precision on the same applications that defined the conventions and
+could not reveal this.
+
+\paragraph{Reproducible is not correct.}
+The evidence gate confirmed 71 findings on PrestaShop, all of them false alarms, because the misread behaviours are
+deterministic. Replay removes flaky noise, which is what it did on the development applications, but it does not
+judge whether the expectation behind a finding is right; the LLM judge, which was asked exactly that, still called
+most confirmed findings bugs. Reproduce-before-report is necessary for actionable reports but is no substitute for an
+oracle that knows the application.
+
+\paragraph{One clean run is worth many faulty ones.}
+The PS01 episode shows a hazard of evaluating with seeded faults alone: a finding that coincides with a fault's symptom
+is counted as a detection even if the check would fire on a correct application. Only the clean-twin runs exposed it.
+We recommend that every seeded-fault evaluation of an oracle include runs on the unmodified application and that a
+detection count only if its signature does not appear there.
+
+\paragraph{Implications.}
+For tool builders: measure reach separately from oracle quality (the funnel), arm rules by page-stated preconditions,
+and treat a clean run as part of the test. For evaluators: pre-register at least one held-out application, report
+development and held-out numbers together, and publish negative held-out results; without them the field cannot tell
+how much of a reported detection rate is the tool and how much is the benchmark it was tuned on.
