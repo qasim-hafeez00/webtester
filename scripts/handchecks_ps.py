@@ -207,8 +207,39 @@ def hc8(page, ev):
     ev["verdict_hint"] = ("reproduced" if out["empty"]["errors"] and out["spaces"]["success"] else "not reproduced")
 
 
+def hc9(page, ev):
+    bad = []
+    page.on("console", lambda m: bad.append(m.text[:200]) if m.type == "error" else None)
+    page.on("response", lambda r: ev.setdefault("html_answers_to_xhr", []).append(r.url[:200])
+            if r.request.resource_type in ("xhr", "fetch") and "text/html" in (r.headers.get("content-type") or "")
+            else None)
+    page.goto(f"{BASE}/")
+    page.wait_for_timeout(5000)
+    ev["guest_console_errors"] = list(bad)
+    bad.clear()
+    buyer_login(page)
+    page.goto(f"{BASE}/")
+    page.wait_for_timeout(5000)
+    ev["buyer_console_errors"] = list(bad)
+    ev["verdict_hint"] = "reproduced" if any("not valid JSON" in e for e in ev["guest_console_errors"]
+                                             + ev["buyer_console_errors"]) else "not reproduced"
+
+
+def hc10(page, ev):
+    from urllib.parse import quote
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    u = f"{BASE}/password-recovery"
+    for _ in range(3):
+        u = f"{BASE}/login?back=" + quote(u, safe="")
+        page.goto(u)
+        page.wait_for_timeout(2000)
+    ev["errors"] = errors
+    ev["verdict_hint"] = "reproduced" if any("reading 'label'" in e for e in errors) else "not reproduced"
+
+
 CHECKS = {"HC1": hc1, "HC2": hc2, "HC3": hc3, "HC4a": lambda p, e: hc4(p, e, False),
-          "HC4b": lambda p, e: hc4(p, e, True), "HC5": hc5, "HC6": hc6, "HC7": hc7, "HC8": hc8}
+          "HC4b": lambda p, e: hc4(p, e, True), "HC5": hc5, "HC6": hc6, "HC7": hc7, "HC8": hc8, "HC9": hc9, "HC10": hc10}
 
 
 def main() -> None:
