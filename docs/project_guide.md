@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status as of** | 3 Nov 2026 |
+| **Status as of** | 30 Nov 2026 |
 | **Harness version** | **v5.0 locked 3 Nov 2026, tag `v5.0`** (branch `phase2-harness-v4`, code hash `b63ea788`, D62-D64, §7.10); v4 locked at commit `540887e` |
 | **Experiments done** | Phase 1 (B0 vs B1), G1 (B2, B3 v1, B3 v2), G2/G3 on Conduit (harness v1, v2, v3), BookStack held-out (v3), v4 development resweeps and pilots, Night 3 (v4 on Conduit and BookStack, labelled), v5 development resweeps of Night 3 on both apps (complete, labelled) |
 | **Latest** | v5 resweeps (28 Oct), v4 → v5 on the same recorded runs: BookStack faults per run median 3 → 6 of 13, precision 51% → 95%, clean-app false alarms 4.0 → 0.6 per run; Conduit 5 → 6 of 8 (F08 now found), 85% → 99%, 2.8 → 0.4 (§11.8). Fault-family table (163 families, D56-D57) and a v5 plan by recall stage with an evidence layer (D58, `docs/v5_plan.md`) |
@@ -15,6 +15,7 @@ This is a living document. It explains the whole project, from the idea to the c
 
 | Date | Change | Sections |
 |---|---|---|
+| 30 Nov 2026 | PrestaShop held-out finished and evaluated (D73): no tester found any of the 15 reachable faults; targets H1-H4 missed, H5 not computable; the PS01 'detections' relabelled after the clean shop showed the same finding (I109); Crawljax baseline built and running (D70a-b); framing ISSTA Option B (D71); paper results, discussion, abstract drafted | header, 7.12, 14 |
 | 27 Nov 2026 | Night 4 completed on v5.0 (5 valid runs per app; BookStack 6 of 13 faults per run vs 2 for v4, p = 0.008); v5.0.1 locked (I98 crash fix, per-role logins); PrestaShop set up as the held-out app, its faults read only after the lock (16 faults, 15 reachable); D51 pre-registration signed; held-out runs started; 7 real bugs reported upstream (Conduit 4, BookStack 3); scope cut for ISSTA (D66); Crawljax baseline written; first AI draft of the paper's stable sections (author to rewrite). New §7.11, §11.9 filled; §13, §14 updated | header, 7.11, 11.9, 13, 14 |
 | 3 Nov 2026 | v5.0 locked (D63-D64): live pilots, the causes of the faults they reached but did not report, four rule changes and one new rule each (R19r, R22h), one noisy rule left out (R71), the lock re-measured. Conduit now finds all 8 of its reachable faults in the recorded runs; BookStack stays at 8 of 13; precision 98-99%. New §7.10 | header, 7.10 |
 | 29 Oct 2026 | Preparing the v5.0 lock (D62): a script that checks the lock criteria; a test case on a faulty and a clean app for every rule (27 added; only the login and second-account checks wait for the replay); 7 more bugs found and fixed; a replay of the recorded runs with every v5 rule started as a pilot; a checklist of what is left. New §7.9 | header, 7.9, generated parts |
@@ -783,6 +784,40 @@ noisy rule and four faults that the agent triggered without any rule reporting t
 - **Paper draft** (`paper/`): at the author's request, the assistant wrote a first draft of the sections that do not
   depend on the held-out result (motivating example, approach, evaluation design, related work, threats); the author
   rewrites the whole paper.
+
+### 7.12 The held-out result and the Crawljax baseline (27-30 Nov)
+- **Runs.** All 20 pre-registered PrestaShop runs are valid: B0, B3v2 and B4 five times each on the shop with all
+  faults on, and B4 five times on the fault-free shop (same code, 4 workers, 190k tokens, 30 minutes). Six runs were
+  invalid and re-run: one B4 run that stalled, four tries of B0 rep 4 (browsers crashing on low memory, a run that
+  wrote no result, Playwright's browsers deleted by another program, the queue dying with the assistant's session;
+  I101-I105), and one clean-shop run that hit a daily key quota, after which the key was switched for another of the
+  same model (D72).
+- **Result (D73, `logs/experiments/heldout_eval_d51.md`).** No tester found any of the 15 reachable faults in any
+  run. The four testable targets were all missed: B4 did not beat B0 or B3v2 (all zero), found 0% (target 30%), none of
+  its 32 distinct issues was real (target 80%), and it raised 13.6 false alarms per run on the fault-free shop (target
+  at most 1.0). The fifth target (the gate's recall loss) cannot be computed without a true detection.
+- **Where the faults were lost** (`logs/experiments/heldout_tables.md`). 8 of the 15 faults were never triggered by any
+  tester: each needs a particular state (a cart of exactly three items, a list sorted by price, an order in a given
+  status) that 30 minutes of exploration did not reach. The 7 that were triggered were missed by every rule.
+- **Why the rules misfired.** They had learned the conventions of the two development apps: R05 expects no results
+  for a made-up word, but the shop's search is fuzzy (22 of 74 clean-shop false alarms); demo text in Lorem ipsum,
+  a sale price beside the struck-out one, a carrier wizard whose item exists only after its last step, an address
+  form that clears the state when the country changes. The gate confirmed these, because they reproduce every time.
+- **One label corrected (I109).** Three B4 findings ("the added item is missing from the cart") had been counted as
+  detections of PS01, a fault that removes the last cart line. The same finding then appeared on the fault-free
+  shop: the rule compared the whole product card (badges and prices) with the cart, which shows only the name. By the
+  labelling rule (a finding that would also occur on a correct app is not a detection), the three were relabelled
+  as the tool's own error. The episode is reported in the paper.
+- **Crawljax baseline (D70-D70b, K7).** Crawljax 5.2.3 runs in a container behind a proxy that injects the same
+  faults, blocks other origins as our harness does, and serves a start page linking each role's start page. Built and
+  smoke-tested on 29 Nov; its queue (5 runs per app) lost a run to a Docker crash (I111) and ten hours to a process
+  stop while the laptop was on battery (I112), and was relaunched at 23:55.
+- **Paper.** Framing fixed as an empirical study (ISSTA Option B, D71). The results, discussion, abstract, threats and
+  conclusion are drafted from the evaluation outputs for the author to rewrite; Crawljax numbers and the real-defect
+  count are still open.
+- **Open for the author.** Hand checks HC1-HC8 on the fault-free shop (`docs/heldout_handchecks.md`); the blind sample
+  of 50 labels (`logs/experiments/label_check_heldout.toml`, then `python scripts/blind_sample_heldout.py --kappa`); a
+  second rater; rewriting the paper.
 
 ## 8. Code reference
 
