@@ -18,6 +18,10 @@ from label_n4 import RULES as N4_RULES  # noqa: E402
 
 P = ROOT / "logs/experiments/finding_labels.toml"
 RULES: list = [  # (app, pattern on the signature, label, note); first match wins; filled from the runs' evidence
+    ("bookstack", r"^http_5xx\|GET /opensearch\.xml\|500$",
+     "env: the benchmark image's PHP has short_open_tag on, so the '<?xml' line of BookStack's opensearch template is "
+     "parsed as PHP and the description answers 500",
+     "laravel.log: syntax error, unexpected identifier 'version' in misc/opensearch.blade.php; php short_open_tag = 1"),
 ]
 
 
