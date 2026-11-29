@@ -54,6 +54,7 @@ try:
 except OSError as e:
     INJECT_BODY, INJECT_ERR = b"", f"{INJECT_JS}: {e}"
 _HEAD = re.compile(r"<head(\s[^>]*)?>", re.I)
+_NONCE = re.compile(r"'nonce-([A-Za-z0-9+/=_-]+)'")
 
 
 def _log(rec: dict) -> None:
@@ -99,7 +100,13 @@ class Inject:
         if "text/html" in resp.headers.get("content-type", "") and resp.status_code < 400:
             text = resp.get_text(strict=False)
             if text and _HEAD.search(text):
-                resp.set_text(_HEAD.sub(lambda m: m.group(0) + PRELUDE + TAG, text, count=1))
+                # D70d: a page whose Content-Security-Policy allows only nonced scripts (BookStack: script-src
+                # 'nonce-...' 'strict-dynamic') would block our tags; give them the page's own nonce, so they run as
+                # the harness's Playwright init script does (CSP does not apply to init scripts)
+                m = _NONCE.search(resp.headers.get("content-security-policy", ""))
+                nonce = f' nonce="{m.group(1)}"' if m else ""
+                inject = PRELUDE.replace("<script>", f"<script{nonce}>", 1) + TAG.replace("<script ", f"<script{nonce} ", 1)
+                resp.set_text(_HEAD.sub(lambda mm: mm.group(0) + inject, text, count=1))
 
 
 addons = [Inject()]

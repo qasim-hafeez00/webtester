@@ -790,3 +790,7 @@ note = "Crawljax K7, BookStack: the crawl ended after 0.6 min with 1 state: Craw
 ["20261130-024002_bookstack_crawljax_n4_cjrep5"]
 status = "invalid"
 note = "Crawljax K7, BookStack: the crawl ended after 0.6 min with 1 state: Crawljax's DOM serializer rejected BookStack's option:... attributes as an undeclared XML namespace (D70c). The run was marked healthy because an early Exhausted exit was accepted; run_crawljax.py now flags such crawls. Re-run after the fix."
+
+["20261130-030221_bookstack_crawljax_n4_cjrep1"]
+status = "invalid"
+note = "Crawljax K7, BookStack rep 1 after D70c: stopped by hand 3 min in (no summary): BookStack's CSP (nonce + strict-dynamic) blocked the proxy's injected scripts, so no faults ran (D70d). Re-run."
