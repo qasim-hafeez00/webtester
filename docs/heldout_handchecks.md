@@ -15,3 +15,20 @@ is relabelled `new: <what>` (and checked against PrestaShop's tracker for a dupl
 | HC6 | page_error, b0 psrep1-3 | JS error "Cannot read properties of undefined (reading 'data')" on Stats > Newsletter | Open AdminStats module=statsnewsletter with the console open | pending |
 | HC7 | R64, b4 psrep4 (gate 3/3) | Product page: after clicking the 'Product Details' tab, the 'Description' tab still reports selected (aria) while its panel is hidden | Product page, click 'Product Details', inspect the 'Description' tab's `aria-selected` and `.active` | pending |
 | HC8 | R17, b4 psclean2-4 (psclean2 gate-confirmed) | Back office Attributes: an attribute group or value name of only spaces is accepted (an empty one is rejected) | Catalog > Attributes & Features > Add new attribute, Name '   ', Public name 'x', Save; then Add new value with Value '   ' | pending |
+
+## Scripted evidence, 30 Nov 00:29-00:37 (`scripts/handchecks_ps.py`, logs/experiments/handchecks/)
+
+Run against the shop while Crawljax rep 2 was crawling it; the shop's faults are client-side (injected only by the
+harness or the Crawljax proxy), so a direct browser sees the fault-free shop. Accounts seller02 and buyer01, which
+Crawljax does not use. To be confirmed by the author from the screenshots and report.json.
+
+| Check | Scripted result | Evidence | Proposed label |
+|---|---|---|---|
+| HC1 | reproduced: the carrier wizard shows "Current size: undefined." under the logo upload | 20261130-003001/HC1.png | `new: carrier wizard shows 'Current size: undefined' for the logo` |
+| HC2 | reproduced: empty name rejected ("The name field is required."), a name of three spaces accepted, wizard advances | 20261130-003104/HC2_*.png | `new: carrier wizard accepts a name of only spaces` |
+| HC3 | reproduced: '%' returns 46 results (all 8 categories, 19 products, 19 customers), none containing '%' | 20261130-003001/HC3.png | `new: back-office search treats '%' as a wildcard` |
+| HC4 | outside origins blocked: 3 loading indicators after 40 s; allowed: 0 | 20261130-003104/HC4a.png, HC4b.png | `harness: dashboard widgets wait for an outside origin the sandbox blocks` |
+| HC5 | not yet run (the State list appears only after United States is chosen; script fixed) | - | pending (end of the Crawljax queue) |
+| HC6 | reproduced: "Cannot read properties of undefined (reading 'data')" on Stats > Newsletter | 20261130-003001/HC6.png | `new: Stats > Newsletter throws a JS error` |
+| HC7 | reproduced: after 'Product Details' is clicked, 'Description' keeps aria-selected="true" while its panel is hidden | 20261130-002928/HC7.png | `new: product tabs keep aria-selected on the tab that was left` |
+| HC8 | not yet run (writes attribute groups Crawljax's seller would see) | - | pending (end of the Crawljax queue) |
