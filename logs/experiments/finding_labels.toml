@@ -4230,3 +4230,7 @@ by = "claude"
 ["20261130-032014_bookstack_crawljax_n4_cjrep3"."page_error|unhandled rejection: Bad Gateway"]
 label = "harness: the baseline's proxy answered 502 itself (upstream connection error); no 5xx from the app was logged"  # the proxy logs every app answer >= 500; none at that moment, so the 502 came from mitmproxy | Crawljax K7
 by = "claude"
+
+["20261130-032251_bookstack_crawljax_n4_cjrep4"."http_5xx|GET /opensearch.xml|500"]
+label = "env: the benchmark image's PHP has short_open_tag on, so the '<?xml' line of BookStack's opensearch template is parsed as PHP and the description answers 500"  # laravel.log: syntax error, unexpected identifier 'version' in misc/opensearch.blade.php; php short_open_tag = 1 | Crawljax K7
+by = "claude"
