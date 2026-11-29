@@ -3818,3 +3818,303 @@ by = "claude"
 ["20261129-034248_prestashop_b0_n4_psrep5"."page_error|Cannot read properties of undefined (reading <s>)"]
 label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
 by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R20d|/women/*#/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R54|/webtestpilot/*?controller&token|spinner|panel widget loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R23|/women/*#/*|recall|/*"]
+label = "fp"  # the item ('Forecast 2026', 'Orders') was shown in the back office; the shop's catalogue search does not cover it | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R23m|/webtestpilot/*?controller&token|wildcard|%"]
+label = "fp"  # hand check pending (HC3): back-office search for '%' returns unrelated results | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R23|/women/*#/*|recall|/webtestpilot/*/sell/orders"]
+label = "fp"  # the item ('Forecast 2026', 'Orders') was shown in the back office; the shop's catalogue search does not cover it | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R64|/women/*#/*|tabpanel|description"]
+label = "fp"  # hand check pending (HC7): product page tab reported selected with its panel hidden after another tab is clicked | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
+label = "fp"  # hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/login|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R17|/webtestpilot/*?controller&token|blank|name"]
+label = "fp"  # hand check pending (HC2): carrier wizard accepts a name of only spaces | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R20d|/women/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/women/*|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-042119_prestashop_b4_n4_psrep5"."consistency|I-create|/webtestpilot/*?controller&token|express z9"]
+label = "fp"  # the carrier wizard is multi-step: the carrier exists only after its last step, which the worker did not reach | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R40|/|child|/password-recovery"]
+label = "fp"  # the breadcrumb's 'Home' is the site root, not a listing that must link every page | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R21s|/address|choice|state"]
+label = "fp"  # hand check pending (HC5): address form State reads 'Please choose' after saving 'New York' (as on /order) | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R05|/addresses|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R05|/login|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-045719_prestashop_b4_n4_psclean1"."consistency|R05|/registration|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R20d|/women/*#/*|price"]
+label = "fp"  # the product is on sale (-20%): structured data gives the sale price, the page shows both; the struck-out regular price was read (23.90 x 0.8 = 19.12, 35.90 x 0.8 = 28.72) | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R54|/webtestpilot/*?controller&token|spinner|panel widget loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R23m|/webtestpilot/*?controller&token|wildcard|%"]
+label = "fp"  # hand check pending (HC3): back-office search for '%' returns unrelated results | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R17|/women/*#/*|empty|quantity"]
+label = "fp"  # the product page's Quantity field is a count, not a name; an empty value is not an item without a name | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R10|/address| add first address"]
+label = "fp"  # 'Add first address' opens 'New address', 'Information' opens 'Your personal information': same page, other words | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R64|/women/*#/*|tabpanel|description"]
+label = "fp"  # hand check pending (HC7): product page tab reported selected with its panel hidden after another tab is clicked | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R21s|/address|choice|state"]
+label = "fp"  # hand check pending (HC5): address form State reads 'Please choose' after saving 'New York' (as on /order) | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R10|/webtestpilot/*?addattribute_group&controller&token|size"]
+label = "harness: R10 gave the click on 'Add new attribute' / 'Add new value' the text of another link ('Size')"  # the trail's clicked element is the 'Add new ...' link, whose page title matches it | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R10|/identity| information"]
+label = "fp"  # 'Add first address' opens 'New address', 'Information' opens 'Your personal information': same page, other words | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R05|/identity|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R17|/webtestpilot/*?conf&controller&id_attribute_group&token|blank|name_1"]
+label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R54|/webtestpilot/*?controller&token|spinner|panel widget loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R10|/search?controller&order&s|relevance"]
+label = "fp"  # the 'Relevance' sort link opens the search results by design | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R05|/search?controller&order&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R10|/address| add first address"]
+label = "fp"  # 'Add first address' opens 'New address', 'Information' opens 'Your personal information': same page, other words | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R10|/webtestpilot/*?addattribute_group&controller&token|size"]
+label = "harness: R10 gave the click on 'Add new attribute' / 'Add new value' the text of another link ('Size')"  # the trail's clicked element is the 'Add new ...' link, whose page title matches it | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R21s|/address|choice|state"]
+label = "fp"  # hand check pending (HC5): address form State reads 'Please choose' after saving 'New York' (as on /order) | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R17|/webtestpilot/*?conf&controller&id_attribute_group&token|blank|name_1"]
+label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R20|/stationery/*#/*|name|/<n>-paper_type-ruled"]
+label = "harness: R20 keyed two notebooks by their shared variant fragment ('/<n>-paper_type-ruled'), so two products were read as one"  # the click was on 'Brown Bear Notebook' itself; 'Mountain Fox Notebook' is another product | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R05|/stationery/*#/*|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R10|/identity| information"]
+label = "fp"  # 'Add first address' opens 'New address', 'Information' opens 'Your personal information': same page, other words | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R05|/identity|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|G2|/webtestpilot/*?conf&controller&id_attribute_group&token|tab: orders (<n>)|+testattr01 <n>"]
+label = "fp"  # 'TestAttr01' is a value a worker typed (probe value): another worker created it between the two loads | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R10|/webtestpilot/*?controller&id_attribute_group&token&updateattribute|size"]
+label = "harness: R10 gave the click on 'Add new attribute' / 'Add new value' the text of another link ('Size')"  # the trail's clicked element is the 'Add new ...' link, whose page title matches it | held-out
+by = "claude"
+
+["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R17|/webtestpilot/*?conf&controller&token|blank|name_1"]
+label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R01x|/|placeholder|lorem ipsum"]
+label = "fp"  # the benchmark's demo content (slider, custom text block) is Lorem ipsum: seeded content, not a template leak | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R05|/search?controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R61|/|typeahead|/"]
+label = "fp"  # the text read as suggestions is the home page slider and custom text block, not the search dropdown | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R05|/login?back|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R62|/search?controller&s|replay|/search?controller&s"]
+label = "fp"  # unverified (gate time limit): order of fuzzy search results across loads; no fault touches search order | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R10|/search?controller&order&s|relevance"]
+label = "fp"  # the 'Relevance' sort link opens the search results by design | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R05|/search?controller&order&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R54|/webtestpilot/*?controller&token|spinner|loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R54|/webtestpilot/*?controller&token|spinner|panel widget loading"]
+label = "fp"  # hand check pending (HC4): dashboard widget loading indicator stays (may be the blocked outside fetch) | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R10|/address| add first address"]
+label = "fp"  # 'Add first address' opens 'New address', 'Information' opens 'Your personal information': same page, other words | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R10|/webtestpilot/*?addattribute_group&controller&token|size"]
+label = "harness: R10 gave the click on 'Add new attribute' / 'Add new value' the text of another link ('Size')"  # the trail's clicked element is the 'Add new ...' link, whose page title matches it | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R21s|/address|choice|state"]
+label = "fp"  # hand check pending (HC5): address form State reads 'Please choose' after saving 'New York' (as on /order) | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R05|/search? 1234567890 long query string test&controller&s|phantom"]
+label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns near matches for a made-up word by design | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R17|/webtestpilot/*?conf&controller&id_attribute_group&token|blank|name_1"]
+label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+by = "claude"
+
+["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
+label = "fp"  # hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload | held-out
+by = "claude"

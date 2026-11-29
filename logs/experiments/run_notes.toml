@@ -750,3 +750,7 @@ note = "Held-out (D51), B0 rep 4, fifth try: healthy, all 4 workers stopped at m
 ["20261129-034248_prestashop_b0_n4_psrep5"]
 status = "valid"
 note = "Held-out (D51), B0 rep 5: healthy, all 4 workers stopped at max_minutes; 448 steps. The Crawljax compile ran only in its first minute (cancelled at 03:43:45 to keep B0 free of build load, D70a)."
+
+["20261129-071341_prestashop_b4_n4_psclean5"]
+status = "invalid"
+note = "Held-out (D51), B4 on the clean shop, rep 5: the Gemini daily quota ran out at step 22 (20 LLM failures, 429 'exceeded your current quota'); unhealthy, the batch stopped. A genuine quota stop, not the I101 misreading. Re-run after the 29 Nov 12:00 reset (queue window 2)."

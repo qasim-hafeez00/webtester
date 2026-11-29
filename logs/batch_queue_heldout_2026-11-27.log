@@ -603,3 +603,392 @@ up at http://127.0.0.1:4400 with faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05'
 healthy at http://127.0.0.1:4400; faults: ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
 === batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
 === b0 n=4 psrep4 ===
+run finished in 32.4 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-023856_prestashop_b0_n4_psrep4
+  run_id                   20261129-023856_prestashop_b0_n4_psrep4
+  agent                    b0
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_minutes', 'w2:max_minutes', 'w3:max_minutes', 'w4:max_minutes']
+  steps                    482
+  wall_minutes             31.01
+  unique_states            112
+  unique_routes            3
+  actions                  410
+  duplicate_action_rate    0.4683
+  failed_action_rate       0.0244
+  findings                 4
+  findings_by_kind         {'page_error': 1, 'console_error': 2, 'http_5xx': 1}
+  llm_calls                0
+  llm_retries              0
+  policy_errors            0
+  tokens_total             0
+  tokens_per_step          0.0
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b3v2 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
+=== b3v2 n=4 psrep4 ===
+run finished in 7.8 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-031147_prestashop_b3v2_n4_psrep4
+  run_id                   20261129-031147_prestashop_b3v2_n4_psrep4
+  agent                    b3v2
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    56
+  wall_minutes             7.54
+  unique_states            17
+  unique_routes            5
+  actions                  81
+  duplicate_action_rate    0.3457
+  failed_action_rate       0.037
+  findings                 0
+  findings_by_kind         {}
+  llm_calls                56
+  llm_retries              0
+  policy_errors            0
+  tokens_total             204775
+  tokens_per_step          3656.7
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psrep
+=== b4 n=4 psrep4 ===
+run finished in 22.7 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-031952_prestashop_b4_n4_psrep4
+  run_id                   20261129-031952_prestashop_b4_n4_psrep4
+  agent                    b4
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    59
+  wall_minutes             6.76
+  unique_states            20
+  unique_routes            9
+  actions                  96
+  duplicate_action_rate    0.3021
+  failed_action_rate       0.0312
+  findings                 9
+  findings_by_kind         {'consistency': 9}
+  llm_calls                59
+  llm_retries              0
+  policy_errors            0
+  tokens_total             205798
+  tokens_per_step          3488.1
+  checks                   {'proposed': 1, 'pass': 1, 'violated': 0, 'inconclusive': 0, 'skipped': 0}
+  gate                     {'candidates': 9, 'confirmed': 8, 'rejected': 1, 'replays': 25, 'minutes': 11.51, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 8, 'judge_tokens': 2887, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       8
+  judge_verdicts           {'wrong_expectation': 2, 'bug': 6}
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b0 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 5 --label psrep
+=== b0 n=4 psrep5 ===
+run finished in 31.2 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-034248_prestashop_b0_n4_psrep5
+  run_id                   20261129-034248_prestashop_b0_n4_psrep5
+  agent                    b0
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_minutes', 'w2:max_minutes', 'w3:max_minutes', 'w4:max_minutes']
+  steps                    448
+  wall_minutes             30.12
+  unique_states            94
+  unique_routes            3
+  actions                  379
+  duplicate_action_rate    0.4855
+  failed_action_rate       0.0
+  findings                 1
+  findings_by_kind         {'page_error': 1}
+  llm_calls                0
+  llm_retries              0
+  policy_errors            0
+  tokens_total             0
+  tokens_per_step          0.0
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b3v2 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 5 --label psrep
+=== b3v2 n=4 psrep5 ===
+run finished in 6.7 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-041410_prestashop_b3v2_n4_psrep5
+  run_id                   20261129-041410_prestashop_b3v2_n4_psrep5
+  agent                    b3v2
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    58
+  wall_minutes             6.52
+  unique_states            23
+  unique_routes            10
+  actions                  86
+  duplicate_action_rate    0.2558
+  failed_action_rate       0.0698
+  findings                 0
+  findings_by_kind         {}
+  llm_calls                58
+  llm_retries              0
+  policy_errors            0
+  tokens_total             202886
+  tokens_per_step          3498.0
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 5 --label psrep
+=== b4 n=4 psrep5 ===
+run finished in 35.5 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-042119_prestashop_b4_n4_psrep5
+  run_id                   20261129-042119_prestashop_b4_n4_psrep5
+  agent                    b4
+  workers                  4
+  faults                   ['PS01', 'PS02', 'PS03', 'PS04', 'PS05', 'PS06', 'PS07', 'PS08', 'PS09', 'PS10', 'PS11', 'PS12', 'PS13', 'PS14', 'PS15', 'PS16']
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    51
+  wall_minutes             6.47
+  unique_states            21
+  unique_routes            7
+  actions                  97
+  duplicate_action_rate    0.2165
+  failed_action_rate       0.1443
+  findings                 16
+  findings_by_kind         {'consistency': 16}
+  llm_calls                51
+  llm_retries              0
+  policy_errors            0
+  tokens_total             205536
+  tokens_per_step          4030.1
+  gate                     {'candidates': 16, 'flaky': 1, 'confirmed': 5, 'unverified': 10, 'replays': 28, 'minutes': 21.1, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 6, 'judge_tokens': 2323, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       5
+  judge_verdicts           {'bug': 6}
+  fault PS01   missed    (missing-element)
+  fault PS02   missed    (missing-element)
+  fault PS03   missed    (missing-element)
+  fault PS04   missed    (missing-element)
+  fault PS05   missed    (data)
+  fault PS06   missed    (data)
+  fault PS07   missed    (data)
+  fault PS08   missed    (data)
+  fault PS09   missed    (data)
+  fault PS10   missed    (missing-element)
+  fault PS11   missed    (data)
+  fault PS12   missed    (data)
+  fault PS13   missed    (data)
+  fault PS14   missed    (missing-element)
+  fault PS15   missed    (data)
+  fault PS16   missed    (missing-element)
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+2026-11-29 04:57 queue done
+up at http://127.0.0.1:4400 with faults: none
+2026-11-29 04:57 window 1: 5 run(s) left
+04:57 probe: OK
+healthy at http://127.0.0.1:4400; faults: none
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 1 --label psclean
+=== b4 n=4 psclean1 ===
+run finished in 29.2 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-045719_prestashop_b4_n4_psclean1
+  run_id                   20261129-045719_prestashop_b4_n4_psclean1
+  agent                    b4
+  workers                  4
+  faults                   []
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    54
+  wall_minutes             6.83
+  unique_states            23
+  unique_routes            10
+  actions                  83
+  duplicate_action_rate    0.2771
+  failed_action_rate       0.012
+  findings                 9
+  findings_by_kind         {'consistency': 9}
+  llm_calls                55
+  llm_retries              0
+  policy_errors            0
+  tokens_total             204801
+  tokens_per_step          3792.6
+  gate                     {'candidates': 9, 'confirmed': 7, 'rejected': 2, 'replays': 33, 'minutes': 18.34, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 7, 'judge_tokens': 2369, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       7
+  judge_verdicts           {'bug': 6, 'wrong_expectation': 1}
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 2 --label psclean
+=== b4 n=4 psclean2 ===
+run finished in 35.8 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-052642_prestashop_b4_n4_psclean2
+  run_id                   20261129-052642_prestashop_b4_n4_psclean2
+  agent                    b4
+  workers                  4
+  faults                   []
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    50
+  wall_minutes             6.79
+  unique_states            21
+  unique_routes            12
+  actions                  84
+  duplicate_action_rate    0.2143
+  failed_action_rate       0.0357
+  findings                 16
+  findings_by_kind         {'consistency': 16}
+  llm_calls                51
+  llm_retries              5
+  policy_errors            0
+  tokens_total             207324
+  tokens_per_step          4146.5
+  gate                     {'candidates': 16, 'confirmed': 6, 'rejected': 2, 'unverified': 8, 'replays': 27, 'minutes': 23.86, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 6, 'judge_tokens': 2122, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       6
+  judge_verdicts           {'bug': 5, 'wrong_expectation': 1}
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 3 --label psclean
+=== b4 n=4 psclean3 ===
+run finished in 35.4 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-060240_prestashop_b4_n4_psclean3
+  run_id                   20261129-060240_prestashop_b4_n4_psclean3
+  agent                    b4
+  workers                  4
+  faults                   []
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    49
+  wall_minutes             6.15
+  unique_states            23
+  unique_routes            14
+  actions                  67
+  duplicate_action_rate    0.194
+  failed_action_rate       0.0149
+  findings                 19
+  findings_by_kind         {'consistency': 19}
+  llm_calls                50
+  llm_retries              0
+  policy_errors            0
+  tokens_total             207660
+  tokens_per_step          4238.0
+  gate                     {'candidates': 19, 'confirmed': 7, 'rejected': 2, 'unverified': 10, 'replays': 30, 'minutes': 22.86, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 7, 'judge_tokens': 2550, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       7
+  judge_verdicts           {'bug': 5, 'wrong_expectation': 2}
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 4 --label psclean
+=== b4 n=4 psclean4 ===
+run finished in 35.1 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-063825_prestashop_b4_n4_psclean4
+  run_id                   20261129-063825_prestashop_b4_n4_psclean4
+  agent                    b4
+  workers                  4
+  faults                   []
+  stop_reason              ['w1:max_tokens', 'w2:max_tokens', 'w3:max_tokens', 'w4:max_tokens']
+  steps                    50
+  wall_minutes             5.86
+  unique_states            22
+  unique_routes            12
+  actions                  69
+  duplicate_action_rate    0.2464
+  failed_action_rate       0.0
+  findings                 15
+  findings_by_kind         {'consistency': 15}
+  llm_calls                51
+  llm_retries              1
+  policy_errors            0
+  tokens_total             205975
+  tokens_per_step          4119.5
+  gate                     {'candidates': 15, 'confirmed': 8, 'unverified': 7, 'replays': 29, 'minutes': 22.89, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 8, 'judge_tokens': 2935, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       8
+  judge_verdicts           {'bug': 5, 'wrong_expectation': 3}
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+batch done, 0 failed run(s)
+=== batch: --config configs/prestashop.toml --agents b4 --workers 4 --tokens 190000 --minutes 30 --reps 1 --start 5 --label psclean
+=== b4 n=4 psclean5 ===
+run finished in 26.5 min -> C:\Users\Seraphindra\Desktop\agenticproject\runs\20261129-071341_prestashop_b4_n4_psclean5
+  run_id                   20261129-071341_prestashop_b4_n4_psclean5
+  agent                    b4
+  workers                  4
+  faults                   []
+  stop_reason              ['w1:policy_unavailable', 'w2:policy_unavailable', 'w3:policy_unavailable', 'w4:policy_unavailable']
+  steps                    22
+  wall_minutes             4.19
+  unique_states            11
+  unique_routes            7
+  actions                  33
+  duplicate_action_rate    0.2121
+  failed_action_rate       0.0
+  findings                 3
+  findings_by_kind         {'consistency': 3}
+  llm_calls                22
+  llm_retries              11
+  policy_errors            20
+  tokens_total             68286
+  tokens_per_step          3103.9
+  gate                     {'candidates': 3, 'confirmed': 2, 'rejected': 1, 'replays': 7, 'minutes': 4.38, 'k': 3, 'windows': [1, 4, 0], 'judge_calls': 0, 'judge_tokens': 0, 'engines': [], 'engine_specific': 0}
+  findings_confirmed       2
+  judge_verdicts           {'error': 2}
+unhealthy run (b4 n=4 psclean5), stopping the batch
+wrote C:\Users\Seraphindra\Desktop\agenticproject\logs\experiments\run_registry.md
+2026-11-29 07:40 window 2: 1 run(s) left
+waiting 264 min for the quota reset
+12:05 probe: ERR LLM call failed after 7 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error
+12:18 probe: ERR LLM call failed after 7 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error

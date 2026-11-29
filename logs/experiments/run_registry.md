@@ -205,3 +205,14 @@ Only runs marked **valid** count towards reported results.
 | `20261127-043250_prestashop_b3v2_n4_psrep3` | unreviewed | ok | B3v2 | 4 | 16 | 6.58 | 56 | 24 | 7 | 29% | 0 | 0/16 | 199641 |  |
 | `20261127-044001_prestashop_b4_n4_psrep3` | unreviewed | ok | B4 | 4 | 16 | 7.07 | 60 | 26 | 11 | 23% | 12 (8 conf.) | 0/16 | 205204 |  |
 | `20261127-051518_prestashop_b0_n4_psrep4` | invalid | ⚠ early stop | B0 | 4 | 16 | 23.76 | 387 | 84 | 3 | 50% | 5 | 0/16 | 0 | Held-out (D51), B0 rep 4: unhealthy, all 4 workers crashed together (TargetClosedError) when Windows ran low on virtual memory at 05:39 (I102). Environment failure; re-run under the protocol; queue relaunched 05:44. |
+| `20261129-023856_prestashop_b0_n4_psrep4` | valid | ok | B0 | 4 | 16 | 31.01 | 482 | 112 | 3 | 47% | 4 | 0/16 | 0 | Held-out (D51), B0 rep 4, fifth try: healthy, all 4 workers stopped at max_minutes; 482 steps, 112 states. Ran beside the Crawljax image pulls (docker pull, network-bound, from 02:48; D70a). Steps below reps 1-3 (573, 706, 681), but rep 5 without that load had 448, so the pulls do not explain it; B0's step count varies with the crawl path. |
+| `20261129-031147_prestashop_b3v2_n4_psrep4` | unreviewed | ok | B3v2 | 4 | 16 | 7.54 | 56 | 17 | 5 | 35% | 0 | 0/16 | 204775 |  |
+| `20261129-031952_prestashop_b4_n4_psrep4` | unreviewed | ok | B4 | 4 | 16 | 6.76 | 59 | 20 | 9 | 30% | 9 (8 conf.) | 0/16 | 205798 |  |
+| `20261129-034248_prestashop_b0_n4_psrep5` | valid | ok | B0 | 4 | 16 | 30.12 | 448 | 94 | 3 | 49% | 1 | 0/16 | 0 | Held-out (D51), B0 rep 5: healthy, all 4 workers stopped at max_minutes; 448 steps. The Crawljax compile ran only in its first minute (cancelled at 03:43:45 to keep B0 free of build load, D70a). |
+| `20261129-041410_prestashop_b3v2_n4_psrep5` | unreviewed | ok | B3v2 | 4 | 16 | 6.52 | 58 | 23 | 10 | 26% | 0 | 0/16 | 202886 |  |
+| `20261129-042119_prestashop_b4_n4_psrep5` | unreviewed | ok | B4 | 4 | 16 | 6.47 | 51 | 21 | 7 | 22% | 16 (5 conf.) | 0/16 | 205536 |  |
+| `20261129-045719_prestashop_b4_n4_psclean1` | unreviewed | ok | B4 | 4 | 0 | 6.83 | 54 | 23 | 10 | 28% | 9 (7 conf.) | – | 204801 |  |
+| `20261129-052642_prestashop_b4_n4_psclean2` | unreviewed | ok | B4 | 4 | 0 | 6.79 | 50 | 21 | 12 | 21% | 16 (6 conf.) | – | 207324 |  |
+| `20261129-060240_prestashop_b4_n4_psclean3` | unreviewed | ok | B4 | 4 | 0 | 6.15 | 49 | 23 | 14 | 19% | 19 (7 conf.) | – | 207660 |  |
+| `20261129-063825_prestashop_b4_n4_psclean4` | unreviewed | ok | B4 | 4 | 0 | 5.86 | 50 | 22 | 12 | 25% | 15 (8 conf.) | – | 205975 |  |
+| `20261129-071341_prestashop_b4_n4_psclean5` | unreviewed | ⚠ 20 LLM failures | B4 | 4 | 0 | 4.19 | 22 | 11 | 7 | 21% | 3 (2 conf.) | – | 68286 |  |

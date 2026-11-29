@@ -40,16 +40,34 @@ RULES = [  # (pattern on the signature, label, note); first match wins
      "the product page's Quantity field is a count, not a name; an empty value is not an item without a name"),
     (r"\|I-create\|[^|]*\|[^|]*@[^|]*$", "fp",
      "an e-mail typed into the newsletter or guest-checkout form is not shown on the page by design"),
-    (r"\|I-create\|/webtestpilot/[^|]*\|carrier x9", "fp",
+    (r"\|I-create\|/webtestpilot/[^|]*\|(carrier x9|express z9)$", "fp",
      "the carrier wizard is multi-step: the carrier exists only after its last step, which the worker did not reach"),
     (r"\|I-submit\|/(men|women)/[^|]*\|create\|$", "fp",
      "quantity -5 is below the field's minimum (1): sending nothing is correct"),
     (r"\|R64\|/order\|tabpanel\|order as a guest", "fp",
      "unverified (gate time limit): checkout tab panel; logged-in buyer, by design likely"),
+    (r"\|R10\|/(address|identity)\|[^|]*(add first address|information)$", "fp",
+     "'Add first address' opens 'New address', 'Information' opens 'Your personal information': same page, other words"),
+    (r"\|R40\|/\|child\|/password-recovery$", "fp",
+     "the breadcrumb's 'Home' is the site root, not a listing that must link every page"),
+    (r"\|R23\|/(men|women)/[^|]*\|recall\|/(\*|webtestpilot/)", "fp",
+     "the item ('Forecast 2026', 'Orders') was shown in the back office; the shop's catalogue search does not cover it"),
+    (r"\|G2\|/webtestpilot/[^|]*id_attribute_group[^|]*\|[^|]*\|\+testattr", "fp",
+     "'TestAttr01' is a value a worker typed (probe value): another worker created it between the two loads"),
+    (r"\|R21s\|/address\|choice\|state", HAND,
+     "hand check pending (HC5): address form State reads 'Please choose' after saving 'New York' (as on /order)"),
+    (r"\|R17\|/webtestpilot/[^|]*(id_attribute_group|conf&controller&token)[^|]*\|blank\|name_1", HAND,
+     "hand check pending (HC8): attribute group / value form accepts a name of only spaces"),
     # --- environment or harness
     (r"^console_error\|Error loading (new contributors|top companies|contributors data): TypeError: Failed to fetch",
      "harness: ps_distributionapiclient fetches from an outside origin, which the harness's origin sandbox blocks",
      "off-origin request aborted by browser._route"),
+    (r"\|R10\|/webtestpilot/[^|]*attribute[^|]*\|size$",
+     "harness: R10 gave the click on 'Add new attribute' / 'Add new value' the text of another link ('Size')",
+     "the trail's clicked element is the 'Add new ...' link, whose page title matches it"),
+    (r"\|R20\|/stationery/[^|]*\|name\|/<n>-paper_type-ruled$",
+     "harness: R20 keyed two notebooks by their shared variant fragment ('/<n>-paper_type-ruled'), so two products "
+     "were read as one", "the click was on 'Brown Bear Notebook' itself; 'Mountain Fox Notebook' is another product"),
     (r"^request_failed\|.*", "fp", "net::ERR_NETWORK_CHANGED: the host's network changed, not the app"),
     (r"^console_error\|(GraphQL execution errors for query <s>|u)$", "fp",
      "blockwishlist's client query cut off when the crawler leaves the page; no failed request in the app log"),
@@ -84,6 +102,7 @@ def known() -> dict:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # icon-font characters in messages crash a cp1252 console
     dry = "--dry" in sys.argv
     lk, have_all = known(), tomllib.loads(P.read_text(encoding="utf-8"))
     out, n = [], {}
