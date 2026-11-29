@@ -758,3 +758,11 @@ note = "Held-out (D51), B4 on the clean shop, rep 5: the Gemini daily quota ran 
 ["20261129-131716_prestashop_crawljax_n4_cjrep1"]
 status = "invalid"
 note = "Crawljax baseline K7, PrestaShop rep 1, first try: Docker Desktop's VM stopped 27 s in (I111); no crawl result. Re-run after a Docker restart."
+
+["20261129-132901_prestashop_crawljax_n4_cjrep1"]
+status = "invalid"
+note = "Crawljax K7, PrestaShop rep 1, second try: crawling normally (594 states at 19 min), then the queue process tree ended at 13:48 with task result 0xC000013A and no summary (I112; laptop on battery from about then). Re-run."
+
+["20261129-235148_prestashop_crawljax_n4_cjrep1"]
+status = "invalid"
+note = "Crawljax K7, PrestaShop rep 1, third try: reused the stale proxy container of the 13:29 try (logging to that folder), so nothing was recorded; stopped by hand at 23:5x (I112)."

@@ -87,6 +87,9 @@ def main() -> int:
                                      encoding="utf-8")
     t0 = time.time()
     dc = ["docker", "compose", "-f", str(COMPOSE)]
+    # I112: a run killed from outside leaves its proxy up, still writing to the old run folder; compose run would
+    # reuse it, so remove any leftover baseline containers first
+    subprocess.run(dc + ["down", "--remove-orphans"], env=env, timeout=300)
     rc = subprocess.run(dc + ["run", "--rm", "crawler"], env=env, timeout=(a.minutes + 15) * 60).returncode
     subprocess.run(dc + ["down"], env=env, timeout=300)
     wall = (time.time() - t0) / 60
