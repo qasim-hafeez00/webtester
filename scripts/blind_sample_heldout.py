@@ -1,7 +1,8 @@
 """D51 section 7 / ISSTA K8: the author's blind check of Claude's held-out labels.
 
     python scripts/blind_sample_heldout.py            # write the sample (never overwrites labels already filled)
-    python scripts/blind_sample_heldout.py --kappa    # Cohen's kappa between the author's labels and Claude's
+    python scripts/blind_sample_heldout.py --rater2   # blank copy of the same 50 for the second rater (K8)
+    python scripts/blind_sample_heldout.py --kappa    # Cohen's kappa: author vs Claude, rater 2 vs Claude, author vs rater 2
 
 The sample is 50 findings of the valid held-out runs (heldout_eval_d51.json), stratified by condition and shop
 (B0 faulty, B4 faulty, B4 clean; B3v2 has no findings), drawn with a fixed seed. Each entry shows what Claude saw
@@ -20,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "logs/experiments/heldout_eval_d51.json"
 OUT = ROOT / "logs/experiments/label_check_heldout.toml"
+OUT2 = ROOT / "logs/experiments/label_check_heldout_rater2.toml"  # second rater, same entries (docs/second_rater_guide.md)
 LABELS = ROOT / "logs/experiments/finding_labels.toml"
 N, SEED = 50, 51
 
@@ -75,21 +77,59 @@ def write() -> None:
     print(f"wrote {OUT} ({sum(per.values())} entries)")
 
 
-def kappa() -> None:
-    blind = tomllib.loads(OUT.read_text(encoding="utf-8"))
-    ours = tomllib.loads(LABELS.read_text(encoding="utf-8"))
-    pairs = [(category(v["label"]), category(ours.get(run, {}).get(sig, {}).get("label", "fp")))
-             for run, d in blind.items() for sig, v in d.items() if str(v.get("label", "")).strip()]
-    if not pairs:
-        print("no labels filled yet")
-        return
+def _kappa(pairs: list[tuple[str, str]]) -> dict:
     a, b = [x for x, _ in pairs], [y for _, y in pairs]
     po = sum(x == y for x, y in pairs) / len(pairs)
     pe = sum((a.count(c) / len(a)) * (b.count(c) / len(b)) for c in set(a) | set(b))
     k = (po - pe) / (1 - pe) if pe < 1 else 1.0
-    print(json.dumps({"n": len(pairs), "agreement": round(po, 4), "kappa": round(k, 4),
-                      "disagreements": [(x, y) for x, y in pairs if x != y]}, indent=1))
+    return {"n": len(pairs), "agreement": round(po, 4), "kappa": round(k, 4),
+            "disagreements": [(x, y) for x, y in pairs if x != y]}
+
+
+def _filled(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    d = tomllib.loads(path.read_text(encoding="utf-8"))
+    return {(run, sig): category(v["label"]) for run, e in d.items() for sig, v in e.items()
+            if str(v.get("label", "")).strip()}
+
+
+def write_rater2() -> None:
+    """Same entries as the author's sample, every label blank; never overwrites labels the second rater filled."""
+    if OUT2.exists() and _filled(OUT2):
+        print(f"{OUT2} already has labels; not overwritten")
+        return
+    lines = []
+    for line in OUT.read_text(encoding="utf-8").split("\n"):
+        if line.startswith("label = "):
+            line = 'label = ""'
+        lines.append(line)
+    lines[0] = "# Second rater's blind labels of the PrestaShop held-out findings (ISSTA K8). Read docs/second_rater_guide.md."
+    lines[1] = "# Label each entry yourself, without the other labels; one label per entry, exactly as in the guide."
+    OUT2.write_text("\n".join(lines), encoding="utf-8")
+    tomllib.loads(OUT2.read_text(encoding="utf-8"))
+    print(f"wrote {OUT2}")
+
+
+def kappa() -> None:
+    ours = tomllib.loads(LABELS.read_text(encoding="utf-8"))
+    claude = lambda run, sig: category(ours.get(run, {}).get(sig, {}).get("label", "fp"))
+    author, rater2 = _filled(OUT), _filled(OUT2)
+    out = {}
+    if author:
+        out["author_vs_claude"] = _kappa([(v, claude(*k)) for k, v in author.items()])
+    if rater2:
+        out["rater2_vs_claude"] = _kappa([(v, claude(*k)) for k, v in rater2.items()])
+    both = [(author[k], rater2[k]) for k in author if k in rater2]
+    if both:
+        out["author_vs_rater2"] = _kappa(both)
+    print(json.dumps(out, indent=1) if out else "no labels filled yet")
 
 
 if __name__ == "__main__":
-    kappa() if "--kappa" in sys.argv else write()
+    if "--kappa" in sys.argv:
+        kappa()
+    elif "--rater2" in sys.argv:
+        write_rater2()
+    else:
+        write()

@@ -22,3 +22,5 @@ dist/
 apps/*/.enabled_faults
 paper/overleaf_upload.zip
 baselines/crawljax/target/
+build/
+.anon_terms

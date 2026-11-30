@@ -28,16 +28,19 @@ account per worker and a database snapshot restored before every run and every g
 \caption{Subject applications. Reachable: faults whose trigger can be performed through the user interface with
 the seeded data and the configured accounts, without a literal that only a benchmark test case supplies. Stars:
 GitHub stars on 27 Nov 2026 (Conduit: the upstream repositories of the Angular front end and the Express back end; BookStack: its GitHub
-repository, whose issue tracker has since moved to Codeberg).}
+repository, whose issue tracker has since moved to Codeberg). Lines: non-blank lines of first-party PHP, JS/TS,
+template and style files of the deployed version, without dependencies, tests, built assets and translations, counted
+by one script for all three (\texttt{scripts/count\_loc.py}); Conduit includes our fault switches, PrestaShop its
+bundled modules.}
 \label{tab:subjects}
 \small
-\begin{tabular}{@{}lllrrrl@{}}
+\begin{tabular}{@{}lllrrrrl@{}}
 \toprule
-Application & Kind & Role & Stars & Faults & Reachable & Fault origin \\
+Application & Kind & Role & Stars & Lines & Faults & Reachable & Fault origin \\
 \midrule
-Conduit (RealWorld) & blogging, Angular + Express & development & 5.6k / 3.8k & 10 & 8 & seeded by us, server and client side \\
-BookStack 25.2.1 & wiki, Laravel & development & 19.2k & 18 & 13 & WebTestPilot benchmark (27 scripts) \\
-PrestaShop 8.2.8 & e-commerce, Symfony & \textbf{held out} & 9.3k & 16 & 15 & WebTestPilot benchmark (23 scripts) \\
+Conduit (RealWorld) & blogging, Angular + Express & development & 5.6k / 3.8k & 3.7k & 10 & 8 & seeded by us, server and client side \\
+BookStack 25.2.1 & wiki, Laravel & development & 19.2k & 95k & 18 & 13 & WebTestPilot benchmark (27 scripts) \\
+PrestaShop 8.2.8 & e-commerce, Symfony & \textbf{held out} & 9.3k & 936k & 16 & 15 & WebTestPilot benchmark (23 scripts) \\
 \bottomrule
 \end{tabular}
 
@@ -49,7 +52,6 @@ BookStack & 1 shelf, 3 books, 4 chapters, 6 pages, 5 comments, 7 tags (benchmark
 PrestaShop & demo catalogue (19 products in 9 categories, 2 brands, 2 suppliers, 4 carriers, 5 content pages);
 5 orders, 6 carts, 1 wishlist (benchmark seed); 16 employee and 16 customer worker accounts \\
 \end{tabular}
-\todo{source lines per application (one counter for all three), after the held-out queue}
 \end{table}
 
 \paragraph{Conduit} is the RealWorld reference application (an Express and Prisma back end, and the Angular front
@@ -142,7 +144,8 @@ finding with the defect without which it would not occur, else false positive; u
 fault are false positives. Labels were assigned by the assistant that helped build the system, from the recorded
 evidence (screenshots are not needed: findings carry the page text and network answers they rest on), and are
 recorded with their author. To check them, the first author labels a blind random sample of 50 findings stratified
-by condition, and \todo{a second human rater} labels \todo{N}; we report Cohen's $\kappa$ between the humans and
+by condition, and a second human rater \todo{background of the rater} labels the same 50 from a one-page guide,
+without seeing the other labels; we report Cohen's $\kappa$ between the humans and
 between each human and the assistant's labels. New defects are reproduced by hand before they are counted and
 reported to the maintainers.
 

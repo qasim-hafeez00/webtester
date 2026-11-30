@@ -18,6 +18,19 @@ is therefore bounded by exploration before any oracle is consulted. Better oracl
 the tester needs either state-directed exploration (seeding the states that application types commonly get wrong)
 or a much larger budget.
 
+\paragraph{The missing ingredient is the expected behaviour.}
+PrestaShop's faults come from the WebTestPilot benchmark~\cite{webtestpilot-fse26}, whose tester is given a natural-language
+test requirement for each bug and reports a step-level recall of 0.96 over the benchmark's four applications. On the
+same faults, four testers without a specification (our locked tester, an exploration-only LLM tester, a crawler and
+Crawljax) found none. The two results are not a head-to-head comparison: a requirement tells the tester which flow
+to run and what the page should show, which is exactly what our funnel shows was missing (the state that triggers
+the fault, and the expectation that recognises it). They do bound what specification-free testing achieves on such
+faults: the benchmark's bugs are wrong content in plausible pages (a missing cart line, a phantom wishlist product, a
+wrong title or price in a sorted list, a missing button), and recognising wrong content needs the expected content.
+Spec-free rules catch such a fault only when it breaks a property the application states elsewhere, for example a
+cart whose lines disagree with its own totals. On BookStack, whose faults come from the same benchmark, our rules
+did this for six to eight of thirteen faults per run, but they were developed on that application.
+
 \paragraph{Rules encode conventions.}
 Where faults did fire, the rules missed them, and where nothing was wrong, the rules fired. Both have one cause: a
 rule that held on the development applications was a convention of those applications, not a property of web
