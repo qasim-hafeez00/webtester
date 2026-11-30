@@ -27,8 +27,8 @@ Write exactly one label per entry. Decide in this order and use the first that f
 
 1. **`PS01` … `PS16`**: the finding is the effect of that injected bug. Use this only if the finding would **not** have happened without that bug. The page and steps must match the bug's trigger, and the message must match its effect.
 2. **`new: <short description>`**: a real bug of PrestaShop itself, not one we injected. For example: a server error (500) for an ordinary action, a JavaScript error on a normal page, or a form that accepts a name made only of spaces.
-3. **`env: <short description>`**: caused by our test deployment, not by PrestaShop. For example: a missing mail server, a blocked outside website, or a network drop.
-4. **`harness: <short description>`**: our testing tool misread the page, for example by taking the wrong text as an item's name.
+3. **`env: <short description>`**: caused by the machine or deployment the shop ran on, not by PrestaShop or by our tool. For example: a missing mail server, a network drop, or a brief outage of the whole server.
+4. **`harness: <short description>`**: caused by our testing tool. For example: it misread the page (took the wrong text as an item's name), or it blocked the request. The tool blocks every request to outside websites, so an error from a failed outside request is `harness`, not `env`.
 5. **`fp`** (false positive): the shop behaves as designed, and the tester's expectation was wrong. For example: a search that shows similar products for a made-up word, a sale price shown beside the old price, or demo text in Lorem ipsum.
 
 **The key test is: would this check also fail on a correctly working shop?** If yes, it is not a bug. Choose `fp`, or `harness` if the tool misread the page.

@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "logs/experiments/heldout_eval_d51.json"
 OUT = ROOT / "logs/experiments/label_check_heldout.toml"
 OUT2 = ROOT / "logs/experiments/label_check_heldout_rater2.toml"  # second rater, same entries (docs/second_rater_guide.md)
+OUT_CODEX = ROOT / "logs/experiments/label_check_heldout_codex.toml"  # extra LLM rater (Codex, I115), not a human
 LABELS = ROOT / "logs/experiments/finding_labels.toml"
 N, SEED = 50, 51
 
@@ -123,6 +124,13 @@ def kappa() -> None:
     both = [(author[k], rater2[k]) for k in author if k in rater2]
     if both:
         out["author_vs_rater2"] = _kappa(both)
+    codex = _filled(OUT_CODEX)  # extra LLM rater (I115), reported separately, never as a human rater
+    if codex:
+        out["llm_codex_vs_claude"] = _kappa([(v, claude(*k)) for k, v in codex.items()])
+        for name, d in (("author", author), ("rater2", rater2)):
+            pairs = [(d[k], codex[k]) for k in d if k in codex]
+            if pairs:
+                out[f"{name}_vs_llm_codex"] = _kappa(pairs)
     print(json.dumps(out, indent=1) if out else "no labels filled yet")
 
 
