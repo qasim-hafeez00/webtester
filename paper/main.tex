@@ -10,7 +10,7 @@
 \usepackage{listings}
 \usepackage{enumitem}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta}
+\usetikzlibrary{positioning,arrows.meta,decorations.pathreplacing}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\sys}{\textsc{WebTester}}   % placeholder system name, to be chosen
@@ -37,7 +37,7 @@
 LLM agents are increasingly proposed as specification-free testers of web applications: they explore an application
 and judge its behaviour without a test oracle written by a developer. How well do such testers transfer to an
 application they were not built on, and where do they lose the bugs they miss? We built a parallel LLM web tester
-with a shared exploration frontier, 145 specification-free consistency rules and a reproduce-before-report gate,
+with a shared exploration frontier, 140 specification-free consistency rules and a reproduce-before-report gate,
 developed it on two open-source applications, locked it, and evaluated it with a crawler, an exploration-only LLM
 tester and Crawljax on a third application under a pre-registration. On the development applications the locked
 tester found a median of 5 of 8 and 6 of 13 seeded faults per run with precision 0.80--0.96. On the held-out shop it
@@ -61,6 +61,7 @@ as standard practice for evaluating specification-free web testers.
 \input{sections/8_related}
 \input{sections/9_conclusion}
 \input{sections/data_availability}
+\input{sections/genai_disclosure}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

@@ -8,12 +8,28 @@ Table~\ref{tab:transfer} sets the locked tester (v5.0) on its two development ap
 held-out application. On Conduit and BookStack, B4 found a median of 5 of 8 and 6 of 13 reachable faults per run
 (union 7/8 and 8/13), with precision over all labelled findings of 0.96 and 0.80. On PrestaShop, under the same
 budget (four workers, 190k tokens, 30 minutes) and with no change to rules or thresholds, no tester found any of the
-15 reachable faults in any of its five runs. All four pre-registered hypotheses that could be tested failed:
-H1 (B4 finds more faults than B0 and B3v2; $A_{12} = 0.5$, $p_{holm} = 1.0$ for both), H2 (at least 30\% of reachable
-faults; observed 0\%), H3 (precision at least 0.80; observed 0.12, 4 of 32 distinct issues, all of them real defects of the shop rather
-than seeded faults), and H4 (at most 1.0 false alarm
-per run on the clean twin; observed 12.4, 95\% CI 9.5--15.9). H5 (gate recall loss) is undefined without a true
-detection.
+15 reachable faults in any of its five runs. Table~\ref{tab:hyp} reports the five pre-registered targets: the four
+about detection and precision were missed, and the fifth, about what the gate loses, was met only in the narrow sense
+in which it was registered (\S\ref{sec:rq4}).
+
+\begin{table}[t]
+\caption{Pre-registered targets for B4 on PrestaShop (D51) and what was observed ($n = 5$ runs per condition).}
+\label{tab:hyp}
+\small
+\begin{tabular}{@{}lp{0.37\linewidth}p{0.36\linewidth}l@{}}
+\toprule
+& Target & Observed & Verdict \\
+\midrule
+H1 & B4 finds more reachable faults than B0 and than B3v2 ($p_{holm} < 0.05$, $\hat{A}_{12} > 0.5$) & 0 vs 0 and 0 vs 0;
+$\hat{A}_{12} = 0.5$, $p_{holm} = 1.0$ & missed \\
+H2 & B4 detects $\geq 30\%$ of reachable faults (median over runs) & 0\% (0 of 15 in every run) & missed \\
+H3 & gate-confirmed precision per finding $\geq 0.80$ & 0.09 (3 of 32; 95\% CI 0.02--0.25) & missed \\
+H4 & $\leq 1.0$ false alarm per run on the fault-free twin & 12.4 (62 in 5 runs; 95\% CI 9.5--15.9) & missed \\
+H5 & gate recall loss (true findings rejected by the gate) $\leq 10$ points & 0 of 8 true findings rejected; 5 of 8
+left unverified at the gate's time cap & met as registered \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \caption{Development versus held-out results of the locked tester (B4, $N = 4$, 190k tokens, 30 min, $n = 5$ runs
@@ -32,9 +48,10 @@ PrestaShop (held-out) & 0/15 & 0/15 & 0.12 & 12.4 (7.4 gate-confirmed) \\
 {\footnotesize $^{a}$ offline resweep of the lock check, gate-confirmed findings.}
 \end{table}
 
-The baselines fared no better. The crawler B0, the exploration-only LLM tester B3v2 and Crawljax also found 0 of
-15. Crawljax built 464--799 states per 30-minute run on PrestaShop, more than any of our testers, and triggered PS10
-and PS11 in every run, but its implicit signals (7 findings in five runs) matched no fault. On Conduit, where B4
+The baselines fared no better (Table~\ref{tab:explore}). The crawler B0, the exploration-only LLM tester B3v2 and
+Crawljax also found 0 of 15. Crawljax built 464--799 states per 30-minute run on PrestaShop, more than any of our
+testers, and triggered PS10 and PS11 in every run, but its implicit signals (7 findings in five runs) matched no
+fault. Table~\ref{tab:crawljax} compares Crawljax with B4 on all three applications. On Conduit, where B4
 found 5--7 of 8 faults per run, Crawljax exhausted its own frontier within two minutes (17--31 states; it cannot
 return reliably to states of the single-page front end) and found none ($p = 0.008$, $\hat{A}_{12} = 0$ in favour of
 B4). On BookStack, B4 found 6--8 of 13 per run and Crawljax none ($p = 0.008$), although
@@ -44,14 +61,53 @@ testers never requested. A crawler with implicit oracles reaches faults it canno
 Exploration differed by tester: B0 took a median of 573 steps and reached 111 abstract states but only 3 route
 shapes, while B4 took 57 steps, 25 states and 10 route shapes (states: $A_{12} = 1.0$ in favour of B0,
 $p_{holm} = 0.024$; routes: $p = 0.008$, exploratory). B3v2 and B4 did not differ significantly on any exploration
-measure.
+measure. Both LLM testers spent their 190k tokens in about seven minutes of exploration; B4's gate then needed a
+median of 21 minutes.
+
+\begin{table}[t]
+\caption{Exploration and detection on the faulty PrestaShop (medians over 5 runs; 30-minute cap, LLM testers 190k
+tokens). States are each tool's own count (Crawljax: DOM states after its near-duplicate merge; ours: abstract
+states) and are comparable only among our testers. Dupl.: duplicate-action rate; Minutes: exploration time;
+Triggered: faults whose effect became visible in the run; Found: reachable faults detected.}
+\label{tab:explore}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Tester & Steps & States & Routes & Dupl. & Minutes & Triggered & Findings & Found \\
+\midrule
+B0 (crawler) & 573 & 111 & 3 & 60\% & 30.2 & 5 & 4 & 0 \\
+Crawljax & -- & 696 & -- & -- & 30.0 & 2 & 2 & 0 \\
+B3v2 (LLM, implicit) & 56 & 21 & 7 & 29\% & 6.5 & 2 & 0 & 0 \\
+B4 (LLM, rules + gate) & 57 & 25 & 10 & 23\% & 6.8 & 2 & 13 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Crawljax against B4 on the three applications (5 runs each). Crawljax's findings are implicit signals
+(server errors, uncaught page errors, console errors); $p$: exact Mann--Whitney test on faults found per run.}
+\label{tab:crawljax}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Faults found per run} & \multicolumn{3}{c}{Crawljax, median per run} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+App & B4 & Crawljax & Triggered & States & Minutes crawled & $p$ \\
+\midrule
+Conduit (dev) & 5--7 of 8 & 0 & 0 & 25 & 1--2 (frontier exhausted) & 0.008 \\
+BookStack (dev) & 6--8 of 13 & 0 & 8 & 47 & 2--4 (frontier exhausted) & 0.008 \\
+PrestaShop (held-out) & 0 of 15 & 0 & 2 & 696 & 30 (time cap) & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{RQ2: Where Faults Are Lost}\label{sec:rq2}
 Table~\ref{tab:funnel} follows each reachable fault through the recall funnel. The largest loss is the earliest
 measurable one: a fault's effect became visible (S2, triggered) in only 23 of 75 fault-runs for B0, 11 for B3v2 and
 9 for B4, and 8 of the 15 reachable faults were never triggered by any tester. The faults that were triggered were
 then all lost at matching (S7): not one finding of any tester named a triggered fault. The triggered faults are
-concentrated: PS10 (a missing element on the new-product page) was visible in all 15 runs and caught by none;
+concentrated: PS10 (the home page's ``On sale'' section removed on a second visit) was visible in all 15 runs and caught by none;
 PS01 (the last cart line removed) was visible in 3 B3v2 and 3 B4 runs.
 
 \begin{table}[t]
@@ -76,8 +132,22 @@ by price (PS08, PS09), a search that lists one pack product (PS07), a back-offic
 PS13), or a rarely visited back-office page (PS14, PS16). The data-class faults (9 of 15) were triggered in 1 of 45
 B4 fault-runs; B0, which visits fixed pages repeatedly, triggered the page-bound ones (PS11, PS12, PS15) in every run
 but has no oracle for wrong content. Figure~\ref{fig:funnel} sets this against the development applications: there,
-B4 also failed to trigger 28\% (Conduit) and 31\% (BookStack) of fault-runs, but it caught nearly every fault it
+B4 also failed to trigger 28\% (Conduit) and 31\% (BookStack) of fault-runs, but it caught most of the faults it
 triggered (28 of 29 and 33 of 45); on PrestaShop it triggered 12\% and caught none.
+
+\paragraph{Post-hoc diagnosis of the trigger loss.} An audit of the held-out traces after the evaluation, which
+changes no reported number, found two causes of the trigger loss besides the faults' specific states. First, B4 lost
+its seller role. In three of its five runs on the faulty shop no worker acted in the back office beyond its login
+page, and in the other two only one worker did; the shared frontier sent workers to addresses listed in
+\texttt{robots.txt} (\texttt{/vendor/}, \texttt{/var/}, both refused) and to the other role's login page, where a
+customer account cannot log in. B4 therefore triggered none of the five back-office faults (PS12--PS16). Role loss is
+not the whole explanation: B3v2, in which one seller per run worked in the back office, triggered none of them either,
+while B0 triggered PS12 and PS15 in every run by visiting fixed pages. Second, our injection protocol consumed some
+triggers. The benchmark's injector applies a fault's effect once per browser tab and afterwards only on the same
+address; WebTestPilot runs one fault per scripted test, but we armed all faults in one long session. PS07's condition
+holds on any search page, so the first unrelated search consumed it without a visible change, which happened in 13
+of the 15 faulty-shop runs (4 for B0, 5 for B3v2, 4 for B4). Part of the trigger loss is thus an artefact of
+running the benchmark's faults together, and it affects every tester alike.
 
 \begin{figure}[t]
 \centering
@@ -135,8 +205,34 @@ demo text) are deterministic and reproduce perfectly. The LLM judge attached to 
 (lock check); there the rules were right about the app's conventions, so reproduction filtered noise rather than
 misreadings.
 
+The gate's losses are of a different kind from what H5 anticipated. H5 counted true findings that the gate
+\emph{rejects}; none of the eight true findings on the faulty shop was rejected, so the target was met as registered.
+But the gate confirmed only three of them: five were still unverified when its time cap ran out, because replays of
+candidates that turned out to be false alarms used up the time. A gate that runs after exploration, with a fixed time
+budget and no ranking by likely truth, loses true findings to time, not to failed reproduction.
+
 \subsection{RQ5: Parallel Exploration}\label{sec:rq5}
-On Conduit, at four workers and an equal token budget, the shared frontier (B3v2) reached more abstract states than
+\begin{table}[t]
+\caption{Shared frontier on Conduit (4 workers, 190k tokens shared, $n = 5$ per condition; medians, exact
+Mann--Whitney $p$ against B3v2). B2: four independent LLM workers; B3v2-local: the frontier's focus areas without
+sharing; B3v2: the shared frontier.}
+\label{tab:frontier}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & States & Routes & Duplicate actions & Steps \\
+\midrule
+B2 (independent) & 32 ($p = 0.024$) & 9 ($p = 0.19$) & 56\% ($p = 0.008$) & 139 ($p = 0.008$) \\
+B3v2-local (partitioned) & 26 ($p = 0.024$) & 8 ($p = 0.024$) & 51\% ($p = 0.016$) & 116 ($p = 0.056$) \\
+B3v2 (shared) & 38 & 10 & 37\% & 124 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Inside the full tester:} B4 vs.\ B4 without the frontier (A-G1), duplicates per harness version} \\
+three versions & \multicolumn{4}{l}{32\% vs 57\%, 28\% vs 56\%, 31\% vs 60\% ($p = 0.008$ each)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On Conduit, at four workers and an equal token budget (Table~\ref{tab:frontier}), the shared frontier (B3v2) reached more abstract states than
 independent workers (B2: median 38 vs 32, $p = 0.024$, $\hat{A}_{12} = 0.96$) and repeated fewer actions (duplicate
 rate 37\% vs 56\%, $p = 0.008$), in fewer steps (124 vs 139, $p = 0.008$). Partitioning the application without
 sharing (B3v2-local) did not achieve this (states 38 vs 26, $p = 0.024$; duplicates 37\% vs 51\%, $p = 0.016$), so the

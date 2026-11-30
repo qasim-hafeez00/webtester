@@ -5,12 +5,19 @@
 \paragraph{Construct validity.} \emph{Injected faults.} BookStack's and PrestaShop's faults are client-side page
 mutations from the WebTestPilot benchmark, modelled on real issues but not source-level defects; a page mutation
 that leaves the server state intact cannot be caught by rules that compare the page with server answers, and may
-favour rules that read pages. We report injected faults and real defects separately (RQ6). Conduit's faults were
+favour rules that read pages. We armed all of an application's faults at once in long exploratory sessions,
+whereas the benchmark runs one fault per scripted test; its injector fires a fault once per tab, so an unrelated page
+that satisfies a loose condition can use up the trigger (PS07, \S\ref{sec:rq2}), and one fault can mask another on
+the same page. This lowers the triggered counts for every tester alike and makes our recall a lower bound on what
+the testers would reach with faults armed one at a time. We report injected faults and real defects separately (RQ6). Conduit's faults were
 seeded by us and include server-side faults. \emph{Reachability.} Recall is computed over faults reachable through the
 user interface by a pre-registered rule; seven development faults and one held-out fault are excluded, and we report
 them. \emph{Labels.} Findings were labelled by the assistant that helped build the system, by a written rule and from
-recorded evidence; this risks bias in favour of the system. We report agreement with a blind human sample and a
-second rater, and every label is in the artifact. One held-out label was revised after a clean-twin run: R22's cart findings
+recorded evidence; this risks bias in favour of the system. A blind sample labelled by a second LLM and reviewed by
+the first author showed only fair agreement with these labels ($\kappa = 0.21$, \S\ref{sec:design}), mostly on which kind
+of false alarm a finding is and on transient host failures; the headline held-out result (no seeded fault found)
+does not depend on these labels, because no finding of any tester was labelled with a seeded fault in either set.
+Every label and both label sets are in the artifact. One held-out label was revised after a clean-twin run: R22's cart findings
 had been labelled as detections of PS01 until the same finding appeared on the fault-free shop (Section~\ref{sec:rq3});
 we applied the written rule (a finding that would also occur on a correct application is not a detection) and report
 the episode. \emph{Distinct issues.} Our key for a distinct issue (rule, page

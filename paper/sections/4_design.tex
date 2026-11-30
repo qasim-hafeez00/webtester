@@ -33,14 +33,15 @@ template and style files of the deployed version, without dependencies, tests, b
 by one script for all three (\texttt{scripts/count\_loc.py}); Conduit includes our fault switches, PrestaShop its
 bundled modules.}
 \label{tab:subjects}
-\small
-\begin{tabular}{@{}lllrrrrl@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llp{19mm}rrrrp{26mm}@{}}
 \toprule
-Application & Kind & Role & Stars & Lines & Faults & Reachable & Fault origin \\
+Application & Role & Kind & Stars & Lines & Faults & Reach. & Fault origin \\
 \midrule
-Conduit (RealWorld) & blogging, Angular + Express & development & 5.6k / 3.8k & 3.7k & 10 & 8 & seeded by us, server and client side \\
-BookStack 25.2.1 & wiki, Laravel & development & 19.2k & 95k & 18 & 13 & WebTestPilot benchmark (27 scripts) \\
-PrestaShop 8.2.8 & e-commerce, Symfony & \textbf{held out} & 9.3k & 936k & 16 & 15 & WebTestPilot benchmark (23 scripts) \\
+Conduit (RealWorld) & development & blog; Angular, Express & 5.6k / 3.8k & 3.7k & 10 & 8 & seeded by us (server and client) \\
+BookStack 25.2.1 & development & wiki; Laravel & 19.2k & 95k & 18 & 13 & WebTestPilot benchmark, 27 scripts \\
+PrestaShop 8.2.8 & \textbf{held out} & shop; Symfony & 9.3k & 936k & 16 & 15 & WebTestPilot benchmark, 23 scripts \\
 \bottomrule
 \end{tabular}
 
@@ -97,6 +98,30 @@ gate finished) and no harness defect affected it; an invalid run is re-run with 
 dropped silently, and every run is listed in the artifact's run registry.
 
 \subsection{Protocol: Lock, then Pre-Registered Held-Out Runs}\label{sec:protocol}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+  pstep/.style={draw, rounded corners=2pt, align=left, text width=19mm, minimum height=16mm, inner sep=2.5pt, anchor=north},
+  held/.style={pstep, fill=gray!14},
+  flow/.style={->, thick}]
+  \node[pstep] (dev) at (0,0) {\textbf{Develop}\\Conduit, then BookStack; harness v1--v5; rules measured offline};
+  \node[pstep] (lock) at (2.25,0) {\textbf{Lock v5.0.1}\\recall $\geq$ previous; $\geq$ 90\% true; $\leq$ 0.5 clean false alarms per run};
+  \node[pstep] (pre) at (4.5,0) {\textbf{Pre-register}\\H1--H5, conditions, $n$, budget, measures; signed};
+  \node[held] (setup) at (6.75,0) {\textbf{Set up}\\shop deployed; \emph{then} faults read, reachability fixed};
+  \node[held] (runs) at (9.0,0) {\textbf{Run}\\B0, B3v2, B4 $\times$5 faulty; B4 $\times$5 clean; Crawljax $\times$5};
+  \node[held] (ana) at (11.25,0) {\textbf{Analyse}\\labels, recall funnel, clean twin, hand checks};
+  \foreach \a/\b in {dev/lock, lock/pre, pre/setup, setup/runs, runs/ana}
+    \draw[flow] ([yshift=-10mm]\a.north east) -- ([yshift=-10mm]\b.north west);
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-1mm]dev.south west) -- ([yshift=-1mm]pre.south east)
+    node[midway, below=4pt] {development applications only};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-1mm]setup.south west) -- ([yshift=-1mm]ana.south east)
+    node[midway, below=4pt] {held-out application; no rule, threshold or label rule changed};
+\end{tikzpicture}
+\caption{Study protocol. Everything that shaped the tester happened on the development applications; the held-out
+application's faults were read only after the lock and the signed pre-registration.}
+\label{fig:protocol}
+\end{figure}
+Figure~\ref{fig:protocol} summarises the protocol.
 \paragraph{Lock.} A harness version is locked by an offline \emph{resweep}: the recorded development runs are replayed
 with the version's rules and no LLM calls, once on the faulty and once on the fault-free deployment, and every
 finding is labelled. A version is locked only if, on each development application, recall is not below the previous
@@ -143,11 +168,19 @@ environment issue (for example a missing mail server), a harness issue, or a fal
 finding with the defect without which it would not occur, else false positive; unverified findings that match no
 fault are false positives. Labels were assigned by the assistant that helped build the system, from the recorded
 evidence (screenshots are not needed: findings carry the page text and network answers they rest on), and are
-recorded with their author. To check them, the first author labels a blind random sample of 50 findings stratified
-by condition, and a second human rater \todo{background of the rater} labels the same 50 from a one-page guide,
-without seeing the other labels; we report Cohen's $\kappa$ between the humans and
-between each human and the assistant's labels. New defects are reproduced by hand before they are counted and
-reported to the maintainers.
+recorded with their author. To check them, we drew a blind random sample of 50 held-out findings stratified by
+tester and shop (17 B0 and 16 B4 findings on the faulty shop, 17 B4 findings on the fault-free one). A second LLM
+agent (Codex), not involved in building the system or in the first labelling, labelled the sample from a one-page
+guide without access to the other labels, and the first author reviewed its 50 labels against the recorded evidence
+and accepted them. Agreement with the assistant's labels is low: 52\% of labels agree (Cohen's $\kappa = 0.21$ over
+the five label kinds; $\kappa = 0.17$ for real defect versus not). Of the 24 disagreements, 7 are between a false
+positive and a harness issue, which count alike as false alarms; 6 concern transient host failures (a short outage of
+the whole server, a changed network), which the sample calls environment issues and the assistant false positives;
+5 concern requests to outside origins, which our guide wrongly listed as environment issues while the assistant had
+labelled them harness issues (our sandbox blocks them); and 6 concern whether a behaviour is a real defect. None
+concerns a seeded fault. \todo{a second human rater labels the same 50 (guide and file in the artifact); report
+$\kappa$ between the humans.} New defects count only after the first author has reproduced them, on the fault-free
+deployment.
 
 \subsection{Statistics}
 We compare conditions with the exact two-sided Mann--Whitney U test and the Vargha--Delaney $\hat{A}_{12}$ effect

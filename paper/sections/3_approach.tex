@@ -12,7 +12,7 @@
   flow/.style={->, thick}]
   % parallel workers
   \node[worker] (w1) {Worker 1\\LLM explorer + browser};
-  \node[worker, below=2mm of w1] (wd) {\dots};
+  \node[below=1mm of w1, minimum height=6mm] (wd) {$\vdots$};
   \node[worker, below=2mm of wd] (wn) {Worker $N$\\LLM explorer + browser};
   % the application
   \node[box, right=22mm of wd, minimum width=24mm, minimum height=26mm] (app)
@@ -35,11 +35,12 @@
   \draw[flow] (mem.south) -- (sweep.north);
   \draw[flow] (sweep.east) -- (gate.west);
   \draw[flow] (gate.north) -- (out.south);
-  \draw[flow, dashed] (gate.north east) to[out=60, in=-30] node[right, align=left] {reset +\\replay} (app.south east);
+  \draw[flow, dashed] (gate.east) to[out=0, in=-40] (app.south east);
 \end{tikzpicture}
 \caption{Overview. $N$ LLM workers explore one application in parallel, coordinated by a shared frontier and state
 graph. Everything they do and see goes into a shared run memory, which deterministic consistency rules check after
-every step. Candidate findings are reported only if the evidence gate reproduces them.}
+every step. Candidate findings are reported only if the evidence gate reproduces them (dashed: the gate resets the
+application's data and replays each candidate).}
 \label{fig:overview}
 \end{figure}
 
@@ -181,7 +182,7 @@ is in the artifact.
 several groups. Example rules are given with their tier.}
 \label{tab:rules}
 \small
-\begin{tabular}{@{}lrp{0.58\linewidth}@{}}
+\begin{tabular}{@{}p{0.29\linewidth}rp{0.55\linewidth}@{}}
 \toprule
 Evidence & Families & Example rules \\
 \midrule

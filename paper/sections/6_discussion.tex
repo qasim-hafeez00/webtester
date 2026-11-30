@@ -16,7 +16,11 @@ Eight of fifteen reachable faults were never triggered by any tester. The benchm
 and an LLM explorer follows the flows it finds plausible, and neither reaches these states within 30 minutes. Recall
 is therefore bounded by exploration before any oracle is consulted. Better oracles alone cannot recover these faults;
 the tester needs either state-directed exploration (seeding the states that application types commonly get wrong)
-or a much larger budget.
+or a much larger budget. Two parts of the loss are engineering rather than principle (\S\ref{sec:rq2}): a frontier
+that assigns work without checking that the worker's role can do it loses whole areas of a multi-role application,
+and a benchmark built for one fault per scripted test must be re-armed per fault, or per tab, when its faults are run
+together under exploration. Both are fixable, but a fix informed by this audit would make PrestaShop a development
+application; showing that it transfers needs a new held-out application.
 
 \paragraph{The missing ingredient is the expected behaviour.}
 PrestaShop's faults come from the WebTestPilot benchmark~\cite{webtestpilot-fse26}, whose tester is given a natural-language

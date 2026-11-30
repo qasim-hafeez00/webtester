@@ -1,0 +1,10 @@
+% AI draft (30 Nov 2026) for the author to rewrite; must match how generative AI was actually used (paper/README.md).
+\section*{Use of Generative AI}
+Large language models appear in this work in three roles. (1) As a subject of the study: the LLM testers use
+\texttt{gemini-3.5-flash-lite} to choose actions and, in B4, as an optional judge; every call is in the artifact.
+(2) As a research assistant: an AI coding assistant helped implement the harness, the baselines and the analysis
+scripts, assigned the first labels of all findings under a written rule (\S\ref{sec:design}), and drafted parts of
+the text and the pre-registration's proposed values; the authors approved every design, labelling rule and
+pre-registered target before it was used, confirmed every reported defect, and revised the text. (3) As a check on
+the labels: a second LLM agent labelled the blind sample, which the first author reviewed (\S\ref{sec:design}).
+Verdicts on the pre-registered targets follow mechanically from the registered measures.

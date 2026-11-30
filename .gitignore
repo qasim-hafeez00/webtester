@@ -24,3 +24,4 @@ paper/overleaf_upload.zip
 baselines/crawljax/target/
 build/
 .anon_terms
+paper/_build/
