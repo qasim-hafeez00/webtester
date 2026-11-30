@@ -43,9 +43,9 @@ tester and Crawljax on a third application under a pre-registration. On the deve
 tester found a median of 5 of 8 and 6 of 13 seeded faults per run with precision 0.80--0.96. On the held-out shop it
 found none of 15 in any run, and neither did any baseline, including Crawljax, which found none on the development applications either. A seven-stage recall funnel shows
 why: 8 of the 15 faults were never triggered within the budget, and every triggered fault was missed by the rules,
-which also raised 13.6 false alarms per run on the fault-free twin, all reproducible. The rules had encoded the
-development applications' conventions (exact search, one price per product, real content). We report N previously
-unknown defects \todo{count after hand checks} and recommend pre-registered held-out applications and clean-twin runs
+which also raised 12.4 false alarms per run on the fault-free twin, 7.4 of them confirmed by replay. The rules had encoded the
+development applications' conventions (exact search, one price per product, real content). We report 13 previously
+unknown defects in the three applications, six of them in the held-out shop, and recommend pre-registered held-out applications and clean-twin runs
 as standard practice for evaluating specification-free web testers.
 \end{abstract}
 

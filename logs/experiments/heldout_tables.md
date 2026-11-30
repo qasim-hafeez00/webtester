@@ -30,10 +30,10 @@ Reachable faults never triggered by any condition: 8 of 15 (PS04, PS06, PS07, PS
 
 | Condition | Shop | Findings | fault | new | env | harness | fp | confirmed | of which fp/harness |
 |---|---|---|---|---|---|---|---|---|---|
-| B0 | faulty | 29 | 0 | 0 | 0 | 9 | 20 | 0 | 0 |
+| B0 | faulty | 29 | 0 | 5 | 0 | 9 | 15 | 0 | 0 |
 | B3V2 | faulty | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| B4 | faulty | 65 | 0 | 0 | 0 | 3 | 62 | 32 | 32 |
-| B4 | clean | 74 | 0 | 0 | 0 | 6 | 68 | 39 | 39 |
+| B4 | faulty | 65 | 0 | 8 | 0 | 3 | 54 | 32 | 29 |
+| B4 | clean | 74 | 0 | 6 | 0 | 6 | 62 | 39 | 38 |
 
 ## 3. B4 false alarms (fp + harness) by rule
 
@@ -42,23 +42,21 @@ Reachable faults never triggered by any condition: 8 of 15 (PS04, PS06, PS07, PS
 | R05 | 17 | 15 | 22 | 22 |
 | R10 | 1 | 0 | 12 | 3 |
 | R01x | 6 | 3 | 5 | 5 |
-| R20d | 8 | 4 | 2 | 2 |
 | R54 | 4 | 0 | 6 | 0 |
-| R17 | 4 | 0 | 5 | 1 |
+| R20d | 8 | 4 | 2 | 2 |
 | R61 | 4 | 0 | 5 | 0 |
-| R64 | 4 | 1 | 2 | 0 |
 | R21s | 1 | 0 | 5 | 1 |
 | I-create | 4 | 4 | 1 | 1 |
+| R17 | 2 | 0 | 2 | 1 |
 | R22 | 3 | 1 | 1 | 1 |
-| R01 | 2 | 2 | 1 | 1 |
 | R62 | 1 | 0 | 2 | 2 |
-| R23m | 2 | 0 | 1 | 0 |
+| R64 | 2 | 0 | 1 | 0 |
 | R23 | 2 | 0 | 0 | 0 |
+| I-filter | 1 | 1 | 0 | 0 |
 | R29 | 0 | 0 | 1 | 0 |
 | R20 | 0 | 0 | 1 | 0 |
-| I-submit | 1 | 1 | 0 | 0 |
 | R40 | 0 | 0 | 1 | 0 |
-| I-filter | 1 | 1 | 0 | 0 |
 | G2 | 0 | 0 | 1 | 0 |
-| **Total** | 65 | 32 | 74 | 39 |
+| I-submit | 1 | 1 | 0 | 0 |
+| **Total** | 57 | 29 | 68 | 38 |
 

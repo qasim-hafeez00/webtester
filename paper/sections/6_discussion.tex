@@ -41,7 +41,7 @@ the page. The development lock check measured precision on the same applications
 could not reveal this.
 
 \paragraph{Reproducible is not correct.}
-The evidence gate confirmed 71 findings on PrestaShop, all of them false alarms, because the misread behaviours are
+The evidence gate confirmed 71 findings on PrestaShop, 67 of them false alarms, because the misread behaviours are
 deterministic. Replay removes flaky noise, which is what it did on the development applications, but it does not
 judge whether the expectation behind a finding is right; the LLM judge, which was asked exactly that, still called
 most confirmed findings bugs. Reproduce-before-report is necessary for actionable reports but is no substitute for an

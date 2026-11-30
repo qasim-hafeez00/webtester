@@ -10,8 +10,9 @@ held-out application. On Conduit and BookStack, B4 found a median of 5 of 8 and 
 budget (four workers, 190k tokens, 30 minutes) and with no change to rules or thresholds, no tester found any of the
 15 reachable faults in any of its five runs. All four pre-registered hypotheses that could be tested failed:
 H1 (B4 finds more faults than B0 and B3v2; $A_{12} = 0.5$, $p_{holm} = 1.0$ for both), H2 (at least 30\% of reachable
-faults; observed 0\%), H3 (precision at least 0.80; observed 0 of 32 distinct issues), and H4 (at most 1.0 false alarm
-per run on the clean twin; observed 13.6, 95\% CI 10.6--17.2). H5 (gate recall loss) is undefined without a true
+faults; observed 0\%), H3 (precision at least 0.80; observed 0.12, 4 of 32 distinct issues, all of them real defects of the shop rather
+than seeded faults), and H4 (at most 1.0 false alarm
+per run on the clean twin; observed 12.4, 95\% CI 9.5--15.9). H5 (gate recall loss) is undefined without a true
 detection.
 
 \begin{table}[t]
@@ -25,7 +26,7 @@ App & Faults/run (median) & Union & Precision & Clean false alarms/run \\
 \midrule
 Conduit (dev) & 5/8 & 7/8 & 0.96 & 0.2$^{a}$ \\
 BookStack (dev) & 6/13 & 8/13 & 0.80 & 0.4$^{a}$ \\
-PrestaShop (held-out) & 0/15 & 0/15 & 0.00 & 13.6 (7.8 gate-confirmed) \\
+PrestaShop (held-out) & 0/15 & 0/15 & 0.12 & 12.4 (7.4 gate-confirmed) \\
 \bottomrule
 \end{tabular}\\[2pt]
 {\footnotesize $^{a}$ offline resweep of the lock check, gate-confirmed findings.}
@@ -90,7 +91,8 @@ runs of the locked tester; PrestaShop: the pre-registered held-out runs. Generat
 
 \subsection{RQ3: Oracle Transfer}\label{sec:rq3}
 The consistency rules that reached 0.96 and 0.80 precision on the development apps produced 65 findings on the faulty
-shop and 74 on the clean shop, none of them a seeded fault or a confirmed real defect. Table~\ref{tab:fa} lists them by
+shop and 74 on the clean shop. None showed a seeded fault; 14 (8 and 6) showed real defects of the shop
+(Section~\ref{sec:rq6}), and the other 57 and 68 are false alarms. Table~\ref{tab:fa} lists the false alarms by
 rule. One rule dominates: R05 (a search for a made-up word must return nothing) fired 22 times on the clean shop,
 every time confirmed by the gate, because the benchmark shop enables fuzzy search, which by design returns near
 matches. The other causes are conventions the development apps did not have: demo content in Lorem ipsum (R01x), a
@@ -114,10 +116,10 @@ R10 (link text names its target) & 1 / 0 & 12 / 3 \\
 R01x (no placeholder text) & 6 / 3 & 5 / 5 \\
 R20d (structured data matches the page) & 8 / 4 & 2 / 2 \\
 R54 (loading indicators end) & 4 / 0 & 6 / 0 \\
-R17 (blank names rejected) & 4 / 0 & 5 / 1 \\
-Other 15 rules & 25 / 10 & 22 / 6 \\
+R17 (blank names rejected) & 2 / 0 & 2 / 1 \\
+Other 13 rules & 19 / 7 & 19 / 5 \\
 \midrule
-Total & 65 / 32 & 74 / 39 \\
+Total & 57 / 29 & 68 / 38 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -126,7 +128,8 @@ Total & 65 / 32 & 74 / 39 \\
 The evidence gate replayed B4's candidates three times on reset data. On the faulty shop it confirmed 32, found 2
 flaky, rejected 1 and left 30 unverified when its time limit ran out (median 21 minutes of gate time per run); on the
 clean shop it confirmed 39, rejected 6 and left 29 unverified. Reproducibility did not separate bugs from non-bugs:
-every confirmed finding was a false alarm, because the behaviours the rules misread (fuzzy search, sale prices,
+67 of the 71 confirmed findings were false alarms, and the gate confirmed a larger share of the false alarms (67
+of 125) than of the findings that showed real defects (4 of 14), because the behaviours the rules misread (fuzzy search, sale prices,
 demo text) are deterministic and reproduce perfectly. The LLM judge attached to confirmed findings called 26 of 32
 (faulty shop) and 29 of 39 (clean shop) of them bugs. On the development apps the same gate kept precision at 0.98
 (lock check); there the rules were right about the app's conventions, so reproduction filtered noise rather than
@@ -149,8 +152,8 @@ application's larger pages also shortened exploration.
 Besides the seeded faults, the testers flagged behaviour of the unmodified applications that we reproduced by hand
 and consider defects (Table~\ref{tab:real}). The Conduit and BookStack defects were reproduced on the clean
 applications (BookStack on its latest release) and reported to the maintainers; the PrestaShop candidates come from
-the held-out runs and were reproduced on the fault-free shop. \todo{author's confirmation of P1--P6 and their
-reports; maintainer responses}
+the held-out runs and were reproduced on the fault-free shop by a script and confirmed by the first author from its screenshots; they are
+not yet reported. \todo{maintainer responses; P1--P6 reports}
 
 \begin{table}[t]
 \caption{Previously unknown defects found by the studied testers (reports anonymised for review).}
@@ -172,7 +175,7 @@ P2 & PrestaShop & the carrier wizard accepts a name of only spaces & reproduced 
 P3 & PrestaShop & the carrier wizard shows ``Current size: undefined'' & reproduced \\
 P4 & PrestaShop & Stats $>$ Newsletter throws a JavaScript error & reproduced \\
 P5 & PrestaShop & product tabs keep \texttt{aria-selected} on the tab that was left & reproduced \\
-P6 & PrestaShop & attribute group and value forms accept a name of only spaces & reproduced \\
+P6 & PrestaShop & the attribute group form accepts a name of only spaces & reproduced \\
 \bottomrule
 \end{tabular}
 \end{table}

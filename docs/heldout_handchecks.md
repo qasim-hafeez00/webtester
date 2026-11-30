@@ -63,3 +63,9 @@ the catalog part of the search was not traced.
 reproduced yourself), then re-run the evaluation. If all six are confirmed (20 findings relabelled): faults found
 unchanged (0/15); B4 precision per distinct issue 4/32 (12%), gate-confirmed 3/32 (9%); clean false alarms 12.2 per
 run (61 in 5); H3 and H4 still missed (`logs/experiments/heldout_eval_d51_if_confirmed.md`).
+
+**Applied 30 Nov (D76).** The author confirmed HC1, HC2, HC3, HC6, HC7 and HC8 from the 04:02 screenshots and
+`report.json`, and ran `apply_handchecks.py` with those six ids (20 labels). HC8's evidence covers only the attribute
+group form, so the one finding on the attribute value form (`psclean3`, `updateattribute`) went back to `fp` (hand
+check pending). Final evaluation (`heldout_eval_d51.md`): faults found 0/15; B4 precision per finding 8/65 (12%), per
+distinct issue 4/32 (12%); clean false alarms 12.4 per run (62 in 5), 7.4 gate-confirmed; H1-H4 missed as before.

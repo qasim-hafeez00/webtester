@@ -4,8 +4,8 @@
 
 | Metric | Value | 95% interval |
 |---|---|---|
-| Precision, per finding | 0% (0/29) | 0%-12% |
-| Precision, per distinct issue | 0% (0/4) | 0%-60% |
+| Precision, per finding | 17% (5/29) | 6%-36% |
+| Precision, per distinct issue | 25% (1/4) | 1%-81% |
 | Findings per distinct issue | 7.25 | |
 | Total recall per run | 0%, 0%, 0%, 0%, 0% | |
 | Oracle-conditioned recall per run | 0%, 0%, 0%, 0%, 0% | |
@@ -39,16 +39,16 @@ First failed stage: {'S7_matched': 11, 'S2_triggered': 53, 'S1_reached': 11}
 
 | Metric | Value | 95% interval |
 |---|---|---|
-| Precision, per finding | 0% (0/65) | 0%-6% |
-| Precision, per distinct issue | 0% (0/32) | 0%-11% |
-| Precision, gate-confirmed | 0% (0/32) | 0%-11% |
-| Precision, confirmed minus judge rejects | 0% (0/26) | 0%-13% |
+| Precision, per finding | 12% (8/65) | 5%-23% |
+| Precision, per distinct issue | 12% (4/32) | 4%-29% |
+| Precision, gate-confirmed | 9% (3/32) | 2%-25% |
+| Precision, confirmed minus judge rejects | 12% (3/26) | 2%-30% |
 | Findings per distinct issue | 2.03 | |
 | Total recall per run | 0%, 0%, 0%, 0%, 0% | |
 | Oracle-conditioned recall per run | 0%, 0%, 0%, 0%, 0% | |
 | Faults found in any run | 0/15 | |
-| Clean-app false alarms per run | 13.6 (68 in 5 runs) | 10.5609-17.2412 |
-| Clean-app false alarms per 100 armed checks | 1.4055 | 1.0915-1.7819 |
+| Clean-app false alarms per run | 12.4 (62 in 5 runs) | 9.507-15.8962 |
+| Clean-app false alarms per 100 armed checks | 1.2815 | 0.9825-1.6429 |
 | Gate recall loss | None | |
 
 Recall funnel (passed / measured, fault x run):
@@ -61,6 +61,6 @@ First failed stage: {'S7_matched': 9, 'S2_triggered': 54, 'S1_reached': 12}
 
 ## Confidence score
 
-in-sample (one app only); n = 94, positives 0; average precision 0.0, Brier 0.0006
+in-sample (one app only); n = 94, positives 13; average precision 0.976, Brier 0.0366
 
 Blind-check kappa: pending: the user's blind labels are empty

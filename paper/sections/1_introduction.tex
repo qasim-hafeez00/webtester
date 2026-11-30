@@ -27,14 +27,14 @@ On the development applications the locked rule-based tester found a median of 5
 (BookStack) reachable faults per run. On the held-out application it found none of 15 in any of five runs, and so
 did the crawler, the exploration-only LLM tester and Crawljax; all four testable pre-registered targets
 were missed. The funnel shows two losses: 8 of the 15 faults were never triggered by any tester within the budget,
-and every triggered fault was missed by the rules, which instead raised 13.6 false alarms per run on the fault-free
-twin, every one of them reproducible. The rules had encoded conventions of the development applications (exact
+and every triggered fault was missed by the rules, which instead raised 12.4 false alarms per run on the fault-free
+twin, 7.4 of them confirmed by replay. The rules had encoded conventions of the development applications (exact
 search, one price per product, real content) that the third application does not share.
 
 Two further lessons come from the development history and the gate. Oracles that the LLM proposes test the effect
 of the agent's own action, so they miss content that is wrong on arrival: they caught 4 of 6 semantic faults on
 Conduit and 0 of 13 on BookStack. And replay proves that a finding reproduces, not that it is a bug: on the held-out
-application the gate confirmed 71 findings, all false alarms.
+application the gate confirmed 71 findings, 67 of them false alarms.
 
 Contributions:
 \begin{itemize}[leftmargin=*]
@@ -46,5 +46,5 @@ Contributions:
   or misfire on an unseen one, and of what replay-based gating confirms and loses;
   \item an open tester with parallel LLM explorers, a shared frontier (34--48\% fewer duplicate actions), consistency
   rules from a table of 163 fault families, and a replay gate, together with the full artifact;
-  \item \todo{N} previously unknown defects reported to the maintainers of the subject applications.
+  \item 13 previously unknown defects in the subject applications (seven reported to the maintainers so far).
 \end{itemize}

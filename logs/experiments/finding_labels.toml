@@ -3508,7 +3508,7 @@ label = "fp"  # a role's link opens its Edit Role page by design (as the users l
 by = "claude"
 
 ["20261127-005733_prestashop_b0_n4_psrep1"."page_error|Cannot read properties of undefined (reading <s>)"]
-label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+label = "new: PrestaShop's Stats > Newsletter page throws a JS error"  # HC6 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261127-005733_prestashop_b0_n4_psrep1"."console_error|Error loading new contributors: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<"]
@@ -3552,7 +3552,7 @@ label = "fp"  # hand check pending (HC4): dashboard widget loading indicator sta
 by = "claude"
 
 ["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R23m|/webtestpilot/*?controller&token|wildcard|%"]
-label = "fp"  # hand check pending (HC3): back-office search for '%' returns unrelated results | held-out
+label = "new: PrestaShop's back-office search treats '%' as a wildcard"  # HC3 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R17|/women/*#/*|empty|quantity"]
@@ -3572,11 +3572,11 @@ label = "fp"  # an e-mail typed into the newsletter or guest-checkout form is no
 by = "claude"
 
 ["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
-label = "fp"  # hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload | held-out
+label = "new: PrestaShop's carrier wizard shows 'Current size: undefined' for the logo"  # HC1 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261127-013636_prestashop_b4_n4_psrep1"."consistency|R17|/webtestpilot/*?controller&token|blank|name"]
-label = "fp"  # hand check pending (HC2): carrier wizard accepts a name of only spaces | held-out
+label = "new: PrestaShop's carrier wizard accepts a carrier name of only spaces"  # HC2 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261127-013636_prestashop_b4_n4_psrep1"."consistency|I-create|/webtestpilot/*?controller&token|carrier x9"]
@@ -3584,7 +3584,7 @@ label = "fp"  # the carrier wizard is multi-step: the carrier exists only after 
 by = "claude"
 
 ["20261127-021013_prestashop_b0_n4_psrep2"."page_error|Cannot read properties of undefined (reading <s>)"]
-label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+label = "new: PrestaShop's Stats > Newsletter page throws a JS error"  # HC6 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261127-021013_prestashop_b0_n4_psrep2"."console_error|GraphQL execution errors for query <s>"]
@@ -3700,7 +3700,7 @@ label = "fp"  # blockwishlist's client query cut off when the crawler leaves the
 by = "claude"
 
 ["20261127-040159_prestashop_b0_n4_psrep3"."page_error|Cannot read properties of undefined (reading <s>)"]
-label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+label = "new: PrestaShop's Stats > Newsletter page throws a JS error"  # HC6 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261127-040159_prestashop_b0_n4_psrep3"."console_error|Error loading new contributors: TypeError: Failed to fetch\n    at http://<n>.<n>.<n>.<n>:<n>/modules/ps_distributionapiclient/views/js/vue/assets/index.js?<n>.<"]
@@ -3764,7 +3764,7 @@ label = "fp"  # the product page's Quantity field is a count, not a name; an emp
 by = "claude"
 
 ["20261129-023856_prestashop_b0_n4_psrep4"."page_error|Cannot read properties of undefined (reading <s>)"]
-label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+label = "new: PrestaShop's Stats > Newsletter page throws a JS error"  # HC6 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-023856_prestashop_b0_n4_psrep4"."console_error|GraphQL execution errors for query <s>"]
@@ -3796,7 +3796,7 @@ label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns 
 by = "claude"
 
 ["20261129-031952_prestashop_b4_n4_psrep4"."consistency|R64|/women/*#/*|tabpanel|description"]
-label = "fp"  # hand check pending (HC7): product page tab reported selected with its panel hidden after another tab is clicked | held-out
+label = "new: PrestaShop's product tabs keep aria-selected on the tab that was left"  # HC7 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-031952_prestashop_b4_n4_psrep4"."consistency|R05|/login?back|phantom"]
@@ -3816,7 +3816,7 @@ label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns 
 by = "claude"
 
 ["20261129-034248_prestashop_b0_n4_psrep5"."page_error|Cannot read properties of undefined (reading <s>)"]
-label = "fp"  # hand check pending (HC6): JS error on AdminStats module=statsnewsletter | held-out
+label = "new: PrestaShop's Stats > Newsletter page throws a JS error"  # HC6 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R20d|/women/*#/*|price"]
@@ -3840,7 +3840,7 @@ label = "fp"  # the item ('Forecast 2026', 'Orders') was shown in the back offic
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R23m|/webtestpilot/*?controller&token|wildcard|%"]
-label = "fp"  # hand check pending (HC3): back-office search for '%' returns unrelated results | held-out
+label = "new: PrestaShop's back-office search treats '%' as a wildcard"  # HC3 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R23|/women/*#/*|recall|/webtestpilot/*/sell/orders"]
@@ -3852,7 +3852,7 @@ label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns 
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R64|/women/*#/*|tabpanel|description"]
-label = "fp"  # hand check pending (HC7): product page tab reported selected with its panel hidden after another tab is clicked | held-out
+label = "new: PrestaShop's product tabs keep aria-selected on the tab that was left"  # HC7 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R01x|/|placeholder|lorem ipsum"]
@@ -3860,7 +3860,7 @@ label = "fp"  # the benchmark's demo content (slider, custom text block) is Lore
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
-label = "fp"  # hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload | held-out
+label = "new: PrestaShop's carrier wizard shows 'Current size: undefined' for the logo"  # HC1 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R05|/login|phantom"]
@@ -3868,7 +3868,7 @@ label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns 
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R17|/webtestpilot/*?controller&token|blank|name"]
-label = "fp"  # hand check pending (HC2): carrier wizard accepts a name of only spaces | held-out
+label = "new: PrestaShop's carrier wizard accepts a carrier name of only spaces"  # HC2 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-042119_prestashop_b4_n4_psrep5"."consistency|R20d|/women/*|price"]
@@ -3948,7 +3948,7 @@ label = "fp"  # hand check pending (HC4): dashboard widget loading indicator sta
 by = "claude"
 
 ["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R23m|/webtestpilot/*?controller&token|wildcard|%"]
-label = "fp"  # hand check pending (HC3): back-office search for '%' returns unrelated results | held-out
+label = "new: PrestaShop's back-office search treats '%' as a wildcard"  # HC3 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R17|/women/*#/*|empty|quantity"]
@@ -3960,7 +3960,7 @@ label = "fp"  # 'Add first address' opens 'New address', 'Information' opens 'Yo
 by = "claude"
 
 ["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R64|/women/*#/*|tabpanel|description"]
-label = "fp"  # hand check pending (HC7): product page tab reported selected with its panel hidden after another tab is clicked | held-out
+label = "new: PrestaShop's product tabs keep aria-selected on the tab that was left"  # HC7 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R21s|/address|choice|state"]
@@ -3980,7 +3980,7 @@ label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns 
 by = "claude"
 
 ["20261129-052642_prestashop_b4_n4_psclean2"."consistency|R17|/webtestpilot/*?conf&controller&id_attribute_group&token|blank|name_1"]
-label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+label = "new: PrestaShop's attribute group and value forms accept a name of only spaces"  # HC8 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R01x|/|placeholder|lorem ipsum"]
@@ -4028,7 +4028,7 @@ label = "fp"  # hand check pending (HC5): address form State reads 'Please choos
 by = "claude"
 
 ["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R17|/webtestpilot/*?conf&controller&id_attribute_group&token|blank|name_1"]
-label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+label = "new: PrestaShop's attribute group and value forms accept a name of only spaces"  # HC8 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R20|/stationery/*#/*|name|/<n>-paper_type-ruled"]
@@ -4056,7 +4056,7 @@ label = "harness: R10 gave the click on 'Add new attribute' / 'Add new value' th
 by = "claude"
 
 ["20261129-060240_prestashop_b4_n4_psclean3"."consistency|R17|/webtestpilot/*?conf&controller&token|blank|name_1"]
-label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+label = "fp"  # hand check pending: this is the attribute VALUE form (updateattribute); HC8's evidence covers only the attribute group form (D51 s7, 30 Nov) | held-out
 by = "claude"
 
 ["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R01x|/|placeholder|lorem ipsum"]
@@ -4112,11 +4112,11 @@ label = "fp"  # PS_SEARCH_FUZZY = 1 in the benchmark shop: fuzzy search returns 
 by = "claude"
 
 ["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R17|/webtestpilot/*?conf&controller&id_attribute_group&token|blank|name_1"]
-label = "fp"  # hand check pending (HC8): attribute group / value form accepts a name of only spaces | held-out
+label = "new: PrestaShop's attribute group and value forms accept a name of only spaces"  # HC8 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-063825_prestashop_b4_n4_psclean4"."consistency|R01|/webtestpilot/*?controller&token|undefined"]
-label = "fp"  # hand check pending (HC1): carrier wizard shows 'Current size: undefined' under the logo upload | held-out
+label = "new: PrestaShop's carrier wizard shows 'Current size: undefined' for the logo"  # HC1 reproduced by the author on the clean shop (D51 s7) | author-confirmed
 by = "claude"
 
 ["20261129-123947_prestashop_b4_n4_psclean5"."consistency|R01x|/|placeholder|lorem ipsum"]
