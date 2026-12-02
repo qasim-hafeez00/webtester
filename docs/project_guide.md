@@ -15,6 +15,7 @@ This is a living document. It explains the whole project, from the idea to the c
 
 | Date | Change | Sections |
 |---|---|---|
+| 2 Dec 2026 | First maintainer response: BookStack fixed B2 (non-numeric id answers 500; Codeberg #6272) in commit 26fb1660e5 on 1 Dec, for the next feature release. B1, B3 still unanswered | 13 |
 | 30 Nov 2026 | PrestaShop held-out finished and evaluated (D73): no tester found any of the 15 reachable faults; targets H1-H4 missed, H5 not computable; the PS01 'detections' relabelled after the clean shop showed the same finding (I109); Crawljax baseline built and running (D70a-b); framing ISSTA Option B (D71); paper results, discussion, abstract drafted | header, 7.12, 14 |
 | 27 Nov 2026 | Night 4 completed on v5.0 (5 valid runs per app; BookStack 6 of 13 faults per run vs 2 for v4, p = 0.008); v5.0.1 locked (I98 crash fix, per-role logins); PrestaShop set up as the held-out app, its faults read only after the lock (16 faults, 15 reachable); D51 pre-registration signed; held-out runs started; 7 real bugs reported upstream (Conduit 4, BookStack 3); scope cut for ISSTA (D66); Crawljax baseline written; first AI draft of the paper's stable sections (author to rewrite). New §7.11, §11.9 filled; §13, §14 updated | header, 7.11, 11.9, 13, 14 |
 | 3 Nov 2026 | v5.0 locked (D63-D64): live pilots, the causes of the faults they reached but did not report, four rule changes and one new rule each (R19r, R22h), one noisy rule left out (R71), the lock re-measured. Conduit now finds all 8 of its reachable faults in the recorded runs; BookStack stays at 8 of 13; precision 98-99%. New §7.10 | header, 7.10 |
@@ -2660,7 +2661,7 @@ rows below are from 27 Nov; section 7.12 has the final results.*
 | RQ2 (G2) | v4: gated precision 88% (Conduit), 48% (BookStack); recall loss 2.5-5%. v5 lock: 98-99% of findings real, 0.2-0.4 false alarms per clean run | Precision problem solved on the development apps; the held-out app decides whether it transfers |
 | RQ3 (G3) | v3 LLM checks: BookStack 0 of 13. v5.0 live (Night 4): Conduit 7 of 8 across runs, BookStack 6 of 13 per run (v4: 2) | Strong on the apps it was built on; PrestaShop is the test |
 | Held-out | PrestaShop set up, faults read after the lock, D51 signed, runs started 27 Nov | Result expected about 28 Nov |
-| Real bugs | 7 reported (Conduit 4, BookStack 3); none acknowledged yet | Target: at least 5 new, 2 acknowledged |
+| Real bugs | 13 new (C1-C4, B1-B3, P1-P6); 7 reported; 1 acknowledged and fixed (BookStack #6272, 1 Dec) | Target: at least 5 new, 2 acknowledged |
 | Engineering | v5.0.1 locked and pushed; Crawljax baseline written; paper draft of stable sections | Crawljax still to build and run |
 
 The system and the measurement pipeline are complete and locked. The development results are strong and replicated

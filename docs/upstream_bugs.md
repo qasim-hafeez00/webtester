@@ -98,3 +98,13 @@ BookStack B1-B3: filed by the user on Codeberg.
 - B2: codeberg.org/bookstack/bookstack/issues/6272 (26 Nov 2026, 17:12 CET), same account; posted with the assistant's reference draft nearly verbatim; Browser Details filled (Microsoft Edge 158, Windows 11).
 - B3: codeberg.org/bookstack/bookstack/issues/6273 (resubmitted by the user, Codeberg time 26 Nov 2026, 20:58 CET), Browser Details filled.
 - #6271 Browser Details still empty on 27 Nov.
+
+## Maintainer responses
+
+| # | Bug | Response (checked via Codeberg API, 2 Dec 2026) |
+|---|---|---|
+| #6272 | B2 | **Acknowledged and fixed.** Maintainer (danb, owner) added it to milestone "Next Feature Release" (~27 Nov), fixed it in commit `26fb1660e5630ca74423be080a544404d227e283` (1 Dec 2026, 16:09 UTC, "URLs: Improved handling of unexpected path param type"; "Prevented a 500 response due to type error, by changing param types to be string which are converted manually as needed. Just for pages and users."; files `app/Entities/Controllers/PageController.php`, `app/Users/Controllers/UserController.php`, `tests/Entity/PageDraftTest.php`, `tests/User/UserManagementTest.php`), commented "I've improved the handling as suggested", closed 1 Dec 2026 17:13 CET. Ships in the next feature release. |
+| #6271 | B1 | open, no reply, no milestone (2 Dec) |
+| #6273 | B3 | open, no reply, no milestone (2 Dec) |
+| C1-C4 | Conduit | not checked on 2 Dec (repo dormant) |
+

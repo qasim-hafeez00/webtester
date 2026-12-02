@@ -249,7 +249,7 @@ Besides the seeded faults, the testers flagged behaviour of the unmodified appli
 and consider defects (Table~\ref{tab:real}). The Conduit and BookStack defects were reproduced on the clean
 applications (BookStack on its latest release) and reported to the maintainers; the PrestaShop candidates come from
 the held-out runs and were reproduced on the fault-free shop by a script and confirmed by the first author from its screenshots; they are
-not yet reported. \todo{maintainer responses; P1--P6 reports}
+not yet reported. The BookStack maintainer fixed B2 within a week of the report, for the release after v26.09.3. \todo{other maintainer responses; P1--P6 reports}
 
 \begin{table}[t]
 \caption{Previously unknown defects found by the studied testers (reports anonymised for review).}
@@ -264,7 +264,7 @@ C2 & Conduit & a duplicate user name or e-mail on update answers 500 & reported 
 C3 & Conduit & the password is not trimmed on update, locking the user out; blank names accepted & reported \\
 C4 & Conduit & the bio and image cannot be cleared & reported \\
 B1 & BookStack & search treats \texttt{\%} and \texttt{\_} as wildcards & reported \\
-B2 & BookStack & a non-numeric id in draft and user addresses answers 500 & reported \\
+B2 & BookStack & a non-numeric id in draft and user addresses answers 500 & fixed \\
 B3 & BookStack & the skip link has no target on guest pages & reported \\
 P1 & PrestaShop & back-office search treats \texttt{\%} as a wildcard (all 46 entities match) & reproduced \\
 P2 & PrestaShop & the carrier wizard accepts a name of only spaces & reproduced \\
