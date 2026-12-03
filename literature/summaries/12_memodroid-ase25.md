@@ -45,5 +45,3 @@
   - The novelty boundary to state: *experience reuse across runs* (MemoDroid) vs. *coordination within a run* (ours).
 - **Plugin design:** it shows that memory can be added on top of existing testers. We could similarly make the frontier pluggable over any worker policy, which also makes ablations simpler.
 
-## Your summary (150–250 words, your own words)
-<!-- Write only after reading the full PDF -->

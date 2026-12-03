@@ -94,5 +94,4 @@
 - **G2 support:** its feature-inference precision of 0.55 is more evidence that LLM inferences need a verification step.
 - **Baseline:** Crawljax is cheap and gets 12% feature coverage. It is a reasonable B0 (non-LLM) reference.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->
+

@@ -45,5 +45,3 @@
 - **Backup base paper (Q1):** its 6-app coverage benchmark and baselines are a ready-made comparison if WebTestPilot's artifact fails.
 - **Evaluation precedent:** follow its practice of computing states with *one fixed abstraction for every condition* when comparing tools.
 
-## Your summary (150–250 words, your own words)
-<!-- Write only after reading the full PDF -->

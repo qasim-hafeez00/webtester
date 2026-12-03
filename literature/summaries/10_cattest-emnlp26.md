@@ -98,5 +98,3 @@
   - The per-episode Docker deploy/teardown is the reset mechanism our evidence gate needs.
 - **Metric to borrow:** the R-score/P-score pair is exactly the recall/precision framing we use for G2.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->

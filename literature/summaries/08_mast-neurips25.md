@@ -67,5 +67,4 @@ Failure shares from Fig. 1:
   - FC3 verification failures (8.2% + 9.1%): reporting a bug without real verification. **Our evidence gate is the "multi-level verification" the authors call for.**
 - **Method to borrow:** we use MAST plus the RippleGUItester and PinATA taxonomies as the **coding scheme for our failure analysis**, and measure inter-rater κ if a second annotator is available.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->
+

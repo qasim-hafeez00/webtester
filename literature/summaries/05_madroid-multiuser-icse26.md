@@ -66,5 +66,4 @@
   - "Restart and replay to the step before the error" is the same mechanism our fresh-session replay needs.
   - The ablation design (Operator only, +Coordinator, +Observer) is a model for our component-by-component ablations.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->
+

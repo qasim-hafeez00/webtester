@@ -79,5 +79,3 @@
 - **Baseline:** PinATA is the baseline WebTestPilot beat (precision 0.26). It is also open source, so it can serve as a "no gate" reference.
 - **Taxonomy:** its 5 error categories become the starting codes for our failure analysis.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->

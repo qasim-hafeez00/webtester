@@ -81,5 +81,4 @@
   - Perceptual hash plus structural similarity is another candidate state-ID method.
 - **Cost reference:** about $0.32 per scenario with GPT-4V, a benchmark for our cost-per-finding metric.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->
+

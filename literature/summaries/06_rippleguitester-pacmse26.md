@@ -78,5 +78,4 @@ Models: GPT-5.2 for the Generator and Detector, Claude Opus 4.5 for the Executor
   - Their FP categories become our **failure-analysis codebook** for rejected and flaky findings.
 - **Difference from us:** their oracle is differential (pre vs. post build). Ours is spec-free and inferred from exploration. Both rely on execution evidence.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->
+

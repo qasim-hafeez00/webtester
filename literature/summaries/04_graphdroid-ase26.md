@@ -93,5 +93,4 @@
 - **G1 novelty boundary:** it parallelizes *reasoning*, not *execution*. Our multi-browser shared frontier is a different axis, so we should cite it as complementary.
 - **State abstraction:** max(DOM Jaccard, visual cosine) > τ is an alternative to our structural hash. We should report sensitivity to τ, as they do (Table 3).
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->
+

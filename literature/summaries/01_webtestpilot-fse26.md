@@ -109,5 +109,4 @@
   - Spec-free exploration with all faults active is a different task. For example, 5 of the 18 faults can only fire if the spec's literal is typed.
   - Our use (D31–D37) reports exposure and detection on the 13 reachable faults, and treats their numbers as context.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here: Problem → Method → Data → Results → Limitations → Relevance -->
+

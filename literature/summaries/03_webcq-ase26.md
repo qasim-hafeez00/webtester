@@ -89,5 +89,3 @@
   - Their N = 3/5/8/12 design and A12 statistics are precedent for our scaling curve.
 - **Possible baseline:** their artifact is on Zenodo. Running WebCQ on our apps would give us a non-LLM coordinated baseline.
 
-## Your summary (150–250 words, your own words)
-<!-- Write here -->
