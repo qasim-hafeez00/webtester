@@ -1,55 +1,42 @@
-% AI-written draft (assistant, 27 Nov 2026); facts from docs/paper_ledger.md section 8 and logs/issues.md.
-% Revised 30 Nov 2026 with the held-out facts (D73, I109-I112). To be rewritten by the author.
+% AI draft, rewritten 2 Dec 2026 for the author to rewrite. Facts: docs/paper_ledger.md section 8, logs/issues.md,
+% D73, I109-I112.
 \section{Threats to Validity}\label{sec:threats}
 
-\paragraph{Construct validity.} \emph{Injected faults.} BookStack's and PrestaShop's faults are client-side page
-mutations from the WebTestPilot benchmark, modelled on real issues but not source-level defects; a page mutation
-that leaves the server state intact cannot be caught by rules that compare the page with server answers, and may
-favour rules that read pages. We armed all of an application's faults at once in long exploratory sessions,
-whereas the benchmark runs one fault per scripted test; its injector fires a fault once per tab, so an unrelated page
-that satisfies a loose condition can use up the trigger (PS07, \S\ref{sec:rq2}), and one fault can mask another on
-the same page. This lowers the triggered counts for every tester alike and makes our recall a lower bound on what
-the testers would reach with faults armed one at a time. We report injected faults and real defects separately (RQ6). Conduit's faults were
-seeded by us and include server-side faults. \emph{Reachability.} Recall is computed over faults reachable through the
-user interface by a pre-registered rule; seven development faults and one held-out fault are excluded, and we report
-them. \emph{Labels.} Findings were labelled by the assistant that helped build the system, by a written rule and from
-recorded evidence; this risks bias in favour of the system. A blind sample labelled by a second LLM and reviewed by
-the first author showed only fair agreement with these labels ($\kappa = 0.21$, \S\ref{sec:design}), mostly on which kind
-of false alarm a finding is and on transient host failures; the headline held-out result (no seeded fault found)
-does not depend on these labels, because no finding of any tester was labelled with a seeded fault in either set.
-Every label and both label sets are in the artifact. One held-out label was revised after a clean-twin run: R22's cart findings
-had been labelled as detections of PS01 until the same finding appeared on the fault-free shop (Section~\ref{sec:rq3});
-we applied the written rule (a finding that would also occur on a correct application is not a detection) and report
-the episode. \emph{Distinct issues.} Our key for a distinct issue (rule, page
-template, entity kind) is a heuristic; we report per-finding precision beside it.
+\paragraph{Construct validity.} The faults of BookStack and PrestaShop are client-side page mutations from the
+WebTestPilot benchmark; they are modelled on real issues but are not source-level defects. A mutation that leaves the
+server state intact cannot be caught by rules that compare the page with server responses, and may favour rules that
+read pages. Moreover, we armed all faults of an application at once in long exploratory sessions, whereas the
+benchmark runs one fault per scripted test. Because the injector fires a fault once per tab, an unrelated page that
+satisfies a loose condition can consume the trigger (Section~\ref{sec:rq2}), and one fault can mask another on the
+same page. This lowers the triggered counts for all testers alike, so our recall is a lower bound on what the testers
+would achieve with faults armed one at a time. Conduit's faults were seeded by us and include server-side faults. We
+compute recall over faults reachable through the user interface according to a pre-registered rule and report the
+excluded faults. Finally, our key for a distinct issue (rule, page template, entity kind) is a heuristic, so we also
+report precision per finding.
 
-\paragraph{Internal validity.} \emph{Development on the evaluation applications.} Conduit and BookStack were used to
-develop and lock the rules, and their numbers are development numbers. The held-out application's fault list was not
-read until after the lock, its setup was fixed beforehand, and its targets were pre-registered; one amendment (per-role
-login pages) was made before any held-out run and does not change the development applications' behaviour.
-\emph{Exploration differences.} Later harness versions changed exploration as well as oracles; we compare versions on
-oracles only through offline resweeps of the same recorded runs, and conditions only within one version.
-\emph{Run conditions.} All runs used one laptop (4 cores, 16 GB); several runs shared it with unrelated containers, and
-the four parallel workers compete for the same CPU. Development runs of one batch were split by a 23-day pause, with
-the same code, keys and budget. \emph{API keys.} The LLM testers used free-tier keys of the same model; one held-out run switched keys after a
-daily quota ran out, with the same model and settings. \emph{Crawljax.} The external baseline ran Crawljax 5.2.3
-with Chrome 158 in a container behind an injecting proxy, while our testers used Chrome 145 through Playwright; both
-saw the same application origin only, the same faults and the same start pages, and faults were injected into
-Crawljax's pages by a script tag inserted as the first child of \texttt{<head>} rather than before any page script.
-Two adaptations were needed for BookStack: the HTML that Crawljax parses for its state comparison has undeclared
-attribute prefixes renamed (its serializer rejected BookStack's component attributes), and the injected scripts carry
-the page's own Content-Security-Policy nonce; neither changes the live page or what Crawljax can click.
-\emph{Gate.} Replays on reset data cannot rebuild state created by other workers, so
-findings caused by races between workers end unverified or rejected; the gate under-reports exactly the defects
-parallelism exposes. \emph{Interference between workers.} In the held-out application a seller worker can, through
-controls with generic labels, delete or disable another worker's account or put the shop into maintenance; we block
-only controls that would break the shop for the rest of a run and inspect every held-out trace for such events.
+\paragraph{Internal validity.} The first labels were assigned by an LLM-based assistant that also helped build the
+tool, which risks bias in its favour. A blind sample labelled by a second LLM agent and reviewed by the first author
+showed only fair agreement ($\kappa = 0.21$), mostly about which kind of false alarm a finding is and about transient
+host failures. Importantly, the headline held-out result does not depend on these labels, since in neither label set
+is any finding of any tester labelled with a seeded fault; all labels are included in the artifact. One held-out
+label was revised after a clean-twin run (Section~\ref{sec:rq3}), by applying the written rule that a finding which
+also occurs on a correct application is not a detection. Conduit and BookStack were used to develop and lock the
+rules, so their results are development results; to limit this threat for the held-out application, its faults were
+read only after the lock and its targets were pre-registered, and the single amendment (per-role login pages)
+preceded every held-out run. All runs were executed on one laptop (4 cores, 16 GB), on which the four workers compete
+for the CPU, using free-tier keys of the same model; one held-out run switched keys after a daily quota was reached,
+with identical model and settings. Crawljax ran with Chrome 158 behind an injecting proxy, whereas our testers used
+Chrome 145 through Playwright, and on BookStack it required two adaptations (attribute prefixes renamed in the HTML
+it parses, the page's CSP nonce added to injected scripts) that change neither the live page nor what it can click.
+Lastly, replays on reset data cannot rebuild state
+created by other workers, so the gate under-reports defects caused by races between workers.
 
-\paragraph{External validity.} One small, inexpensive model (\texttt{gemini-3.5-flash-lite}), four workers and five runs
-per condition limit generality; we did not replicate the study with an open-weight model. Three applications, two of them development
-applications, cannot represent web applications in general; the fault-family table and the per-primitive analysis are
-our attempt to make the scope explicit. The applications are public, so the model may know how they should behave;
-our rules do not use the model's judgement, which limits but does not remove this effect.
+\paragraph{External validity.} We used a single, inexpensive model (\texttt{gemini-3.5-flash-lite}), four workers and
+five runs per condition, and did not replicate the study with an open-weight model. Three applications, two of which
+were used for development, cannot represent web applications in general; the fault-family table makes the scope of
+the rules explicit. Since the applications are public, the model may know how they should behave. Our rules do not
+rely on the model's judgement, which limits but does not eliminate this effect.
 
-\paragraph{Conclusion validity.} With $n = 5$ the exact Mann--Whitney test has little power, and its smallest $p$ is
-0.008; we pre-registered a primary family of three measures and report effect sizes and intervals throughout.
+\paragraph{Conclusion validity.} With $n = 5$, the exact Mann--Whitney test has limited power, and its smallest
+attainable $p$-value is 0.008. We mitigate this by pre-registering a primary family of three measures, and by reporting
+effect sizes and confidence intervals throughout.

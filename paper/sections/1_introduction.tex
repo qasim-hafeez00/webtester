@@ -1,50 +1,64 @@
-% Draft (assistant, 29 Nov 2026), Option B framing (D71). AI-written at the author's request, to be rewritten in full
-% by the author. Numbers marked \todo come from `webtester evaluate` after the held-out queue; never fill by hand.
+% AI draft, rewritten 2 Dec 2026 in the register of the base paper (WebTestPilot, FSE'26) and recent ISSTA
+% empirical studies, for the author to rewrite. Facts: docs/paper_ledger.md, logs/experiments/heldout_eval_d51.md.
 \section{Introduction}\label{sec:intro}
 
-LLM agents can now operate a browser well enough to explore a web application on their own, which makes autonomous
-end-to-end testing plausible: give an agent a URL and let it find bugs. Whether this works depends on the oracle. The
-strongest recent system, WebTestPilot~\cite{webtestpilot-fse26}, reaches high precision and recall because a
-natural-language specification is given for every test. Without one, LLM testers flag passing behaviour as
-failing~\cite{autonomous-web-agents-testers-issta25}, and implicit oracles (crashes, server errors, console errors)
-see only faults that announce themselves. Most published evaluations also measure a tester on applications its
-authors studied while building it, so it is rarely clear how much of a reported result carries over to an application
-nobody tuned for.
+Web applications serve business-critical functions such as commerce, documentation and collaboration, and
+end-to-end (E2E) testing remains the primary safeguard of their behaviour as experienced by end users. Because
+scripted E2E tests are costly to write and fragile to maintain~\cite{autonomous-web-agents-testers-issta25},
+automated web testing has long been studied, through crawling~\cite{crawljax-tweb12}, model-based and search-based
+exploration~\cite{web-testing-slr-jss25}, and reinforcement learning~\cite{webexplor-icse21,webcq-ase26}. Recent advances in large language model (LLM) agents,
+which can perceive a page and operate a browser, open a new possibility: an agent that receives only the address
+of an application, explores it autonomously and reports the bugs it encounters.
 
-This paper is an empirical study of that gap. We ask what specification-free web testers find, on the applications
-they were developed on and on one they were not, and \emph{where} they lose the faults they miss. We study four
-testers at equal budget: a breadth-first crawler with implicit oracles, Crawljax~\cite{crawljax-tweb12},
-parallel LLM explorers with implicit oracles, and the same explorers with a set of deterministic consistency rules and
-a reproduce-before-report gate. The last tester we built ourselves over two months on two development applications
-(Conduit and BookStack); we then locked its code and ran a pre-registered evaluation on a third application,
-PrestaShop, whose injected faults we had not read.
+Whether such an agent finds bugs hinges on its test oracle. The strongest recent system,
+WebTestPilot~\cite{webtestpilot-fse26}, achieves 96\% precision and recall on a benchmark of injected bugs, but it
+receives a natural-language test requirement for every bug, and thus knows which flow to run and what the page
+should show. Without such a specification, LLM testers frequently flag correct behaviour as
+faulty~\cite{autonomous-web-agents-testers-issta25}, and implicit oracles such as server errors and uncaught
+exceptions reveal only the faults that announce themselves~\cite{webcq-ase26,web-gui-empirical-arxiv26}. Specification-free testers therefore
+rely on oracles that encode assumptions about how web applications behave. These assumptions are typically
+developed and tuned on the same applications on which the tester is later evaluated. As a result, it remains unclear
+how much of a reported detection rate stems from the tester and how much from its familiarity with the evaluation
+subjects, and, when a tester misses a fault, at which point the fault was lost.
 
-To explain misses rather than only count them, we follow every injected fault through a recall funnel: was the faulty
-page reached, did the fault fire, could a browser observe it, was any oracle armed on that page, was a finding raised,
-did it survive replay, and was it matched to the fault. The funnel turns a recall number into a diagnosis.
+To fill this gap, we conduct an empirical study of specification-free web testers on applications they were
+developed on and on an application none of them was developed on. We study four testers under an equal budget: a
+breadth-first crawler with implicit oracles (\bfs), the established crawler Crawljax~\cite{crawljax-tweb12}, a
+parallel LLM explorer with implicit oracles (\llmexp), and \sys, which extends the same explorer with a shared run
+memory, deterministic consistency rules and a reproduce-before-report gate. We developed \sys over two months on two
+open-source applications, Conduit and BookStack, then locked its code and evaluated all testers under a
+pre-registered protocol on a third application, PrestaShop, whose injected faults we did not read until after the
+lock. To explain misses rather than merely count them, we trace every injected fault through a \emph{recall funnel}
+that records whether the faulty page was reached, whether the fault was triggered, whether any oracle was armed on
+the page, and whether a finding was raised, confirmed by replay and matched to the fault.
 
-On the development applications the locked rule-based tester found a median of 5 of 8 (Conduit) and 6 of 13
-(BookStack) reachable faults per run. On the held-out application it found none of 15 in any of five runs, and so
-did the crawler, the exploration-only LLM tester and Crawljax; all four pre-registered targets on detection and
-precision were missed. The funnel shows two losses: 8 of the 15 faults were never triggered by any tester within the budget,
-and every triggered fault was missed by the rules, which instead raised 12.4 false alarms per run on the fault-free
-twin, 7.4 of them confirmed by replay. The rules had encoded conventions of the development applications (exact
-search, one price per product, real content) that the third application does not share.
-
-Two further lessons come from the development history and the gate. Oracles that the LLM proposes test the effect
-of the agent's own action, so they miss content that is wrong on arrival: they caught 4 of 6 semantic faults on
-Conduit and 0 of 13 on BookStack. And replay proves that a finding reproduces, not that it is a bug: on the held-out
-application the gate confirmed 71 findings, 67 of them false alarms.
-
-Contributions:
+Our study yields the following main findings:
 \begin{itemize}[leftmargin=*]
-  \item a pre-registered held-out evaluation of specification-free web testers, with locked code, a fault list read only
-  after the lock, and every target reported whether met or missed;
-  \item a recall funnel that attributes each missed fault to the stage where it was lost, applied to four testers on
-  three applications;
-  \item a cause analysis of why consistency rules and LLM-proposed checks that work on the development applications fail
-  or misfire on an unseen one, and of what replay-based gating confirms and loses;
-  \item an open tester with parallel LLM explorers, a shared frontier (34--48\% fewer duplicate actions), consistency
-  rules from a table of 163 fault families, and a replay gate, together with the full artifact;
-  \item 13 previously unknown defects in the subject applications (seven reported to the maintainers so far, one already fixed).
+  \item \textbf{Development results overstate transfer.} The locked \sys detects a median of 5 of 8 (Conduit) and
+  6 of 13 (BookStack) reachable faults per run on its development applications, with a precision of 0.96 and 0.80.
+  On the held-out application, none of the four testers detects any of the 15 reachable faults in any run, and all
+  four pre-registered targets on detection and precision are missed.
+  \item \textbf{On an unseen application, reach fails first.} Eight of the 15 held-out faults are never triggered by
+  any tester within the budget, because they fire only in specific application states.
+  \item \textbf{Consistency rules encode conventions.} Every triggered fault is missed by the rules, which instead
+  raise 12.4 false alarms per run on the fault-free twin of the held-out application. The rules had encoded
+  conventions of the development applications, such as exact search and a single price per product.
+  \item \textbf{Reproducible is not correct.} The replay gate confirms 71 held-out findings, 67 of which are false
+  alarms, because the misread behaviours are deterministic and therefore reproduce reliably.
 \end{itemize}
+
+In summary, this paper makes the following contributions:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Study.} To the best of our knowledge, the first pre-registered held-out evaluation of
+  specification-free web testers, with locked code, a fault list read only after the lock, and every target reported
+  whether met or missed.
+  \item \textbf{Diagnosis.} A recall funnel that attributes each missed fault to the stage at which it was lost,
+  applied to four testers on three applications, together with a cause analysis of held-out false alarms and of
+  what replay-based gating confirms and loses.
+  \item \textbf{Tool.} \sys, an open-source tester with parallel LLM explorers coordinated by a shared frontier
+  (34--48\% fewer duplicate actions at equal budget), consistency rules derived from 163 web fault families, and a
+  replay-based evidence gate.
+  \item \textbf{Defects.} Thirteen previously unknown defects in the three applications, seven of which have been
+  reported to their maintainers and one of which has already been fixed.
+\end{itemize}
+All code, runs, labels and the pre-registration are publicly available (see Data Availability).

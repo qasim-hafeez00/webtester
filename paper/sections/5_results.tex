@@ -1,91 +1,84 @@
-% Option B (D71). AI draft (30 Nov 2026) for the author to rewrite. Every number comes from
-% `python -m webtester evaluate` (logs/experiments/heldout_eval_d51.md, night4_results.md, v5dev/lock_check_v68.md)
-% or scripts/heldout_tables.py (logs/experiments/heldout_tables.md); D73 records the held-out verdicts.
+% AI draft, rewritten 2 Dec 2026 for the author to rewrite. Every number comes from `python -m webtester evaluate`
+% (logs/experiments/heldout_eval_d51.md, night4_results.md, v5dev/lock_check_v68.md) or scripts/heldout_tables.py
+% (logs/experiments/heldout_tables.md); D73 records the held-out verdicts.
 \section{Results}\label{sec:results}
 
 \subsection{RQ1: Transfer from Development to Held-Out Application}\label{sec:rq1}
-Table~\ref{tab:transfer} sets the locked tester (v5.0) on its two development applications beside the pre-registered
-held-out application. On Conduit and BookStack, B4 found a median of 5 of 8 and 6 of 13 reachable faults per run
-(union 7/8 and 8/13), with precision over all labelled findings of 0.96 and 0.80. On PrestaShop, under the same
-budget (four workers, 190k tokens, 30 minutes) and with no change to rules or thresholds, no tester found any of the
-15 reachable faults in any of its five runs. Table~\ref{tab:hyp} reports the five pre-registered targets: the four
-about detection and precision were missed, and the fifth, about what the gate loses, was met only in the narrow sense
-in which it was registered (\S\ref{sec:rq4}).
+
+Table~\ref{tab:transfer} contrasts the locked \sys on its two development applications with the held-out
+application. On Conduit and BookStack, \sys detects a median of 5 of 8 and 6 of 13 reachable faults per run (7 of 8
+and 8 of 13 over all runs), with a precision over all labelled findings of 0.96 and 0.80, respectively. On PrestaShop,
+under the same budget and without any change to rules or thresholds, \sys detects none of the 15 reachable faults in
+any of its five runs. As Table~\ref{tab:hyp} shows, the four pre-registered targets on detection and precision (H1--H4)
+are missed, and the fifth (H5), which concerns gate loss, is met only in the narrow sense in which it was registered
+(Section~\ref{sec:rq4}).
 
 \begin{table}[t]
-\caption{Pre-registered targets for B4 on PrestaShop (D51) and what was observed ($n = 5$ runs per condition).}
+\caption{Development versus held-out results of the locked \sys ($N = 4$, 190k tokens, 30 min, $n = 5$ runs per
+row). The development applications were used to build the rules; PrestaShop was evaluated under the pre-registration.}
+\label{tab:transfer}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Application & Faults/run (median) & Union & Precision & False alarms/run on clean twin \\
+\midrule
+Conduit (dev.) & 5/8 & 7/8 & 0.96 & 0.2$^{a}$ \\
+BookStack (dev.) & 6/13 & 8/13 & 0.80 & 0.4$^{a}$ \\
+PrestaShop (held-out) & 0/15 & 0/15 & 0.12 & 12.4 (7.4 gate-confirmed) \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^{a}$ Gate-confirmed findings in the offline lock check.}
+\end{table}
+
+\begin{table}[t]
+\caption{Pre-registered targets for \sys on PrestaShop and observed outcomes ($n = 5$ runs per tester).}
 \label{tab:hyp}
 \small
 \begin{tabular}{@{}lp{0.37\linewidth}p{0.36\linewidth}l@{}}
 \toprule
 & Target & Observed & Verdict \\
 \midrule
-H1 & B4 finds more reachable faults than B0 and than B3v2 ($p_{holm} < 0.05$, $\hat{A}_{12} > 0.5$) & 0 vs 0 and 0 vs 0;
-$\hat{A}_{12} = 0.5$, $p_{holm} = 1.0$ & missed \\
-H2 & B4 detects $\geq 30\%$ of reachable faults (median over runs) & 0\% (0 of 15 in every run) & missed \\
-H3 & gate-confirmed precision per finding $\geq 0.80$ & 0.09 (3 of 32; 95\% CI 0.02--0.25) & missed \\
+H1 & \sys finds more reachable faults than \bfs and than \llmexp ($p_{holm} < 0.05$, $\hat{A}_{12} > 0.5$) & 0 vs.\ 0 and
+0 vs.\ 0; $\hat{A}_{12} = 0.5$, $p_{holm} = 1.0$ & missed \\
+H2 & \sys detects $\geq 30\%$ of reachable faults (median over runs) & 0\% (0 of 15 in every run) & missed \\
+H3 & Gate-confirmed precision $\geq 0.80$ & 0.09 (3 of 32; 95\% CI 0.02--0.25) & missed \\
 H4 & $\leq 1.0$ false alarm per run on the fault-free twin & 12.4 (62 in 5 runs; 95\% CI 9.5--15.9) & missed \\
-H5 & gate recall loss (true findings rejected by the gate) $\leq 10$ points & 0 of 8 true findings rejected; 5 of 8
-left unverified at the gate's time cap & met as registered \\
+H5 & Gate recall loss (true findings rejected) $\leq 10$ points & 0 of 8 true findings rejected; 5 of 8 unverified
+at the time cap & met as registered \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[t]
-\caption{Development versus held-out results of the locked tester (B4, $N = 4$, 190k tokens, 30 min, $n = 5$ runs
-per row). Development apps were tuned on; PrestaShop was set up and run under a pre-registration (D51).}
-\label{tab:transfer}
-\small
-\begin{tabular}{lrrrr}
-\toprule
-App & Faults/run (median) & Union & Precision & Clean false alarms/run \\
-\midrule
-Conduit (dev) & 5/8 & 7/8 & 0.96 & 0.2$^{a}$ \\
-BookStack (dev) & 6/13 & 8/13 & 0.80 & 0.4$^{a}$ \\
-PrestaShop (held-out) & 0/15 & 0/15 & 0.12 & 12.4 (7.4 gate-confirmed) \\
-\bottomrule
-\end{tabular}\\[2pt]
-{\footnotesize $^{a}$ offline resweep of the lock check, gate-confirmed findings.}
-\end{table}
-
-The baselines fared no better (Table~\ref{tab:explore}). The crawler B0, the exploration-only LLM tester B3v2 and
-Crawljax also found 0 of 15. Crawljax built 464--799 states per 30-minute run on PrestaShop, more than any of our
-testers, and triggered PS10 and PS11 in every run, but its implicit signals (7 findings in five runs) matched no
-fault. Table~\ref{tab:crawljax} compares Crawljax with B4 on all three applications. On Conduit, where B4
-found 5--7 of 8 faults per run, Crawljax exhausted its own frontier within two minutes (17--31 states; it cannot
-return reliably to states of the single-page front end) and found none ($p = 0.008$, $\hat{A}_{12} = 0$ in favour of
-B4). On BookStack, B4 found 6--8 of 13 per run and Crawljax none ($p = 0.008$), although
-Crawljax triggered a median of 8 faults per run before exhausting its frontier in 2--4 minutes; its only true
-signal was a deployment error (the server's PHP parses the OpenSearch template's XML header as code), which our
-testers never requested. A crawler with implicit oracles reaches faults it cannot recognise, on every application.
-Exploration differed by tester: B0 took a median of 573 steps and reached 111 abstract states but only 3 route
-shapes, while B4 took 57 steps, 25 states and 10 route shapes (states: $A_{12} = 1.0$ in favour of B0,
-$p_{holm} = 0.024$; routes: $p = 0.008$, exploratory). B3v2 and B4 did not differ significantly on any exploration
-measure. Both LLM testers spent their 190k tokens in about seven minutes of exploration; B4's gate then needed a
-median of 21 minutes.
-
-\begin{table}[t]
-\caption{Exploration and detection on the faulty PrestaShop (medians over 5 runs; 30-minute cap, LLM testers 190k
-tokens). States are each tool's own count (Crawljax: DOM states after its near-duplicate merge; ours: abstract
-states) and are comparable only among our testers. Dupl.: duplicate-action rate; Minutes: exploration time;
-Triggered: faults whose effect became visible in the run; Found: reachable faults detected.}
+\caption{Exploration and detection on the faulty PrestaShop (medians over 5 runs; 30-minute cap; LLM testers 190k
+tokens). States are each tool's own count (Crawljax: DOM states after its near-duplicate merge) and are comparable only
+among our testers. \emph{Dupl.}: duplicate-action rate; \emph{Trig.}: faults whose effect became visible.}
 \label{tab:explore}
 \small
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-Tester & Steps & States & Routes & Dupl. & Minutes & Triggered & Findings & Found \\
+Tester & Steps & States & Routes & Dupl. & Minutes & Trig. & Findings & Found \\
 \midrule
-B0 (crawler) & 573 & 111 & 3 & 60\% & 30.2 & 5 & 4 & 0 \\
+\bfs & 573 & 111 & 3 & 60\% & 30.2 & 5 & 4 & 0 \\
 Crawljax & -- & 696 & -- & -- & 30.0 & 2 & 2 & 0 \\
-B3v2 (LLM, implicit) & 56 & 21 & 7 & 29\% & 6.5 & 2 & 0 & 0 \\
-B4 (LLM, rules + gate) & 57 & 25 & 10 & 23\% & 6.8 & 2 & 13 & 0 \\
+\llmexp & 56 & 21 & 7 & 29\% & 6.5 & 2 & 0 & 0 \\
+\sys & 57 & 25 & 10 & 23\% & 6.8 & 2 & 13 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+The baselines fare no better (Table~\ref{tab:explore}): \bfs, \llmexp and Crawljax also detect none of the 15 faults.
+Crawljax builds 464--799 states per run on PrestaShop, more than any other tester, and triggers two faults (PS10 and
+PS11) in every run, but none of its implicit signals (7 findings in five runs) matches a fault.
+Table~\ref{tab:crawljax} compares Crawljax with \sys on all three applications. On the development applications,
+Crawljax exhausts its frontier within four minutes, because it cannot reliably return to earlier states of the
+single-page front ends, and detects no fault, whereas \sys detects 5--7 of 8 and 6--8 of 13 faults per run ($p =
+0.008$, $\hat{A}_{12} = 0$ in favour of \sys on both). Notably, Crawljax triggers a median of 8 BookStack faults per
+run but recognises none, which illustrates that a crawler with implicit oracles reaches faults it cannot recognise.
+
 \begin{table}[t]
-\caption{Crawljax against B4 on the three applications (5 runs each). Crawljax's findings are implicit signals
+\caption{Crawljax versus \sys on the three applications (5 runs each). Crawljax's findings are implicit signals
 (server errors, uncaught page errors, console errors); $p$: exact Mann--Whitney test on faults found per run.}
 \label{tab:crawljax}
 \small
@@ -93,22 +86,31 @@ B4 (LLM, rules + gate) & 57 & 25 & 10 & 23\% & 6.8 & 2 & 13 & 0 \\
 \toprule
 & \multicolumn{2}{c}{Faults found per run} & \multicolumn{3}{c}{Crawljax, median per run} & \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}
-App & B4 & Crawljax & Triggered & States & Minutes crawled & $p$ \\
+Application & \sys & Crawljax & Triggered & States & Minutes crawled & $p$ \\
 \midrule
-Conduit (dev) & 5--7 of 8 & 0 & 0 & 25 & 1--2 (frontier exhausted) & 0.008 \\
-BookStack (dev) & 6--8 of 13 & 0 & 8 & 47 & 2--4 (frontier exhausted) & 0.008 \\
+Conduit (dev.) & 5--7 of 8 & 0 & 0 & 25 & 1--2 (frontier exhausted) & 0.008 \\
+BookStack (dev.) & 6--8 of 13 & 0 & 8 & 47 & 2--4 (frontier exhausted) & 0.008 \\
 PrestaShop (held-out) & 0 of 15 & 0 & 2 & 696 & 30 (time cap) & 1.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Exploration differs considerably between testers. \bfs takes a median of 573 steps and reaches 111 abstract states
+but only 3 route shapes, whereas \sys takes 57 steps and reaches 25 states and 10 route shapes (states: $\hat{A}_{12} =
+1.0$ in favour of \bfs, $p_{holm} = 0.024$; routes: $p = 0.008$, exploratory). \llmexp and \sys do not differ
+significantly on any exploration measure, and both consume their budget in about seven minutes.
+
+\answer{1}{Development results do not transfer. The locked \sys detects a median of 5 of 8 and 6 of 13 faults per run on
+its development applications, but none of 15 on the held-out application, where all four pre-registered detection and
+precision targets are missed. No baseline, including Crawljax, detects any held-out fault.}
+
 \subsection{RQ2: Where Faults Are Lost}\label{sec:rq2}
-Table~\ref{tab:funnel} follows each reachable fault through the recall funnel. The largest loss is the earliest
-measurable one: a fault's effect became visible (S2, triggered) in only 23 of 75 fault-runs for B0, 11 for B3v2 and
-9 for B4, and 8 of the 15 reachable faults were never triggered by any tester. The faults that were triggered were
-then all lost at matching (S7): not one finding of any tester named a triggered fault. The triggered faults are
-concentrated: PS10 (the home page's ``On sale'' section removed on a second visit) was visible in all 15 runs and caught by none;
-PS01 (the last cart line removed) was visible in 3 B3v2 and 3 B4 runs.
+
+Table~\ref{tab:funnel} traces each reachable fault through the recall funnel. The largest loss occurs at the earliest
+measurable stage: a fault's effect becomes visible (S2) in only 23 of 75 fault-runs for \bfs, 11 for \llmexp and 9 for
+\sys, and 8 of the 15 faults are never triggered by any tester. All triggered faults are then lost at matching (S7),
+i.e., no finding of any tester identifies a triggered fault. Triggering is also concentrated: PS10 (the home page's
+\emph{On sale} section disappears on a second visit) is visible in all 15 runs of \bfs, \llmexp and \sys and detected in none.
 
 \begin{table}[t]
 \caption{Recall funnel on PrestaShop: fault-runs passing each measured stage (15 reachable faults $\times$ 5 runs).}
@@ -118,63 +120,68 @@ PS01 (the last cart line removed) was visible in 3 B3v2 and 3 B4 runs.
 \toprule
 Tester & S1 reached$^{b}$ & S2 triggered & S7 matched \\
 \midrule
-B0 & 10/20 & 23/75 & 0/75 \\
-B3v2 & 9/20 & 11/75 & 0/75 \\
-B4 & 8/20 & 9/75 & 0/75 \\
+\bfs & 10/20 & 23/75 & 0/75 \\
+\llmexp & 9/20 & 11/75 & 0/75 \\
+\sys & 8/20 & 9/75 & 0/75 \\
 \bottomrule
 \end{tabular}\\[2pt]
-{\footnotesize $^{b}$ measured only for the four faults whose trigger is defined as one step's actions.}
+{\footnotesize $^{b}$ Measured only for the four faults whose trigger is defined by a single step's actions.}
 \end{table}
 
-The benchmark's triggers explain most of the never-triggered faults: each needs a specific state or page, such as a
-cart that reads exactly three or five items (PS05, PS04), a wishlist of three (PS06), a product list sorted by name or
-by price (PS08, PS09), a search that lists one pack product (PS07), a back-office order in a given status (PS12,
-PS13), or a rarely visited back-office page (PS14, PS16). The data-class faults (9 of 15) were triggered in 1 of 45
-B4 fault-runs; B0, which visits fixed pages repeatedly, triggered the page-bound ones (PS11, PS12, PS15) in every run
-but has no oracle for wrong content. Figure~\ref{fig:funnel} sets this against the development applications: there,
-B4 also failed to trigger 28\% (Conduit) and 31\% (BookStack) of fault-runs, but it caught most of the faults it
-triggered (28 of 29 and 33 of 45); on PrestaShop it triggered 12\% and caught none.
-
-\paragraph{Post-hoc diagnosis of the trigger loss.} An audit of the held-out traces after the evaluation, which
-changes no reported number, found two causes of the trigger loss besides the faults' specific states. First, B4 lost
-its seller role. In three of its five runs on the faulty shop no worker acted in the back office beyond its login
-page, and in the other two only one worker did; the shared frontier sent workers to addresses listed in
-\texttt{robots.txt} (\texttt{/vendor/}, \texttt{/var/}, both refused) and to the other role's login page, where a
-customer account cannot log in. B4 therefore triggered none of the five back-office faults (PS12--PS16). Role loss is
-not the whole explanation: B3v2, in which one seller per run worked in the back office, triggered none of them either,
-while B0 triggered PS12 and PS15 in every run by visiting fixed pages. Second, our injection protocol consumed some
-triggers. The benchmark's injector applies a fault's effect once per browser tab and afterwards only on the same
-address; WebTestPilot runs one fault per scripted test, but we armed all faults in one long session. PS07's condition
-holds on any search page, so the first unrelated search consumed it without a visible change, which happened in 13
-of the 15 faulty-shop runs (4 for B0, 5 for B3v2, 4 for B4). Part of the trigger loss is thus an artefact of
-running the benchmark's faults together, and it affects every tester alike.
+The benchmark's triggers explain most of the never-triggered faults. Each requires a specific state: a cart with
+exactly three or five items (PS05, PS04), a wishlist of three (PS06), a product list sorted by name or price (PS08,
+PS09), a search listing one pack product (PS07), a back-office order in a given status (PS12, PS13), or a rarely
+visited back-office page (PS14, PS16). The nine data-class faults are triggered in only 1 of 45 \sys fault-runs.
+\bfs, which repeatedly visits fixed pages, triggers the page-bound faults PS11, PS12 and PS15 in every run, but has no
+oracle for wrong content. Figure~\ref{fig:funnel} contrasts this profile with the development applications. There,
+\sys also fails to trigger 28\% (Conduit) and 31\% (BookStack) of fault-runs, but it detects most of the faults it
+triggers (28 of 29 and 33 of 45). On PrestaShop, it triggers 12\% and detects none.
 
 \begin{figure}[t]
 \centering
 \input{figures/funnel}
-\caption{Where B4 loses each reachable fault, per fault-run (faults $\times$ 5 runs): before the fault's effect
-became visible, after it became visible but without a matching finding, or found. Development applications: Night 4
-runs of the locked tester; PrestaShop: the pre-registered held-out runs. Generated by
-\texttt{scripts/funnel\_figure.py} from the evaluator's reports.}
+\caption{Where \sys loses each reachable fault, per fault-run (faults $\times$ 5 runs): before the fault's effect
+became visible, after it became visible but without a matching finding, or found. Development applications: runs of
+the locked version; PrestaShop: the pre-registered held-out runs.}
+\Description{Horizontal stacked bars for Conduit, BookStack and PrestaShop, each split into fault-runs not triggered,
+triggered but not caught, and found. Conduit and BookStack are mostly found; PrestaShop has no found segment and is
+mostly not triggered.}
 \label{fig:funnel}
 \end{figure}
 
+\paragraph{Post-hoc diagnosis.} An audit of the held-out traces after the evaluation, which changes no reported
+number, revealed two further causes of the trigger loss. First, \sys \emph{lost its seller role}. In three of its five
+runs, no worker acted in the back office beyond the login page, and in the other two only one worker did, because the
+shared frontier assigned workers to addresses listed in \texttt{robots.txt} and to the other role's login page, where
+a customer account cannot log in. Consequently, \sys triggers none of the five back-office faults (PS12--PS16). Role
+loss does not fully explain the gap, since \llmexp, in which one seller per run did work in the back office, triggers
+none of them either. Second, \emph{our injection protocol consumed some triggers}. The benchmark's injector applies a
+fault's effect once per browser tab and afterwards only on the same address; WebTestPilot runs one fault per scripted
+test, whereas we armed all faults in one long session. PS07's condition holds on any search page, so the first
+unrelated search consumed it without a visible change, which happened in 13 of the 15 faulty-shop runs of these three
+testers. This artefact affects all testers alike.
+
+\answer{2}{On the held-out application, faults are lost first at triggering: 8 of 15 faults are never triggered by any
+tester, because they fire only in specific states. Every triggered fault is then lost at matching. On the development
+applications, by contrast, \sys detects most of the faults it triggers.}
+
 \subsection{RQ3: Oracle Transfer}\label{sec:rq3}
-The consistency rules that reached 0.96 and 0.80 precision on the development apps produced 65 findings on the faulty
-shop and 74 on the clean shop. None showed a seeded fault; 14 (8 and 6) showed real defects of the shop
-(Section~\ref{sec:rq6}), and the other 57 and 68 are false alarms. Table~\ref{tab:fa} lists the false alarms by
-rule. One rule dominates: R05 (a search for a made-up word must return nothing) fired 22 times on the clean shop,
-every time confirmed by the gate, because the benchmark shop enables fuzzy search, which by design returns near
-matches. The other causes are conventions the development apps did not have: demo content in Lorem ipsum (R01x), a
-sale price beside a struck-out regular price (R20d), link wording that differs from the target's title (R10), a
-multi-step carrier wizard whose item exists only after its last step (I-create), and an address form that resets the
-state when the country changes (R21s, I-create). Nine findings were our tool's own misreadings (label
-\emph{harness}): among them R22 took a product card's full text (badges and prices) as the item name and therefore
-reported a cart item as missing whether or not it was there; with the fault PS01 on, this coincided with the fault's
-symptom, and we first counted it as a detection before the same finding appeared on the clean shop.
+
+The consistency rules that achieve a precision of 0.96 and 0.80 on the development applications produce 65 findings
+on the faulty and 74 on the fault-free shop. None shows a seeded fault, 14 (8 and 6) show real defects of the shop
+(Section~\ref{sec:rq6}), and the remaining 57 and 68 are false alarms. Table~\ref{tab:fa} breaks the false alarms
+down by rule. One rule dominates: R05, which expects a search for a made-up word to return nothing, fires 22 times on
+the fault-free shop and is confirmed by the gate every time, because the benchmark shop enables fuzzy search, which
+by design returns near matches. The other causes are likewise conventions that the development applications did not
+exhibit: demo content in Lorem ipsum, a sale price beside a struck-out regular price, link wording that differs from
+the target's title, a multi-step carrier wizard whose item exists only after its last step, and an address form that
+resets the region when the country changes. Nine findings are misreadings by the tool itself. Among them, one rule
+took a product card's full text (including badges and prices) as the item name and therefore reported a cart item as
+missing regardless of the cart's content. With fault PS01 enabled, this coincided with the fault's symptom, and we
+initially counted it as a detection before the same finding appeared on the fault-free shop.
 
 \begin{table}[t]
-\caption{B4 false alarms on PrestaShop by rule (all findings / gate-confirmed); top rules.}
+\caption{False alarms of \sys on PrestaShop by rule (all findings / gate-confirmed).}
 \label{tab:fa}
 \small
 \begin{tabular}{lrr}
@@ -194,90 +201,103 @@ Total & 57 / 29 & 68 / 38 \\
 \end{tabular}
 \end{table}
 
-\subsection{RQ4: Reproduce Before Report}\label{sec:rq4}
-The evidence gate replayed B4's candidates three times on reset data. On the faulty shop it confirmed 32, found 2
-flaky, rejected 1 and left 30 unverified when its time limit ran out (median 21 minutes of gate time per run); on the
-clean shop it confirmed 39, rejected 6 and left 29 unverified. Reproducibility did not separate bugs from non-bugs:
-67 of the 71 confirmed findings were false alarms, and the gate confirmed a larger share of the false alarms (67
-of 125) than of the findings that showed real defects (4 of 14), because the behaviours the rules misread (fuzzy search, sale prices,
-demo text) are deterministic and reproduce perfectly. The LLM judge attached to confirmed findings called 26 of 32
-(faulty shop) and 29 of 39 (clean shop) of them bugs. On the development apps the same gate kept precision at 0.98
-(lock check); there the rules were right about the app's conventions, so reproduction filtered noise rather than
-misreadings.
+\answer{3}{The rules transfer poorly because they encode conventions of the development applications (exact search, a
+single price per product, real content, one-step creation) rather than properties of web applications. On the held-out
+shop, they miss every triggered fault and raise 12.4 false alarms per run on its fault-free twin.}
 
-The gate's losses are of a different kind from what H5 anticipated. H5 counted true findings that the gate
-\emph{rejects}; none of the eight true findings on the faulty shop was rejected, so the target was met as registered.
-But the gate confirmed only three of them: five were still unverified when its time cap ran out, because replays of
-candidates that turned out to be false alarms used up the time. A gate that runs after exploration, with a fixed time
-budget and no ranking by likely truth, loses true findings to time, not to failed reproduction.
+\subsection{RQ4: Reproduce Before Report}\label{sec:rq4}
+
+The gate replays each of \sys's candidates three times on reset data. On the faulty shop, it confirms 32 candidates,
+finds 2 flaky, rejects 1, and leaves 30 unverified when its time cap is reached (median gate time: 21 minutes per
+run); on the fault-free shop, it confirms 39, rejects 6 and leaves 29 unverified. Reproducibility does not separate
+bugs from non-bugs: 67 of the 71 confirmed findings are false alarms, and the gate confirms a larger share of the false
+alarms (67 of 125) than of the findings that show real defects (4 of 14). The reason is that the behaviours the rules
+misread, such as fuzzy search, sale prices and demo text, are deterministic and reproduce perfectly. The LLM judge
+does not compensate for this, as it classifies 26 of 32 and 29 of 39 confirmed findings as bugs. On the development
+applications, in contrast, the same gate preserves a precision of 0.98 in the lock check, because the rules were
+correct about those applications' conventions and replay filtered only timing noise.
+
+The gate also loses true findings, although differently than H5 anticipated. H5 counted true findings that the gate
+\emph{rejects}; none of the eight true findings on the faulty shop is rejected, so the target is met as registered.
+However, the gate confirms only three of them, because the other five remain unverified when its time cap is reached,
+after replays of false alarms have consumed the time. A gate that runs after exploration with a fixed time budget and
+no prioritisation thus loses true findings to time rather than to failed reproduction.
+
+\answer{4}{Replay-based gating confirms that a finding reproduces, not that it is a bug: 67 of the 71 findings it
+confirms on the held-out application are false alarms. Under a fixed time cap, it also leaves true findings unverified.}
 
 \subsection{RQ5: Parallel Exploration}\label{sec:rq5}
+
 \begin{table}[t]
-\caption{Shared frontier on Conduit (4 workers, 190k tokens shared, $n = 5$ per condition; medians, exact
-Mann--Whitney $p$ against B3v2). B2: four independent LLM workers; B3v2-local: the frontier's focus areas without
-sharing; B3v2: the shared frontier.}
+\caption{Shared frontier on Conduit (4 workers sharing 190k tokens, $n = 5$ per condition; medians, exact Mann--Whitney
+$p$ against the shared frontier). \emph{Independent}: four LLM workers without coordination; \emph{Partitioned}: the
+frontier's focus areas without sharing; \emph{Shared}: the shared frontier (\llmexp).}
 \label{tab:frontier}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Condition & States & Routes & Duplicate actions & Steps \\
 \midrule
-B2 (independent) & 32 ($p = 0.024$) & 9 ($p = 0.19$) & 56\% ($p = 0.008$) & 139 ($p = 0.008$) \\
-B3v2-local (partitioned) & 26 ($p = 0.024$) & 8 ($p = 0.024$) & 51\% ($p = 0.016$) & 116 ($p = 0.056$) \\
-B3v2 (shared) & 38 & 10 & 37\% & 124 \\
+Independent & 32 ($p = 0.024$) & 9 ($p = 0.19$) & 56\% ($p = 0.008$) & 139 ($p = 0.008$) \\
+Partitioned & 26 ($p = 0.024$) & 8 ($p = 0.024$) & 51\% ($p = 0.016$) & 116 ($p = 0.056$) \\
+Shared & 38 & 10 & 37\% & 124 \\
 \midrule
-\multicolumn{5}{@{}l}{\emph{Inside the full tester:} B4 vs.\ B4 without the frontier (A-G1), duplicates per harness version} \\
-three versions & \multicolumn{4}{l}{32\% vs 57\%, 28\% vs 56\%, 31\% vs 60\% ($p = 0.008$ each)} \\
+\multicolumn{5}{@{}l}{\emph{Within \sys:} duplicate actions with vs.\ without the shared frontier, three tool versions} \\
+& \multicolumn{4}{l}{32\% vs.\ 57\%, 28\% vs.\ 56\%, 31\% vs.\ 60\% ($p = 0.008$ each)} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-On Conduit, at four workers and an equal token budget (Table~\ref{tab:frontier}), the shared frontier (B3v2) reached more abstract states than
-independent workers (B2: median 38 vs 32, $p = 0.024$, $\hat{A}_{12} = 0.96$) and repeated fewer actions (duplicate
-rate 37\% vs 56\%, $p = 0.008$), in fewer steps (124 vs 139, $p = 0.008$). Partitioning the application without
-sharing (B3v2-local) did not achieve this (states 38 vs 26, $p = 0.024$; duplicates 37\% vs 51\%, $p = 0.016$), so the
-gain comes from sharing what workers have done, not from dividing the work. Inside the full tester, removing the
-frontier (A-G1) raised duplicates from 32\% to 57\%, 28\% to 56\% and 31\% to 60\% in three successive harness
-versions ($p = 0.008$ each); the effect on states did not replicate, and the frontier did not change what was found
-(true findings per run 8 vs 11, $p = 0.42$, harness v3). Parallel exploration therefore makes a fixed budget less
-wasteful but, on its own, does not raise detection. On PrestaShop, B4 spent 3{,}307--4{,}238 tokens per step,
-against about 2{,}300--2{,}974 on BookStack, and took a median of 57 steps in its budget, so the held-out
-application's larger pages also shortened exploration.
+On Conduit, at four workers and an equal token budget (Table~\ref{tab:frontier}), the shared frontier reaches more
+abstract states than independent workers (median 38 vs.\ 32, $p = 0.024$, $\hat{A}_{12} = 0.96$) and repeats fewer
+actions (duplicate rate 37\% vs.\ 56\%, $p = 0.008$) in fewer steps (124 vs.\ 139, $p = 0.008$). Partitioning the
+application without sharing does not achieve this (states 26, duplicates 51\%), which indicates that the gain stems
+from sharing what workers have done rather than from dividing the work. Within \sys, removing the frontier raises
+the duplicate rate from 28--32\% to 56--60\% in each of three successive tool versions ($p = 0.008$ each).
+However, the effect on states does not replicate, and the frontier does not change what is found (true findings 8 with and 11 without it, $p = 0.42$). On PrestaShop, \sys consumes 3.3k--4.2k tokens per step, compared with 2.3k--3.0k on
+BookStack, so the larger pages of the held-out application also shorten exploration under a fixed budget.
+
+\answer{5}{A shared frontier reduces duplicated actions by 34--48\% at equal budget, and the gain comes from sharing
+rather than from partitioning. It makes a fixed budget less wasteful, but does not by itself increase fault detection.}
 
 \subsection{RQ6: Real Defects}\label{sec:rq6}
-Besides the seeded faults, the testers flagged behaviour of the unmodified applications that we reproduced by hand
-and consider defects (Table~\ref{tab:real}). The Conduit and BookStack defects were reproduced on the clean
-applications (BookStack on its latest release) and reported to the maintainers; the PrestaShop candidates come from
-the held-out runs and were reproduced on the fault-free shop by a script and confirmed by the first author from its screenshots; they are
-not yet reported. The BookStack maintainer fixed B2 within a week of the report, for the release after v26.09.3. \todo{other maintainer responses; P1--P6 reports}
+
+Besides the seeded faults, the testers flagged behaviours of the unmodified applications that we reproduced by hand
+and consider defects (Table~\ref{tab:real}). We reproduced the Conduit and BookStack defects on the latest versions of
+the applications and reported them to the maintainers. The BookStack maintainers fixed B2 within a week of the report,
+for their next feature release. The PrestaShop defects stem from the held-out runs and were reproduced on
+the fault-free shop by script and confirmed by the first author. \todo{other maintainer responses; P1--P6 reports}
 
 \begin{table}[t]
-\caption{Previously unknown defects found by the studied testers (reports anonymised for review).}
+\caption{Previously unknown defects revealed by the studied testers (reports anonymised for review).}
 \label{tab:real}
 \small
 \begin{tabular}{llp{6.3cm}l}
 \toprule
-ID & App & Defect & Status \\
+ID & Application & Defect & Status \\
 \midrule
-C1 & Conduit & a missing profile or article answers 500, not 404 (follow, favourite, comment) & reported \\
-C2 & Conduit & a duplicate user name or e-mail on update answers 500 & reported \\
-C3 & Conduit & the password is not trimmed on update, locking the user out; blank names accepted & reported \\
-C4 & Conduit & the bio and image cannot be cleared & reported \\
-B1 & BookStack & search treats \texttt{\%} and \texttt{\_} as wildcards & reported \\
-B2 & BookStack & a non-numeric id in draft and user addresses answers 500 & fixed \\
-B3 & BookStack & the skip link has no target on guest pages & reported \\
-P1 & PrestaShop & back-office search treats \texttt{\%} as a wildcard (all 46 entities match) & reproduced \\
-P2 & PrestaShop & the carrier wizard accepts a name of only spaces & reproduced \\
-P3 & PrestaShop & the carrier wizard shows ``Current size: undefined'' & reproduced \\
-P4 & PrestaShop & Stats $>$ Newsletter throws a JavaScript error & reproduced \\
-P5 & PrestaShop & product tabs keep \texttt{aria-selected} on the tab that was left & reproduced \\
-P6 & PrestaShop & the attribute group form accepts a name of only spaces & reproduced \\
+C1 & Conduit & A missing profile or article answers 500 instead of 404 (follow, favourite, comment) & reported \\
+C2 & Conduit & A duplicate user name or e-mail on update answers 500 & reported \\
+C3 & Conduit & The password is not trimmed on update, locking the user out; blank names are accepted & reported \\
+C4 & Conduit & The bio and image cannot be cleared & reported \\
+B1 & BookStack & Search treats \texttt{\%} and \texttt{\_} as wildcards & reported \\
+B2 & BookStack & A non-numeric id in draft and user addresses answers 500 & fixed \\
+B3 & BookStack & The skip link has no target on guest pages & reported \\
+P1 & PrestaShop & Back-office search treats \texttt{\%} as a wildcard (all 46 entities match) & reproduced \\
+P2 & PrestaShop & The carrier wizard accepts a name consisting only of spaces & reproduced \\
+P3 & PrestaShop & The carrier wizard shows ``Current size: undefined'' & reproduced \\
+P4 & PrestaShop & The newsletter statistics page throws a JavaScript error & reproduced \\
+P5 & PrestaShop & Product tabs keep \texttt{aria-selected} on the tab that was left & reproduced \\
+P6 & PrestaShop & The attribute group form accepts a name consisting only of spaces & reproduced \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The wildcard defect appears in two independent code bases (B1, P1); in both, the query is placed in a SQL \texttt{LIKE}
-pattern with quotes escaped but \texttt{\%} and \texttt{\_} not (BookStack's search runner; PrestaShop 8.2.8's customer
-search, \texttt{Customer.php}). The rule that found it (R23m) was written for BookStack and transferred, which is the
-one place in our data where a development rule caught a real defect on the held-out application. The held-out
-candidates count as real defects, not as detections of seeded faults, so they change none of the RQ1--RQ4 numbers.
+Interestingly, the wildcard defect occurs in two independent code bases (B1 and P1). In both, the query is embedded
+in an SQL \texttt{LIKE} pattern in which quotes are escaped but \texttt{\%} and \texttt{\_} are not. The rule that
+found it was written for BookStack and transferred, which is the only case in our data in which a development rule
+caught a real defect on the held-out application. These defects count as real defects rather than as detections of
+seeded faults, and therefore change none of the RQ1--RQ4 results.
+
+\answer{6}{The testers revealed 13 previously unknown defects, 6 of them in the held-out shop. Seven have been reported
+and one has already been fixed by its maintainers.}

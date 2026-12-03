@@ -1,37 +1,33 @@
-% AI-written draft (assistant, 27 Nov 2026); facts from docs/d51_preregistration.md, docs/paper_ledger.md sections
-% 3-5, decisions D17-D20, D24, D45, D51, D52, D59, D62, D64, D68b, D69. To be rewritten by the author.
-\section{Evaluation Design}\label{sec:design}
+% AI draft, rewritten 2 Dec 2026 for the author to rewrite. Facts: docs/d51_preregistration.md, docs/paper_ledger.md
+% sections 3-5, decisions D17-D20, D24, D45, D51, D52, D59, D62, D64, D68b, D69, D75-D77.
+\section{Study Design}\label{sec:design}
 
 \subsection{Research Questions}
-% Option B wording (D71, 29 Nov 2026). The system is one of the studied testers, not the claimed contribution.
-\begin{description}[leftmargin=*]
-  \item[RQ1 (Transfer).] How many reachable injected faults do spec-free testers detect on the applications they were
-  developed on, and on an application none of them was developed on, at equal budget? Testers: a crawler with implicit
-  oracles, Crawljax, LLM explorers with implicit oracles, and LLM explorers with consistency rules and a replay gate.
-  \item[RQ2 (Where faults are lost).] For each missed fault, at which stage is it lost: never reached, reached but not
-  triggered, triggered but not observable, observable but no oracle armed, flagged but not confirmed, or confirmed but
-  not matched? How does the profile change from development to held-out application?
-  \item[RQ3 (Oracle transfer).] What do oracles the LLM proposes itself and deterministic consistency rules each find,
-  and why do rules tuned on two applications raise false alarms on a third (a cause table of held-out false alarms)?
-  \item[RQ4 (Reproduce before report).] What does replay-based evidence gating confirm, what does it lose, and why
-  (time limits, races, reproducibility versus correctness)?
-  \item[RQ5 (Parallel exploration).] Does a shared frontier reduce duplicated work among parallel LLM explorers at
-  equal total budget?
-  \item[RQ6 (Real bugs).] Which previously unknown defects in the unmodified applications did the testers reveal?
-\end{description}
+Our study answers the following research questions:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RQ1 (Transfer):} How many reachable injected faults do specification-free testers detect on the
+  applications they were developed on, and on an application none of them was developed on, at equal budget?
+  \item \textbf{RQ2 (Fault loss):} At which stage of the recall funnel is each missed fault lost, and how does the
+  loss profile change from the development to the held-out application?
+  \item \textbf{RQ3 (Oracle transfer):} Why do consistency rules that are precise on the development applications
+  miss faults and raise false alarms on the held-out application?
+  \item \textbf{RQ4 (Reproduce before report):} What does replay-based evidence gating confirm, and what does it lose?
+  \item \textbf{RQ5 (Parallel exploration):} Does a shared frontier reduce duplicated work among parallel LLM
+  explorers at equal total budget?
+  \item \textbf{RQ6 (Real defects):} Which previously unknown defects in the unmodified applications do the testers
+  reveal?
+\end{itemize}
 
-\subsection{Subjects}
-Table~\ref{tab:subjects} lists the three applications. All run locally in Docker, with a deterministic seed, one
-account per worker and a database snapshot restored before every run and every gate replay.
+\subsection{Subject Applications}
+Table~\ref{tab:subjects} lists the three subject applications. All run locally in Docker with deterministic seed
+data (the benchmark's seeds for BookStack and PrestaShop, e.g., 19 products, 5 orders and 6 carts in the shop), one
+account per worker (16 per role), and a database snapshot that is restored before every run and every gate replay.
 
 \begin{table}[t]
-\caption{Subject applications. Reachable: faults whose trigger can be performed through the user interface with
-the seeded data and the configured accounts, without a literal that only a benchmark test case supplies. Stars:
-GitHub stars on 27 Nov 2026 (Conduit: the upstream repositories of the Angular front end and the Express back end; BookStack: its GitHub
-repository, whose issue tracker has since moved to Codeberg). Lines: non-blank lines of first-party PHP, JS/TS,
-template and style files of the deployed version, without dependencies, tests, built assets and translations, counted
-by one script for all three (\texttt{scripts/count\_loc.py}); Conduit includes our fault switches, PrestaShop its
-bundled modules.}
+\caption{Subject applications. \emph{Reach.}: faults whose trigger can be performed through the user interface with
+the seeded data and accounts, without a literal that only a benchmark test case supplies. \emph{Stars}: GitHub stars on
+27 Nov 2026 (Conduit: front-end / back-end repository). \emph{Lines}: non-blank lines of first-party PHP, JS/TS,
+template and style files, excluding dependencies, tests, built assets and translations.}
 \label{tab:subjects}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -40,153 +36,136 @@ bundled modules.}
 Application & Role & Kind & Stars & Lines & Faults & Reach. & Fault origin \\
 \midrule
 Conduit (RealWorld) & development & blog; Angular, Express & 5.6k / 3.8k & 3.7k & 10 & 8 & seeded by us (server and client) \\
-BookStack 25.2.1 & development & wiki; Laravel & 19.2k & 95k & 18 & 13 & WebTestPilot benchmark, 27 scripts \\
-PrestaShop 8.2.8 & \textbf{held out} & shop; Symfony & 9.3k & 936k & 16 & 15 & WebTestPilot benchmark, 23 scripts \\
+BookStack 25.2.1 & development & wiki; Laravel & 19.2k & 95k & 18 & 13 & WebTestPilot benchmark (27 scripts) \\
+PrestaShop 8.2.8 & \textbf{held out} & shop; Symfony & 9.3k & 936k & 16 & 15 & WebTestPilot benchmark (23 scripts) \\
 \bottomrule
-\end{tabular}
-
-\smallskip
-\begin{tabular}{@{}lp{0.8\linewidth}@{}}
-\multicolumn{2}{@{}l}{\emph{Seeded data} (restored before every run and every replay)} \\
-Conduit & 4 authors, 12 articles, 24 comments, 8 tags, 6 favourites; 16 worker accounts \\
-BookStack & 1 shelf, 3 books, 4 chapters, 6 pages, 5 comments, 7 tags (benchmark seed); 16 worker accounts \\
-PrestaShop & demo catalogue (19 products in 9 categories, 2 brands, 2 suppliers, 4 carriers, 5 content pages);
-5 orders, 6 carts, 1 wishlist (benchmark seed); 16 employee and 16 customer worker accounts \\
 \end{tabular}
 \end{table}
 
-\paragraph{Conduit} is the RealWorld reference application (an Express and Prisma back end, and the Angular front
-end instrumented by AutoE2E's E2EBench~\cite{autoe2e}). We seeded ten faults of different kinds (two crashes, one validation,
-five data or state faults, one authorisation, one no-op control); two of them cannot be triggered through the user
-interface (form validation blocks one; the editor never calls the update endpoint for the other), which leaves eight.
-Only the two crashes are visible to implicit oracles.
+\paragraph{Development applications.} Conduit is the RealWorld reference application, with an Express and Prisma
+back end and the Angular front end instrumented by E2EBench~\cite{autoe2e}. We seeded ten faults of different kinds
+(two crashes, one validation fault, five data or state faults, one authorisation fault and one no-op control), of
+which eight can be triggered through the user interface and only the two crashes are visible to implicit oracles.
+BookStack comes from the benchmark of WebTestPilot~\cite{webtestpilot-fse26}, whose bug scripts were written by its
+authors and modelled on closed GitHub issues. Each script is a client-side condition and page mutation applied by a
+browser init script, and none causes a crash. We developed the rules on Conduit and, from the fourth tool version
+onwards, on BookStack; the results on both are therefore development results.
 
-\paragraph{BookStack and PrestaShop} come from the benchmark of our base paper, WebTestPilot~\cite{webtestpilot-fse26},
-whose bug scripts were written by others. Each script is a client-side JavaScript condition and page mutation applied
-by a browser init script; none crashes. We vendored the scripts unchanged, merged scripts that make the identical
-change on the same kind of page into one fault (BookStack: 27 scripts into 18 faults; PrestaShop: 23 into 16), armed
-all faults at once instead of one per test, and added a marker that records when a fault visibly changed a worker's
-page (exposure), separate from whether it was reported. Five BookStack faults need a name that only the benchmark's
-test case supplies; one PrestaShop fault acts on a wishlist owned by the benchmark's own account. These are excluded
-from every recall denominator and reported as unreachable.
+\paragraph{Held-out application.} PrestaShop, an e-commerce platform with a customer front office and a seller back
+office, also comes from the WebTestPilot benchmark. Its environment was deployed, and controls that would break a run
+(e.g., uninstalling modules) were blocked, \emph{before} its faults were read. For both benchmark applications, we
+vendored the bug scripts unchanged, merged scripts that make an identical change on the same kind of page into one
+fault (BookStack: 27 scripts into 18 faults; PrestaShop: 23 into 16), armed all faults at once, and added a marker
+that records when a fault visibly changed a worker's page (\emph{exposure}). Faults that require a literal only a
+benchmark test case supplies are excluded from every recall denominator and reported as unreachable.
 
-\paragraph{Development and held-out.} We developed the rules on Conduit and, from harness version 4, on BookStack;
-both are therefore development applications, and their numbers are development numbers. PrestaShop is the held-out
-application. Its fault list was not read until the harness was frozen (\S\ref{sec:protocol}).
+\subsection{Testers and Configuration}
+We compare four testers. \bfs is a breadth-first crawler with a random form filler and no LLM, which clicks every
+element and submits every form once per abstract state. Crawljax~\cite{crawljax-tweb12} (version 5.2.3) is an
+established specification-free crawler; we run it with four browsers, the same logins and start pages, behind a
+proxy that injects the same client-side faults and records the same implicit signals and exposure markers. \llmexp
+runs parallel LLM explorers with the shared frontier and implicit oracles only. \sys adds the run memory, the
+consistency rules and the evidence gate. For RQ5, we additionally compare against four independent LLM workers
+without a frontier and against workers that partition the application into focus areas without sharing state.
 
-\subsection{Conditions}
-\begin{description}[leftmargin=*]
-  \item[B0] a breadth-first crawler with a random form filler and no LLM. It logs in with a recipe and clicks every
-  element and submits every form once per abstract state.
-  \item[B3v2] parallel LLM explorers with the shared frontier and implicit oracles only (no consistency rules, no
-  gate): the exploration of our system without its oracles.
-  \item[B4] the full system: B3's exploration with the state graph, run memory, consistency rules and the gate.
-  \item[Crawljax] an external, specification-free crawler~\cite{crawljax-tweb12} (version 5.2.3, four browsers,
-  30 minutes, the same logins and start pages), run behind a proxy that injects the same client-side faults and records
-  the same implicit signals (server errors, uncaught page errors, console errors) and fault markers.
-\end{description}
-During development we also ran ablations without the frontier (A-G1) and without semantic oracles (A-G3); A-G2 needs
-no runs, because the gate does not change exploration: B4's raw candidates are its gate-off condition, compared
-paired.
+Every LLM run uses $N = 4$ workers sharing 190k tokens with a 30-minute cap, and the same model and settings in all
+conditions (\texttt{gemini-3.5-flash-lite}, temperature 0.2, at most 800 output tokens, JSON mode). \bfs and Crawljax
+use no tokens and stop at the 30-minute cap. The gate runs after exploration and outside the budget, and we report
+its cost separately. A run is valid if no LLM call failed, no step stalled for more than 60 seconds, the run stopped
+on its budget, and its gate finished. Invalid runs are re-run with the same settings and listed in the artifact's run
+registry; none is dropped silently.
 
-\subsection{Budget and Fairness}
-Every LLM run uses $N = 4$ workers sharing 190k tokens, with a 30-minute cap, and the same model and settings in every
-condition (\texttt{gemini-3.5-flash-lite}, temperature 0.2, at most 800 output tokens, JSON mode). B0 uses no tokens and
-stops on the 30-minute cap. The gate runs after exploration, outside the budget, and its cost is reported separately.
-A run is valid if it is healthy (no LLM call failed, no step stalled for more than 60 s, it stopped on its budget, its
-gate finished) and no harness defect affected it; an invalid run is re-run with the same model and settings, never
-dropped silently, and every run is listed in the artifact's run registry.
+\subsection{Protocol: Lock, Pre-Register, Evaluate}\label{sec:protocol}
 
-\subsection{Protocol: Lock, then Pre-Registered Held-Out Runs}\label{sec:protocol}
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[font=\scriptsize, >=Stealth,
   pstep/.style={draw, rounded corners=2pt, align=left, text width=19mm, minimum height=16mm, inner sep=2.5pt, anchor=north},
   held/.style={pstep, fill=gray!14},
   flow/.style={->, thick}]
-  \node[pstep] (dev) at (0,0) {\textbf{Develop}\\Conduit, then BookStack; harness v1--v5; rules measured offline};
-  \node[pstep] (lock) at (2.25,0) {\textbf{Lock v5.0.1}\\recall $\geq$ previous; $\geq$ 90\% true; $\leq$ 0.5 clean false alarms per run};
-  \node[pstep] (pre) at (4.5,0) {\textbf{Pre-register}\\H1--H5, conditions, $n$, budget, measures; signed};
+  \node[pstep] (dev) at (0,0) {\textbf{Develop}\\Conduit, then BookStack; five tool versions; rules measured offline};
+  \node[pstep] (lock) at (2.25,0) {\textbf{Lock}\\recall $\geq$ previous; $\geq$ 90\% true; $\leq$ 0.5 clean false alarms per run};
+  \node[pstep] (pre) at (4.5,0) {\textbf{Pre-register}\\targets, conditions, $n$, budget, measures; signed};
   \node[held] (setup) at (6.75,0) {\textbf{Set up}\\shop deployed; \emph{then} faults read, reachability fixed};
-  \node[held] (runs) at (9.0,0) {\textbf{Run}\\B0, B3v2, B4 $\times$5 faulty; B4 $\times$5 clean; Crawljax $\times$5};
+  \node[held] (runs) at (9.0,0) {\textbf{Run}\\4 testers $\times$ 5 runs on the faulty shop; \sys $\times$ 5 on the clean shop};
   \node[held] (ana) at (11.25,0) {\textbf{Analyse}\\labels, recall funnel, clean twin, hand checks};
   \foreach \a/\b in {dev/lock, lock/pre, pre/setup, setup/runs, runs/ana}
     \draw[flow] ([yshift=-10mm]\a.north east) -- ([yshift=-10mm]\b.north west);
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-1mm]dev.south west) -- ([yshift=-1mm]pre.south east)
     node[midway, below=4pt] {development applications only};
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-1mm]setup.south west) -- ([yshift=-1mm]ana.south east)
-    node[midway, below=4pt] {held-out application; no rule, threshold or label rule changed};
+    node[midway, below=4pt] {held-out application; no rule, threshold or labelling rule changed};
 \end{tikzpicture}
 \caption{Study protocol. Everything that shaped the tester happened on the development applications; the held-out
 application's faults were read only after the lock and the signed pre-registration.}
+\Description{A left-to-right sequence of six steps: develop, lock, pre-register, set up, run and analyse. A brace
+under the first three steps reads development applications only; a brace under the last three reads held-out
+application, no rule, threshold or labelling rule changed.}
 \label{fig:protocol}
 \end{figure}
+
 Figure~\ref{fig:protocol} summarises the protocol.
-\paragraph{Lock.} A harness version is locked by an offline \emph{resweep}: the recorded development runs are replayed
-with the version's rules and no LLM calls, once on the faulty and once on the fault-free deployment, and every
-finding is labelled. A version is locked only if, on each development application, recall is not below the previous
-version's, at least 90\% of its findings are true, and it raises at most one false alarm every two runs on the
-fault-free deployment. Rules that fail these criteria stay in the code but are withheld from the report (eleven rules
-in the locked version). The locked version, v5.0.1, met all three criteria on both development applications: Conduit
-recall 8 of 8, precision 76/77, 0.2 false alarms per fault-free run; BookStack 8 of 13, 90/92, 0.4 per run.
+
+\paragraph{Lock.} A tool version is locked by an offline resweep: the recorded development runs are replayed with the
+version's rules and no LLM calls, once on the faulty and once on the fault-free deployment, and every finding is
+labelled. A version is locked only if, on each development application, its recall is not below that of the previous
+version, at least 90\% of its findings are true, and it raises at most one false alarm per two runs on the
+fault-free deployment. Rules that fail these criteria remain in the code but are excluded from reporting (eleven
+rules in the locked version). The locked version met all three criteria on both development applications, with a
+recall of 8 of 8 on Conduit and 8 of 13 on BookStack, a precision of 76/77 and 90/92, and 0.2 and 0.4 false alarms
+per fault-free run, respectively.
 
 \paragraph{Pre-registration.} Before any PrestaShop run or fault reading, we fixed and signed the held-out design:
-harness, excluded rules, model, conditions, runs ($n = 5$ valid runs per condition on the faulty deployment and five
-B4 runs on the fault-free one), budget, measures, statistical tests, the reachability rule, the labelling procedure,
-and five targets: B4 finds more reachable faults than B0 and than B3v2 (Holm-adjusted $p < 0.05$, $\hat{A}_{12} >
-0.5$); B4 detects at least 30\% of the reachable faults (median over runs); gate-confirmed precision per finding at
-least 0.80; at most 1.0 false alarm per run on the fault-free deployment; gate recall loss at most 10 points. A target
-missed is reported as missed; no threshold, rule or label changes in response to held-out results. One amendment was
-made before any held-out run: per-role login pages, which PrestaShop's two benchmark roles (customer and back-office
-seller) require and which leave the development applications unchanged.
-
-\paragraph{Held-out setup.} PrestaShop's environment was set up, and its run-breaking controls (uninstalling modules,
-uploading code) blocked, before its faults were read. The faults were then read, merged and judged for reachability
-by the pre-registered rule, ten of the fifteen reachable faults were triggered live to confirm the injection, and the
-reachability decisions were accepted before the first run. Workers alternate between the two roles (two sellers and
-two buyers per run).
+the tool version, excluded rules, model, conditions, number of runs ($n = 5$ valid runs per tester on the faulty
+deployment and five \sys runs on the fault-free one), budget, measures, statistical tests, reachability rule,
+labelling procedure, and five targets (H1--H5, Table~\ref{tab:hyp}). A missed target is reported as missed, and no
+threshold, rule or label changes in response to held-out results. One amendment was made before any held-out run:
+per-role login pages, which PrestaShop's customer and seller roles require and which leave the development
+applications unchanged. After the faults were read, we triggered ten of the fifteen reachable faults by hand to
+confirm the injection, and fixed the reachability decisions before the first run. Workers alternate between the two
+roles (two sellers and two customers per run).
 
 \subsection{Measures}
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Faults found} per run: reachable injected faults with at least one finding labelled with that fault;
-  reported per run (median) and as the union over runs.
-  \item \textbf{Precision} per finding (raw candidates, gate-confirmed, confirmed minus the judge's rejections) and
-  per distinct issue (rule $\times$ page template $\times$ entity kind), with Clopper--Pearson 95\% intervals.
-  \item \textbf{False alarms} per run on the fault-free deployment, per 100 steps and per 100 executed checks, with
-  exact Poisson intervals.
-  \item \textbf{Exploration}: unique abstract states, routes, duplicate-action rate, steps, tokens.
-  \item \textbf{Gate}: replays, minutes and judge tokens as a share of the run; recall loss, counted as seeded faults
-  found among raw candidates but not among confirmed findings, and as true findings not confirmed.
-  \item \textbf{Recall funnel}: for each fault and run, the first stage at which it was lost: reached (a worker
-  visited its page), triggered (its exposure marker), rule armed on its page (check-outcome log), flagged,
-  confirmed, labelled with the fault.
+  \item \textbf{Faults found:} reachable injected faults with at least one finding labelled with that fault, per run
+  (median) and as the union over runs.
+  \item \textbf{Precision:} per finding (raw, gate-confirmed, and confirmed minus the judge's rejections) and per
+  distinct issue (rule $\times$ page template $\times$ entity kind), with Clopper--Pearson 95\% intervals.
+  \item \textbf{False alarms:} findings per run on the fault-free deployment, with exact Poisson intervals.
+  \item \textbf{Exploration:} unique abstract states, route shapes, duplicate-action rate, steps and tokens.
+  \item \textbf{Gate:} replays, time, and recall loss (true findings not confirmed by the gate).
+  \item \textbf{Recall funnel:} for each fault and run, the first stage at which it was lost: S1 \emph{reached} (a
+  worker visited its page), S2 \emph{triggered} (its exposure marker fired), S3 \emph{observable}, S4 \emph{armed} (a
+  rule of the fault's family was armed on its page, per the check-outcome log), S5 \emph{flagged}, S6
+  \emph{confirmed} by the gate, and S7 \emph{matched} (labelled with the fault).
 \end{itemize}
 
-\subsection{Labelling}
-Every finding of every B4 run is labelled with the seeded fault it shows, a known upstream defect, a new defect, an
-environment issue (for example a missing mail server), a harness issue, or a false positive. The rule is: label a
-finding with the defect without which it would not occur, else false positive; unverified findings that match no
-fault are false positives. Labels were assigned by the assistant that helped build the system, from the recorded
-evidence (screenshots are not needed: findings carry the page text and network answers they rest on), and are
-recorded with their author. To check them, we drew a blind random sample of 50 held-out findings stratified by
-tester and shop (17 B0 and 16 B4 findings on the faulty shop, 17 B4 findings on the fault-free one). A second LLM
-agent (Codex), not involved in building the system or in the first labelling, labelled the sample from a one-page
-guide without access to the other labels, and the first author reviewed its 50 labels against the recorded evidence
-and accepted them. Agreement with the assistant's labels is low: 52\% of labels agree (Cohen's $\kappa = 0.21$ over
-the five label kinds; $\kappa = 0.17$ for real defect versus not). Of the 24 disagreements, 7 are between a false
-positive and a harness issue, which count alike as false alarms; 6 concern transient host failures (a short outage of
-the whole server, a changed network), which the sample calls environment issues and the assistant false positives;
-5 concern requests to outside origins, which our guide wrongly listed as environment issues while the assistant had
-labelled them harness issues (our sandbox blocks them); and 6 concern whether a behaviour is a real defect. None
-concerns a seeded fault. \todo{a second human rater labels the same 50 (guide and file in the artifact); report
-$\kappa$ between the humans.} New defects count only after the first author has reproduced them, on the fault-free
-deployment.
+\subsection{Labelling and Use of LLMs in This Study}\label{sec:labelling}
+Every finding is labelled as a seeded fault, a known upstream defect, a new defect, an environment issue (e.g., a
+missing mail server), a tool issue, or a false positive. The rule is to label a finding with the defect without
+which it would not occur, and as a false positive otherwise; unverified findings that match no fault count as false
+positives. A finding counts as a detection only if its signature does not also appear on the fault-free deployment,
+and a new defect counts only after the first author has reproduced it on the fault-free deployment.
 
-\subsection{Statistics}
-We compare conditions with the exact two-sided Mann--Whitney U test and the Vargha--Delaney $\hat{A}_{12}$ effect
-size~\cite{vargha-delaney-00,stats-guide-stvr14}. With $n = 5$ per condition the smallest attainable $p$ is
-$2/252 \approx 0.008$, so a Holm correction over many metrics could never reach 0.05; we therefore pre-registered a
-primary family of three measures (faults found, precision per distinct issue, unique states), Holm-adjusted, and
-treat all other comparisons as exploratory. Proportions carry Clopper--Pearson intervals and event rates exact
-Poisson intervals. We follow the guidelines for empirical studies involving LLMs~\cite{baltes-llm-guidelines}: the
-model, its version and settings, the prompts and the full interaction traces are in the artifact.
+LLMs played three roles in this study beyond the testers' own model. First, an LLM-based coding assistant (Claude)
+helped implement the tool, the baselines and the analysis scripts, under the authors' direction and review. Second,
+the same assistant assigned the first label of every finding from the recorded evidence (the page text and network
+answers each finding rests on), following the written rule above. Third, to check these labels, we drew a blind random sample of
+50 held-out findings stratified by tester and deployment (17 \bfs and 16 \sys findings on the faulty shop, 17 \sys
+findings on the fault-free one), which a second LLM agent (Codex), not involved in building the tool, labelled from a
+one-page guide without access to the first labels; the first author reviewed and accepted its 50 labels. Agreement
+was fair (52\%; Cohen's $\kappa = 0.21$ over the five label kinds, $\kappa = 0.17$ for real defect versus not). Of the 24
+disagreements, 7 are between a false positive and a tool issue, which count alike as false alarms, 6 concern
+transient host failures, 5 concern requests to outside origins that our guide misclassified, and 6 concern whether a
+behaviour is a real defect; none concerns a seeded fault. All design decisions, labelling rules and pre-registered
+targets were approved by the authors before use, and every reported defect was confirmed by the first author.
+\todo{a second human rater labels the same 50 (guide and file in the artifact); report $\kappa$ between the humans.}
+
+\subsection{Statistical Analysis}
+We compare testers with the exact two-sided Mann--Whitney U test and the Vargha--Delaney $\hat{A}_{12}$ effect
+size~\cite{vargha-delaney-00,stats-guide-stvr14}. With $n = 5$ per condition, the smallest attainable $p$-value is
+$2/252 \approx 0.008$, so a Holm correction over many measures could never reach significance. We therefore
+pre-registered a primary family of three measures (faults found, precision per distinct issue and unique states)
+with Holm adjustment, and treat all other comparisons as exploratory. Following the guidelines for empirical studies
+involving LLMs~\cite{baltes-llm-guidelines}, the model, its version and settings, the prompts and the full
+interaction traces are included in the artifact.

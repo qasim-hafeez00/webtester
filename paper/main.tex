@@ -1,22 +1,27 @@
-% ISSTA 2027 submission draft. Format from the ISSTA 2026 call (the 2027 call was not yet published on 27 Nov 2026):
-% ACM acmsmall, double-anonymous review, 18 pages including appendices, references not counted.
-% STATUS: AI-written first draft (assistant, 27 Nov 2026) at the author's request, to be rewritten in full by the
-% author. The GenAI disclosure in the submission must say how generative AI was used (see paper/README.md).
+% ISSTA 2027 research paper. Format from the ISSTA 2027 call (read 2 Dec 2026): ACM acmsmall, double-anonymous
+% review, 18 pages including appendices, excluding the Data Availability section and references.
+% STATUS: AI-written draft (rewritten 2 Dec 2026 in the register of the base paper and recent ISSTA papers) at the
+% author's request; the author rewrites it before submission. Under the ACM authorship policy of 14 May 2026, which
+% ISSTA 2027 follows, AI used in the research (tool building, labelling) is described in the methods section
+% (Sec. 4.6); AI used only for writing needs no disclosure.
 \documentclass[acmsmall,screen,review,anonymous]{acmart}
 
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{xcolor}
-\usepackage{listings}
+\usepackage{xspace}
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,decorations.pathreplacing}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\sys}{\textsc{WebTester}}   % placeholder system name, to be chosen
-\newcommand{\gone}{G1}
-\newcommand{\gtwo}{G2}
-\newcommand{\gthree}{G3}
+% Tester names. Internal ids in logs and the artifact: B0 = \bfs, B3v2 = \llmexp, B4 = \sys,
+% B2 = independent workers, B3v2-local = partitioned workers, A-G1 = \sys without the shared frontier.
+\newcommand{\sys}{\textsc{WebTester}\xspace}        % placeholder system name, to be chosen
+\newcommand{\bfs}{\textsc{BFS-Crawl}\xspace}
+\newcommand{\llmexp}{\textsc{LLM-Explore}\xspace}
+% Boxed answer at the end of each RQ, as in recent ISSTA empirical papers.
+\newcommand{\answer}[2]{\par\smallskip\noindent\fcolorbox{black!55}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Answer to RQ#1.} #2}}\par\smallskip}
 
 \setcopyright{none}
 \acmJournal{PACMSE}
@@ -24,30 +29,45 @@
 
 \begin{document}
 
-\title{Where Do Specification-Free LLM Web Testers Lose the Bugs? An Empirical Study on Development and Held-Out Applications}
-% Framing: Option B, empirical study (D71, 29 Nov 2026). Alternative titles (author decides):
-%  - Tuned on Two, Tested on a Third: What Spec-Free LLM Web Testers Find and Miss
+\title[Where Do Specification-Free LLM Web Testers Lose the Bugs?]{Where Do Specification-Free LLM Web Testers Lose the Bugs? An Empirical Study on Development and Held-Out Applications}
+% Alternative titles (author decides):
+%  - Tuned on Two, Tested on a Third: What Specification-Free LLM Web Testers Find and Miss
 %  - Reach, Trigger, Observe, Confirm: A Recall Funnel for Autonomous Web Testing
 
 \author{Anonymous Author(s)}
 \affiliation{\institution{Anonymous Institution}\country{Anonymous}}
 
 \begin{abstract}
-% AI draft (30 Nov 2026) for the author to rewrite; defect count pending the author's hand-check confirmation.
-LLM agents are increasingly proposed as specification-free testers of web applications: they explore an application
-and judge its behaviour without a test oracle written by a developer. How well do such testers transfer to an
-application they were not built on, and where do they lose the bugs they miss? We built a parallel LLM web tester
-with a shared exploration frontier, 140 specification-free consistency rules and a reproduce-before-report gate,
-developed it on two open-source applications, locked it, and evaluated it with a crawler, an exploration-only LLM
-tester and Crawljax on a third application under a pre-registration. On the development applications the locked
-tester found a median of 5 of 8 and 6 of 13 seeded faults per run with precision 0.80--0.96. On the held-out shop it
-found none of 15 in any run, and neither did any baseline, including Crawljax, which found none on the development applications either. A seven-stage recall funnel shows
-why: 8 of the 15 faults were never triggered within the budget, and every triggered fault was missed by the rules,
-which also raised 12.4 false alarms per run on the fault-free twin, 7.4 of them confirmed by replay. The rules had encoded the
-development applications' conventions (exact search, one price per product, real content). We report 13 previously
-unknown defects in the three applications, six of them in the held-out shop, and recommend pre-registered held-out applications and clean-twin runs
-as standard practice for evaluating specification-free web testers.
+Large language model (LLM) agents are increasingly proposed as autonomous testers of web applications that explore
+an application and judge its behaviour without a developer-written specification. However, such testers are mostly
+evaluated on the applications their authors studied while building them, and little is known about how their
+results carry over to an unseen application or where the bugs they miss are lost. In this paper, we present an
+empirical study of specification-free web testers on two development applications and one held-out application.
+We build a parallel LLM tester with a shared exploration frontier, 140 consistency rules and a
+reproduce-before-report gate, develop it on Conduit and BookStack, lock it, and evaluate it against a breadth-first
+crawler, an exploration-only LLM tester and Crawljax on PrestaShop under a pre-registered protocol. To explain
+misses rather than merely count them, we trace every injected fault through a seven-stage recall funnel. On the
+development applications, the locked tester detects a median of 5 of 8 and 6 of 13 reachable faults per run with a
+precision of 0.96 and 0.80. On the held-out application, none of the four testers detects any of the 15 reachable
+faults, and all four pre-registered detection and precision targets are missed. The funnel shows that 8 of the 15
+faults are never triggered within the budget, and that every triggered fault is missed by rules that encode
+conventions of the development applications; on the fault-free twin, the same rules raise 12.4 false alarms per
+run, 7.4 of which survive replay. Along the way, the testers revealed 13 previously unknown defects. Our findings
+suggest that development results substantially overstate transfer, and we recommend pre-registered held-out
+applications, clean-twin runs and recall funnels as standard practice for evaluating specification-free web testers.
 \end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10011007.10011074.10011099.10011102.10011103</concept_id>
+<concept_desc>Software and its engineering~Software testing and debugging</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\keywords{web testing, test oracles, LLM agents, empirical study, held-out evaluation}
 
 \maketitle
 
@@ -61,7 +81,6 @@ as standard practice for evaluating specification-free web testers.
 \input{sections/8_related}
 \input{sections/9_conclusion}
 \input{sections/data_availability}
-\input{sections/genai_disclosure}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

@@ -526,8 +526,8 @@
 
 % Hand entries for works outside literature/papers.json.
 % 27 Nov 2026: checked by the assistant against Crossref (api.crossref.org) and arXiv (export.arxiv.org); DBLP
-% refused scripted access (bot check), so it was not used. Entries still marked VERIFY could not be checked there
-% (not in Crossref) and must be checked by hand before submission.
+% refused scripted access (bot check), so it was not used. The three entries not in Crossref were
+% verified by hand on 2 Dec 2026 (see their comments).
 
 @article{genie-oopsla21,
   title = {{Fully Automated Functional Fuzzing of Android Apps for Detecting Non-Crashing Logic Bugs}},
@@ -551,37 +551,38 @@
   doi = {10.1109/TSE.2011.28}
 }
 
-% Not in Crossref (Journal of Web Engineering, Rinton Press). Crossref has the earlier workshop version:
-% Marchetto, Ricca, Tonella, "Empirical Validation of a Web Fault Taxonomy and its usage for Fault Seeding",
-% WSE 2007, pp. 31-38, doi 10.1109/WSE.2007.4380241. Check the journal pages by hand, or cite the WSE version.
+% Not in Crossref. Verified 2 Dec 2026 on the publisher's page (journals.riverpublishers.com/index.php/JWE/article/view/4045)
+% and the PDF header: J. Web Eng. 8(4) (2009) 316-345, Rinton Press.
 @article{marchetto-taxonomy-jwe09,
   title = {{An Empirical Validation of a Web Fault Taxonomy and its Usage for Web Testing}},
   author = {Marchetto, Alessandro and Ricca, Filippo and Tonella, Paolo},
   journal = {Journal of Web Engineering},
   volume = {8},
   number = {4},
-  year = {2009},
-  note = {VERIFY pages}
+  pages = {316--345},
+  year = {2009}
 }
 
-% Not in Crossref (Quality Week proceedings). Check by hand.
+% Not in Crossref. Verified 2 Dec 2026: presented at the International Software Quality Week, San Francisco,
+% September 2002 (cited so in Kaner's "Bug Taxonomies" (STAR East 2003) and Vijayaraghavan's 2003 FIT thesis).
 @inproceedings{kaner-cart-qw02,
   title = {{Bugs in Your Shopping Cart: A Taxonomy}},
   author = {Vijayaraghavan, Giri and Kaner, Cem},
-  booktitle = {Quality Week},
-  year = {2002},
-  note = {VERIFY}
+  booktitle = {International Software Quality Week (QW)},
+  address = {San Francisco, CA, USA},
+  month = sep,
+  year = {2002}
 }
 
-% Title and authors checked on arXiv (2310.01798); the ICLR 2024 venue is not in Crossref.
+% Title and authors checked on arXiv (2310.01798, "Comments: ICLR 2024"); venue verified 2 Dec 2026 on
+% iclr.cc/virtual/2024/poster/18956.
 @inproceedings{huang-selfcorrect-iclr24,
   title = {{Large Language Models Cannot Self-Correct Reasoning Yet}},
   author = {Huang, Jie and Chen, Xinyun and Mishra, Swaroop and Zheng, Huaixiu Steven and Yu, Adams Wei and Song, Xinying and Zhou, Denny},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year = {2024},
   eprint = {2310.01798},
-  archivePrefix = {arXiv},
-  note = {VERIFY venue}
+  archivePrefix = {arXiv}
 }
 
 % Author list corrected 27 Nov 2026 (the earlier entry had wrong co-authors).

@@ -1,46 +1,39 @@
-% AI-written draft (assistant, 27 Nov 2026); facts from docs/paper_ledger.md, apps/bookstack/faults/faults.toml,
-% logs/experiments/phase2_bookstack_results.md. To be rewritten by the author.
+% AI draft, rewritten 2 Dec 2026 for the author to rewrite. Facts: apps/bookstack/faults/faults.toml,
+% logs/experiments/phase2_bookstack_results.md, docs/paper_ledger.md.
 \section{Motivating Example}\label{sec:motivating}
 
-BookStack is an open-source wiki in which users organise shelves, books, chapters and pages. In the WebTestPilot
-benchmark~\cite{webtestpilot-fse26}, one of its injected faults (BS05 in our catalogue) changes what a user's profile
-page shows: a phantom book, \emph{Custom Book Title}, is appended to the profile's \emph{Recently Created Books} list.
-Nothing crashes. No request fails, no exception reaches the console, and every element on the page is well formed.
-An implicit oracle (HTTP status codes, uncaught JavaScript errors, console errors) sees a healthy page.
+BookStack is an open-source wiki in which users organise content into shelves, books, chapters and pages. One of the
+faults that the WebTestPilot benchmark~\cite{webtestpilot-fse26} injects into BookStack (BS05 in our catalogue)
+alters a user's profile page: a phantom entry, \emph{Custom Book Title}, is appended to the list of
+\emph{Recently Created Books}. The fault is silent. No request fails, no exception reaches the console, and every
+element on the page is well formed, so an implicit oracle based on HTTP status codes and JavaScript errors observes
+a healthy page.
 
-\paragraph{What a human tester sees.} The same page also states how much the user has created: its \emph{Created
-Content} summary gives a number of books. After the fault fires, the list holds one more book than that number, and
-the extra entry does not behave like its siblings: every real entry links to its book, the phantom one leads nowhere
-useful. A human tester notices the contradiction without any specification of BookStack, because the page
-contradicts itself.
+A human tester, however, recognises the fault without any specification of BookStack, because the page contradicts
+itself. The profile's \emph{Created Content} summary states how many books the user has created, and after the fault
+fires, the list holds one more book than this number. Moreover, every genuine entry links to its book, whereas the
+phantom entry does not.
 
-\paragraph{What an LLM tester did.} We first tried the obvious design for a specification-free oracle: let the
-LLM explorer propose executable checks about the outcome of its own actions (``after saving, the page shows the new
-title'', ``after deleting, the comment is gone after a reload''). On our development app, Conduit, this found four
-of its six reachable semantic faults across five runs (two per run), where implicit oracles found none
-(\S\ref{sec:rq3}). On BookStack, with the harness frozen and
-nothing tuned, the same design found \emph{none} of the 13 reachable injected faults in five runs, although the
-explorers triggered ten of them per run. In one run an explorer spent 50 steps on pages where a fault was visible and
-proposed six content checks, none about the affected list. Of the 32 false alarms it raised, 21 were guesses about
-navigation (where a button leads), and 12 were guesses about wording.
+\paragraph{LLM-proposed oracles.} Our first design for a specification-free oracle let the LLM explorer propose
+executable checks about the outcome of its own actions, such as ``after saving, the page shows the new title'' or
+``after deletion, the comment is gone after a reload''. On Conduit, these checks detected four of its six reachable
+semantic faults across five runs, whereas implicit oracles detected none. On BookStack, with the tool frozen, the
+same design detected \emph{none} of the 13 reachable faults in five runs, although the explorers triggered ten of
+them per run. In one run, an explorer spent 50 steps on pages on which a fault was visible and proposed six content
+checks, none of which concerned the affected list. Most of its 32 false alarms were guesses about where a button
+leads or how a message is worded.
 
-The reason is structural. A check proposed by the explorer tests the \emph{effect of the explorer's own action}.
-BookStack's faults are \emph{wrong content on arrival}: the page is wrong before the explorer does anything, and the
-explorer has no expectation about what the page should already show. Asking the model to predict outcomes also
-invites it to guess the application's design, and a wrong guess about deterministic behaviour reproduces perfectly,
-so a replay-based filter confirms it.
+The reason is structural. A check proposed by the explorer tests the \emph{effect of the explorer's own action},
+whereas BookStack's faults present \emph{wrong content on arrival}: the page is already wrong before the explorer
+acts, and the explorer has no expectation of what it should show. Asking the model to predict outcomes also invites
+it to guess the application's design, and since a wrong guess about deterministic behaviour reproduces perfectly,
+a replay-based filter confirms it.
 
-\paragraph{What this paper does instead.} The page above contains its own oracle. A count printed next to a list
-must not be lower than the number of items listed; an item in a list of linked items must link somewhere like its
-siblings. Neither rule needs a specification of BookStack or a model's opinion: both are facts the harness reads
-from the page. Our system checks such facts with deterministic \emph{consistency rules}, organised by the kinds of
-evidence a tester has without a specification: what one page says about itself, what two views of the same data
-say about each other, what the agent did and what the application then shows, and what a probe in a fresh browser
-session returns. In BS05's case, two rules fire independently: a count below its list (R04, tier T1) and a dead
-item among linked siblings (R03, T1). Each finding is then replayed three times on reset data in a fresh browser
-context before it is reported (\S\ref{sec:gate}). In all five development runs of the final version, both rules
-reported BS05 (\S\ref{sec:rq3}).
-
-The rest of the paper describes how such rules are organised so that they carry over to applications they were not
-written for, how parallel LLM explorers feed them, and how they perform on a held-out application whose faults were
-read only after the system was frozen.
+\paragraph{Consistency rules.} The profile page carries its own oracle. A count displayed next to a list must not
+be lower than the number of listed items, and an item in a list of linked items should link somewhere, like its
+siblings. Neither property requires a specification of BookStack or the model's judgement; both are facts that the
+tester can read from the page. \sys checks such facts with deterministic \emph{consistency rules}
+(Section~\ref{sec:rules}). For BS05, two rules fire independently, and in all five development runs of the locked
+version both reported the fault. This example raises the question that motivates our study: such rules work on the
+application they were written for, but do they transfer to an application whose conventions their authors have
+never seen?

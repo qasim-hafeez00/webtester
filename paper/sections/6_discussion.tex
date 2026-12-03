@@ -1,64 +1,57 @@
-% Option B (D71). AI draft (30 Nov 2026) for the author to rewrite; facts from sec:results and logs/decisions.md D73.
+% AI draft, rewritten 2 Dec 2026 for the author to rewrite. Facts: Section 5 and logs/decisions.md D73.
 \section{Discussion}\label{sec:discussion}
 
-\paragraph{Development results overstate transfer.}
-The same locked tester, at the same budget, found a median of five or six seeded faults per run on the two
-applications it was built on and none on the third. Every rule and threshold was frozen before PrestaShop was set up,
-and the hypotheses were registered before its fault list was read, so the gap is not a tuning artefact of the
-held-out run; it is the size of the development bias. A spec-free web tester evaluated only on the applications that
-shaped its checks reports a number that does not describe an unseen application. We recommend that such evaluations
-include at least one application set up and run under a pre-registration, and report its numbers next to the
-development ones, as Table~\ref{tab:transfer} does.
+\paragraph{Development results overstate transfer.} The same locked tester, under the same budget, detects a median
+of five to six seeded faults per run on the two applications it was built on and none on the third. Since every rule
+and threshold was frozen before PrestaShop was deployed, and the targets were registered before its faults were read,
+this gap cannot be attributed to tuning on the held-out application; rather, it quantifies the development bias.
+A specification-free web tester that is evaluated only on the applications that shaped its oracles reports a number
+that does not characterise an unseen application. We therefore recommend that such evaluations include at least one
+application that is set up and run under a pre-registration, and that its results be reported alongside the
+development results, as in Table~\ref{tab:transfer}.
 
-\paragraph{On an unseen application, reach fails first.}
-Eight of fifteen reachable faults were never triggered by any tester. The benchmark's faults fire in specific states
-(a cart of exactly three items, a list sorted by price, an order in a given status); a crawler revisits fixed pages
-and an LLM explorer follows the flows it finds plausible, and neither reaches these states within 30 minutes. Recall
-is therefore bounded by exploration before any oracle is consulted. Better oracles alone cannot recover these faults;
-the tester needs either state-directed exploration (seeding the states that application types commonly get wrong)
-or a much larger budget. Two parts of the loss are engineering rather than principle (\S\ref{sec:rq2}): a frontier
-that assigns work without checking that the worker's role can do it loses whole areas of a multi-role application,
-and a benchmark built for one fault per scripted test must be re-armed per fault, or per tab, when its faults are run
-together under exploration. Both are fixable, but a fix informed by this audit would make PrestaShop a development
-application; showing that it transfers needs a new held-out application.
+\paragraph{Exploration bounds recall before any oracle is consulted.} Eight of the fifteen held-out faults are never
+triggered, because they fire only in specific states, such as a cart of exactly three items or an order in a given
+status. A crawler revisits fixed pages, and an LLM explorer follows the flows it deems plausible; neither reaches such
+states within 30 minutes. Improving oracles alone cannot recover these faults. Instead, testers require
+state-directed exploration, for example by seeding the states that applications of a given type commonly get wrong,
+or a substantially larger budget. Two contributing causes are engineering issues rather than limits of the approach
+(Section~\ref{sec:rq2}): a frontier that assigns work without checking that a worker's role can perform it loses
+entire areas of a multi-role application, and a benchmark designed for one fault per scripted test must re-arm its
+faults per tab when they are run together under exploration. Both are fixable, but a fix informed by our audit would
+turn PrestaShop into a development application; demonstrating that it transfers requires a new held-out application.
 
-\paragraph{The missing ingredient is the expected behaviour.}
-PrestaShop's faults come from the WebTestPilot benchmark~\cite{webtestpilot-fse26}, whose tester is given a natural-language
-test requirement for each bug and reports a step-level recall of 0.96 over the benchmark's four applications. On the
-same faults, four testers without a specification (our locked tester, an exploration-only LLM tester, a crawler and
-Crawljax) found none. The two results are not a head-to-head comparison: a requirement tells the tester which flow
-to run and what the page should show, which is exactly what our funnel shows was missing (the state that triggers
-the fault, and the expectation that recognises it). They do bound what specification-free testing achieves on such
-faults: the benchmark's bugs are wrong content in plausible pages (a missing cart line, a phantom wishlist product, a
-wrong title or price in a sorted list, a missing button), and recognising wrong content needs the expected content.
-Spec-free rules catch such a fault only when it breaks a property the application states elsewhere, for example a
-cart whose lines disagree with its own totals. On BookStack, whose faults come from the same benchmark, our rules
-did this for six to eight of thirteen faults per run, but they were developed on that application.
+\paragraph{Recognising wrong content requires the expected content.} PrestaShop's faults stem from the WebTestPilot
+benchmark~\cite{webtestpilot-fse26}, on which WebTestPilot, given a natural-language requirement for each bug,
+reports a recall of 0.96 across four applications. On the same faults, four testers without a specification detect
+none. The two results do not constitute a head-to-head comparison, since a requirement tells the tester which flow
+to run and what the page should show. Yet this is precisely what our funnel identifies as missing: the state that
+triggers the fault and the expectation that recognises it. The benchmark's bugs present wrong content on plausible
+pages, such as a missing cart line, a phantom wishlist product or a missing button. Specification-free rules catch
+such a fault only when it violates a property that the application states elsewhere, such as a cart whose lines
+disagree with its own totals. On BookStack, whose faults come from the same benchmark, our rules achieved this for six
+to eight of thirteen faults per run, but only after they had been developed on that application.
 
-\paragraph{Rules encode conventions.}
-Where faults did fire, the rules missed them, and where nothing was wrong, the rules fired. Both have one cause: a
-rule that held on the development applications was a convention of those applications, not a property of web
-applications. Exact search, a single price per product, real content and one-step creation were true of Conduit and
-BookStack and false of the PrestaShop demo shop. A spec-free rule should therefore be armed only by a precondition
-the page itself shows (a search page that states it matches exactly, a single displayed price), not by the shape of
-the page. The development lock check measured precision on the same applications that defined the conventions and
-could not reveal this.
+\paragraph{Consistency rules should be armed by what the page states.} Where faults fire, the rules miss them, and
+where nothing is wrong, the rules fire. Both failures share a cause: a property that held on the development
+applications was a convention of those applications rather than of web applications in general. Exact search, a
+single price per product, real content and one-step creation were true of Conduit and BookStack, but not of the
+PrestaShop demo shop. We therefore suggest that a specification-free rule be armed only by a precondition that the
+page itself displays (e.g., a search page that states it matches exactly, or a single displayed price), not by the
+shape of the page. A lock check that measures precision on the applications that defined the conventions cannot
+reveal this problem.
 
-\paragraph{Reproducible is not correct.}
-The evidence gate confirmed 71 findings on PrestaShop, 67 of them false alarms, because the misread behaviours are
-deterministic. Replay removes flaky noise, which is what it did on the development applications, but it does not
-judge whether the expectation behind a finding is right; the LLM judge, which was asked exactly that, still called
-most confirmed findings bugs. Reproduce-before-report is necessary for actionable reports but is no substitute for an
-oracle that knows the application.
+\paragraph{Reproducibility is not correctness.} The evidence gate confirms 71 findings on PrestaShop, 67 of which are
+false alarms, because the misread behaviours are deterministic. Replay removes flaky noise, as it did on the
+development applications, but it cannot judge whether the expectation behind a finding is right, and the LLM judge,
+asked exactly that question, still classifies most confirmed findings as bugs. Reproduce-before-report is thus
+necessary for actionable reports, but it is no substitute for an oracle that knows the application.
 
-\paragraph{One clean run is worth many faulty ones.}
-The PS01 episode shows a hazard of evaluating with seeded faults alone: a finding that coincides with a fault's symptom
-is counted as a detection even if the check would fire on a correct application. Only the clean-twin runs exposed it.
-We recommend that every seeded-fault evaluation of an oracle include runs on the unmodified application and that a
-detection count only if its signature does not appear there.
-
-\paragraph{Implications.}
-For tool builders: measure reach separately from oracle quality (the funnel), arm rules by page-stated preconditions,
-and treat a clean run as part of the test. For evaluators: pre-register at least one held-out application, report
-development and held-out numbers together, and publish negative held-out results; without them the field cannot tell
-how much of a reported detection rate is the tool and how much is the benchmark it was tuned on.
+\paragraph{Implications.} The PS01 episode (Section~\ref{sec:rq3}) shows that a finding which coincides with a
+fault's symptom is counted as a detection even if the check would also fire on a correct application; only the
+clean-twin runs exposed it. For tool builders, our results therefore suggest measuring reach separately from oracle
+quality, arming rules by page-stated preconditions, and treating a run on the unmodified application as part of every
+seeded-fault evaluation. For researchers, they suggest pre-registering at least one held-out application, reporting
+development and held-out results together, and publishing negative held-out results. Without such practices, the
+community cannot tell how much of a reported detection rate is due to the tool and how much to the benchmark it was
+tuned on.
